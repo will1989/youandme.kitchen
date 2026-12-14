@@ -1,0 +1,59 @@
+{
+  "name": "fridge-cleaner",
+  "description": "冰箱清道夫 — 勾选冰箱现有食材，按匹配度推荐今晚吃什么、缺什么，并生成买菜清单。",
+  "private": true,
+  "license": "MIT",
+  "author": "A7s AI <builder@a7s.ai>",
+  "homepage": "https://github.com/will1989/fridge-cleaner#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/will1989/fridge-cleaner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/will1989/fridge-cleaner/issues"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite dev --host 127.0.0.1 --port 5174 --strictPort",
+    "dev:cf": "cf dev",
+    "build": "cf build",
+    "preview": "vite preview",
+    "lint": "biome check .",
+    "typecheck": "node scripts/generate-routes.mjs && tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "test:app": "node --import ./tests/media/ts-resolution.mjs --test ./tests/fridge/logic.test.ts",
+    "test:e2e": "playwright test",
+    "deploy:check": "node scripts/deploy.mjs --dry-run",
+    "deploy": "node scripts/deploy.mjs",
+    "media:owner": "node media/owner-setup.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@cloudflare/vite-plugin": "2.0.3",
+    "@playwright/test": "1.62.0",
+    "@tanstack/router-generator": "1.169.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "cf": "1.0.0",
+    "typescript": "~5.9.0",
+    "vite": "8.4.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
+  }
+}

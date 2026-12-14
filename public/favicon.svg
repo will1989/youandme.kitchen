@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>冰箱清道夫</title>
+  <rect width="64" height="64" rx="19" fill="#C44B2F"/>
+  <path d="M31.5 47c-8.2-3.8-13-10.4-13-19.2 8.8 0 15 3.2 18.7 9.4 3.2-6.6 8.3-10.6 15.3-11.8-.4 9.2-2.8 16-7.4 20.7" fill="none" stroke="#FFF9F0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 44.5c6.4-4.2 13.7-6 21.8-5.2" fill="none" stroke="#FFF9F0" stroke-width="4" stroke-linecap="round"/>
+</svg>

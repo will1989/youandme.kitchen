@@ -1,0 +1,26 @@
+{
+  "officialDemo": false,
+  "officialLaunchLink": false,
+  "testProtection": false,
+  "publicAgentGuide": false,
+  "seo": {
+    "siteName": "冰箱清道夫",
+    "title": "冰箱清道夫 · 今晚吃什么，交给冰箱",
+    "description": "勾一勾冰箱里现有的食材，按「用得上得多、缺得少」推荐今晚的菜，附做法和缺料买菜清单。",
+    "siteUrl": "",
+    "ogImage": "",
+    "twitterCard": "summary_large_image"
+  },
+  "analytics": {
+    "enabled": false,
+    "domain": "",
+    "siteKey": "",
+    "cookieless": true
+  },
+  "media": {
+    "outputHosts": [
+      "files.evolink.ai",
+      "cdn.evolink.ai"
+    ]
+  }
+}
