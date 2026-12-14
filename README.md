@@ -6,6 +6,8 @@ Wokwise is a calm, local-first introduction to Chinese home cooking, written for
 
 No account, no ads, no external APIs. Progress stays in this browser.
 
+**Live preview (GitHub Pages):** <https://will1989.github.io/youandme.kitchen/>
+
 ![Wokwise home page](docs/screenshots/home.png)
 
 ## Try it locally
@@ -72,11 +74,19 @@ Requirements: **Node.js 24+**, **pnpm 10.34.5**. The current project uses Node 2
 pnpm install
 pnpm dev        # Vite Node SSR → http://127.0.0.1:5174/
 pnpm build      # official cf build → Cloudflare Worker bundle
+pnpm run build:pages  # static prerender → dist-pages/client/
 ```
 
-No deployment is configured or has been performed. `pnpm build` runs locally through the official `cf` CLI with the Cloudflare Vite plugin.
+`pnpm build` produces an optional Cloudflare Worker bundle locally through the official `cf` CLI. The public preview is hosted on GitHub Pages from the static export instead.
 
 On this Windows machine the `workerd` child process could not create its cache directory, so `pnpm dev` uses Vite's built-in Node dev server instead. `vite.config.ts` attaches the Cloudflare plugin only for `command === 'build'`, where the official `cf build` still produces the Worker bundle. The same workerd limitation also requires disabling runtime type generation for the local build.
+
+### GitHub Pages deployment
+
+- **Project site:** <https://will1989.github.io/youandme.kitchen/>
+- [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds, uploads, and deploys `dist-pages/client/` on every push to `main` and on manual dispatch.
+- `pnpm run build:pages` pre-renders 27 routes (home, learn, cook, pantry, my-kitchen, six lessons, and sixteen recipes), plus a branded `404.html` fallback and `.nojekyll`. It passes `WOKWISE_BASE_PATH` to Vite and TanStack Router; the local default is `/youandme.kitchen/`. CI supplies the `base_path` output from `actions/configure-pages`, so the same code works at a project path or a custom-domain root. Root-path mode has also been verified locally with `WOKWISE_BASE_PATH=/`.
+- **Custom domain later:** no custom domain is attached yet. After `youandme.kitchen` is registered, add it under **Settings → Pages → Custom domain**, follow GitHub's DNS instructions (ALIAS/A records for an apex domain as documented by GitHub, or a CNAME for `www`), wait for verification, enable **Enforce HTTPS**, and re-run the `Deploy to GitHub Pages` workflow. `configure-pages` will then return an empty `base_path`; `scripts/build-pages.mjs` normalizes that to `/`, and the re-run switches links, assets, and routing to the root automatically.
 
 ### Checks
 
@@ -86,12 +96,14 @@ pnpm run typecheck    # generate routes + tsc --noEmit
 pnpm run test:app     # 19 Node logic tests (data, search, filters, progress, timers)
 pnpm run test:e2e     # 10 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, mobile, dark)
 pnpm test             # build → typecheck → test:app → test:e2e
+pnpm run build:pages  # static export used by the GitHub Pages workflow
 ```
 
 ### Stack and structure
 
 - **TanStack Start** with **React 19** and **Vite 8**; TypeScript; plain CSS built on the `--a7s-*` token system.
-- **Cloudflare Workers** build output via the official `cf` CLI (`pnpm build`). Nothing is deployed by these scripts automatically.
+- **GitHub Pages** hosts the public static export, deployed by GitHub Actions from `main`.
+- **Cloudflare Workers** is an optional build target via the official `cf` CLI (`pnpm build`); it is not deployed by these scripts.
 - **Biome** for linting, Node's built-in test runner for logic, and **Playwright** with the installed Chrome channel for browser flows.
 
 ```
@@ -110,6 +122,8 @@ tests/
   school/          logic tests
   e2e/             Playwright product flows
 docs/screenshots/  current product screenshots
+.github/workflows/ CI and GitHub Pages deployment definitions
+scripts/build-pages.mjs  static export, fallback and .nojekyll builder
 ```
 
 ## Credits and license

@@ -6,6 +6,8 @@ Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：�
 
 完整英文文档见主 [README.md](README.md)。
 
+**在线体验（GitHub Pages）：** <https://will1989.github.io/youandme.kitchen/>
+
 ![Wokwise 首页](docs/screenshots/home.png)
 
 ## 本地试玩
@@ -59,9 +61,17 @@ Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：�
 pnpm install
 pnpm dev        # Vite Node SSR → http://127.0.0.1:5174/
 pnpm build      # 官方 cf build → Cloudflare Worker bundle（不自动部署）
+pnpm run build:pages  # GitHub Pages 静态预渲染 → dist-pages/client/
 ```
 
-当前 Windows 机器的 `workerd` 无法创建缓存目录，因此 `pnpm dev` 使用 Vite 内置 Node 开发服务器。`vite.config.ts` 仅在 `command === 'build'` 时接入 Cloudflare Vite 插件，`pnpm build` 仍使用官方 `cf` CLI 生成本地 Worker bundle。未做任何云端部署。
+当前 Windows 机器的 `workerd` 无法创建缓存目录，因此 `pnpm dev` 使用 Vite 内置 Node 开发服务器。`vite.config.ts` 仅在 `command === 'build'` 时接入 Cloudflare Vite 插件，`pnpm build` 仍使用官方 `cf` CLI 生成本地 Worker bundle。`pnpm build` 仅本地生成 Worker bundle；已部署的是 GitHub Pages 静态站点，未部署到 Cloudflare。
+
+### GitHub Pages 部署
+
+- 项目页：<https://will1989.github.io/youandme.kitchen/>；目前**未绑定自定义域名**。
+- [`.github/workflows/pages.yml`](.github/workflows/pages.yml) 在每次推送到 `main` 或手动触发时构建、上传并部署 `dist-pages/client/`。
+- `pnpm run build:pages` 预渲染 27 个路由（首页、learn、cook、pantry、my-kitchen、6 节课、16 道菜），生成品牌化 `404.html` 兜底页和 `.nojekyll`。它把 `WOKWISE_BASE_PATH` 传给 Vite 与 TanStack Router；本地默认 `/youandme.kitchen/`，CI 使用 `actions/configure-pages` 的 `base_path` 输出，因此同一套代码可在项目子路径或自定义域名根路径运行。根路径模式已在本地用 `WOKWISE_BASE_PATH=/` 验证。
+- **以后启用 `youandme.kitchen`：** 申请到域名后，到仓库 **Settings → Pages → Custom domain** 填入域名，按 GitHub 提示配置 DNS（根域名按 GitHub 文档使用 A/ALIAS 记录；`www` 用 CNAME），等待验证后开启 **Enforce HTTPS**，再重跑一次 `Deploy to GitHub Pages` workflow。此时 `configure-pages` 的 `base_path` 为空，`scripts/build-pages.mjs` 会规范化为 `/`，重跑后链接、资源与路由自动切到根路径。
 
 ```sh
 pnpm run lint         # Biome
@@ -69,9 +79,10 @@ pnpm run typecheck    # 生成路由 + tsc --noEmit
 pnpm run test:app     # 19 个 Node 逻辑测试
 pnpm run test:e2e     # 10 个 Playwright 端到端测试
 pnpm test             # build → typecheck → test:app → test:e2e
+pnpm run build:pages  # GitHub Pages workflow 使用的静态导出
 ```
 
-技术栈：TanStack Start + React 19 + Vite 8 + TypeScript + 原生 CSS（全部自定义属性用 `--a7s-*`）。`src/school/` 放领域数据、逻辑、store 与页面组件；`src/routes/` 是文件路由；`tests/school/` 与 `tests/e2e/` 是测试；`docs/screenshots/` 为当前产品截图（含首页、课程、菜谱、计时、My kitchen、移动端与暗色）。
+技术栈：TanStack Start + React 19 + Vite 8 + TypeScript + 原生 CSS（全部自定义属性用 `--a7s-*`）；GitHub Pages 托管静态导出。`src/school/` 放领域数据、逻辑、store 与页面组件；`src/routes/` 是文件路由；`tests/school/` 与 `tests/e2e/` 是测试；`docs/screenshots/` 为当前产品截图（含首页、课程、菜谱、计时、My kitchen、移动端与暗色）。
 
 ## 归属与许可
 
