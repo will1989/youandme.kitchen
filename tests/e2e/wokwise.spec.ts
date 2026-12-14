@@ -110,6 +110,7 @@ test('the cookbook can search by pinyin, filter, and save a dish', async ({ page
   await openApp(page, '/cook')
   await expect(page).toHaveTitle('The cookbook · Wokwise')
   await expect(page.locator('.dish-card')).toHaveCount(16)
+  await expect(page.locator('a.dish-link')).toHaveCount(16)
   expect(await chipLabels(page)).toEqual([
     'All dishes 16',
     'Start here 6',
@@ -149,6 +150,12 @@ test('the cookbook can search by pinyin, filter, and save a dish', async ({ page
   await page.getByRole('searchbox', { name: 'Search dishes, ingredients or techniques' }).fill('wok hei')
   await expect(page.locator('.dish-card')).toHaveCount(1)
   await expect(page.locator('.dish-name')).toHaveText(['Hand-Torn Cabbage with Black Vinegar'])
+
+  await page
+    .getByRole('link', { name: 'See recipe: Hand-Torn Cabbage with Black Vinegar' })
+    .click()
+  await expect(page).toHaveURL(/\/cook\/hand-torn-cabbage$/)
+  await expect(page.locator('.recipe-hero h1')).toHaveText('Hand-Torn Cabbage with Black Vinegar')
 })
 
 test('recipe cook-along runs through steps, timer, save and cook completion', async ({ page }) => {

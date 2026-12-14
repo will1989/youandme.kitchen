@@ -217,9 +217,14 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
         </div>
         <div className="dish-footer">
           <span>{recipe.techniques.length} techniques</span>
-          <span className="dish-link">
+          <Link
+            to="/cook/$recipeId"
+            params={{ recipeId: recipe.id }}
+            className="dish-link"
+            aria-label={`See recipe: ${recipe.name}`}
+          >
             See recipe <ArrowRightIcon size={16} />
-          </span>
+          </Link>
         </div>
       </div>
     </article>
