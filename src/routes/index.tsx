@@ -1,9 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { HomePage } from '../fridge/HomePage'
+import { HomePage } from '../school/HomePage'
 
-const title = '冰箱清道夫 · 今晚吃什么，交给冰箱'
+const title = 'Wokwise — Chinese cooking, finally made clear.'
 const description =
-  '勾一勾冰箱里现有的食材，冰箱清道夫按「用得上得多、缺得少」替你排好今晚的菜，附做法和缺料买菜清单。不用登录，数据只保存在你的设备上。'
+  'Learn the small techniques behind Chinese home cooking. Six short lessons, sixteen everyday dishes and a practical pantry guide. English-first, free of accounts, and saved only on your device.'
 
 export const Route = createFileRoute('/')({
   head: () => ({

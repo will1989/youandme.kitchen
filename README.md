@@ -1,63 +1,117 @@
-# 冰箱清道夫
+# Wokwise
 
-**打开冰箱，今晚有着落了。**
+**Chinese cooking, finally made clear.**
 
-给下班不想纠结吃什么的做饭新手：勾一勾冰箱里已有的食材，它按「用得上得多、缺得少」把菜谱排好，再告诉你今晚怎么开火、还缺哪几样要买。不用注册，不接第三方 API，下厨数据只存在你自己的浏览器里。
+Wokwise is a calm, local-first introduction to Chinese home cooking, written for curious cooks abroad. It teaches the moves behind the meal first, then turns those moves into dinner: six short lessons, sixteen everyday dishes, eleven repeatable techniques, and a practical pantry you can actually shop for.
 
-## 现在就能试
+No account, no ads, no external APIs. Progress stays in this browser.
 
-本地地址：<http://127.0.0.1:5174/>
+![Wokwise home page](docs/screenshots/home.png)
 
-1. 在左侧「我的冰箱」点选 **番茄**、**鸡蛋**（也可以直接点一个「懒人一键」预设）。右侧菜单会立刻重排，排在第一的是现在就能做的 **番茄炒蛋**。
-2. 卡片上会写已有几样、还缺什么。点「缺料入清单」把某道菜还缺的食材加入右上角「买菜清单」；买齐哪些就勾哪些，再点「把已买的放进冰箱」，冰箱和菜单会同步更新。
-3. 点「看做法」进入菜谱详情：现有 / 还缺 / 可选食材分组、分步做法、小窍门都在这儿，每完成一步点一下打勾。收藏、冰箱和买菜清单都会留在本机，刷新也不丢。
+## Try it locally
 
-想清空重来，点「清空」即可。食材名字旁边带 `+` 的直接点选，已选中的再点一次就拿出来。
+Local address: <http://127.0.0.1:5174/>
 
-## 首版里有什么
+1. **Start Lesson 01** on the home page. Read the three short ideas, answer the one-question check, and the lesson is marked complete. A wrong answer is gently explained and never marks progress.
+2. **Open the practice dish** — or go to **Cookbook**. Search `fanqie`, `tomato`, `wok hei`, or an ingredient; then narrow the sixteen dishes with `Start here`, `Under 20 min`, `Vegetarian`, or `Saved`.
+3. **Cook along.** On a recipe page, tick off the mise en place checklist, press `Start cook-along`, and move through the steps one at a time. Steps with a timer get a real kitchen timer. `Finish & mark cooked` records the dish and the techniques you practised.
+4. **Explore the Pantry & techniques.** Fifteen ingredients are explained with pronunciation, taste, swaps, and allergen notes. Every technique links back to a dish where you can practise it.
+5. **Visit My kitchen** to see lessons completed, dishes cooked, dishes saved, and the techniques you have practised. Resetting progress takes a second confirmation.
 
-- **34 道家常菜**：番茄炒蛋、青椒土豆丝、番茄鸡蛋面、麻婆豆腐、土豆炖牛肉、清蒸鲈鱼、三明治……涵盖快手小炒、汤羹、蒸菜、主食和凉菜，素菜 19 道、20 分钟内 27 道。
-- **45 样可选食材**：按蛋奶豆、蔬菜、肉禽水产、主食、香辛干货分类，支持按名字搜索。
-- **聪明的默认项**：盐、食用油、白糖、生抽、老抽、料酒、香醋、淀粉、白胡椒粉、清水默认家里都有，不计入缺料，也不会跑进买菜清单；葱姜蒜等按普通食材勾选，配方里的「可选」食材不影响能不能做。
-- **好用的排序与筛选**：只计必需食材；匹配度越高、缺得越少，排得越靠前。支持「现在就能做」「20 分钟内」「素菜」「我的收藏」。选了食材后默认只显示用得上的菜，可点「展开全部菜谱」。
-- **用起来顺手**：手机窄屏、深色模式、键盘操作与减少动效都已适配。买菜清单用原生复选框，能真打勾，也能把买到的东西一键放回冰箱。
+Everything is responsive and works in light or dark mode. On a narrow phone screen, open the menu with the button in the header.
 
-没有账号、支付、数据库或外部模型调用。本地存储键名为 `fridge-cleaner:v1`；清空浏览器站点数据就能彻底重置。
+## What is in this first version
 
-## 本地开发
+- **6 short lessons** — setup, heat, aromatics, soy sauce, stir-fry rhythm, and balance; about 26 minutes of reading with one question and one practice dish each.
+- **16 complete English recipes** — from Tomato & Egg Stir-Fry to Braised Pork Belly and Potato & Beef Stew. Six are `Start here`, ten take 20 minutes or less, and eight are vegetarian.
+- **11 technique entries** — `mise`, `heat`, `aromatics`, `blanch`, `velvet`, `steam`, `braise`, `slurry`, `cold-toss`, `wok-hei`, and `balance`, each with a cue for what to look, listen, or smell for.
+- **15 pantry entries** — eight on the starter shelf and seven worth upgrading to later; with honest substitutions, allergens, and a food-safety note for wood ear mushrooms.
+- **Cook-along mode** — numbered steps, a `The cue` note for each step, kitchen timers, and a completion screen that marks the dish and its techniques.
 
-要求 Node.js 24+（本机为 26）和 pnpm 10.34.5。
+### Data and privacy
+
+- Progress is stored only in `localStorage` under the key `wokwise:v1`: completed lessons, cooked dishes, and saved dishes.
+- The ingredient checklist and quiz answers are in-page session state, not saved between visits.
+- There is no backend, account, payment, analytics, or third-party API. External network access is not needed to use the app; the only external link is the optional UNESCO source in the heritage band and footer.
+
+### A note on UNESCO's recognition
+
+In December 2026, UNESCO inscribed **“Chinese cuisine: knowledge and practices of the Chinese people regarding the preparation and enjoyment of food”** on the Representative List of the Intangible Cultural Heritage of Humanity.
+
+- Official entry: <https://ich.unesco.org/en/RL/chinese-cuisine-knowledge-and-practices-of-the-chinese-people-regarding-the-preparation-and-enjoyment-of-food-02444>
+- Wokwise is an independent learning project. It is **not affiliated with, endorsed by, or associated with UNESCO**. The heritage band and the UNESCO link are informational context, not an official endorsement.
+
+## Screenshots
+
+| Learning | Cooking |
+| --- | --- |
+| ![Learn page](docs/screenshots/learn.png) | ![Cookbook](docs/screenshots/cookbook.png) |
+| ![Lesson quiz](docs/screenshots/lesson-quiz.png) | ![Cook-along step with timer](docs/screenshots/cook-timer.png) |
+| ![Pantry guide](docs/screenshots/pantry.png) | ![My kitchen progress](docs/screenshots/my-kitchen.png) |
+
+More product views, including mobile and dark mode, are in [`docs/screenshots/`](docs/screenshots/).
+
+## Product direction
+
+The product decision for this version is **web first**. The same responsive web app covers phones, tablets, laptops, and desktops, and it lets us validate the learning experience before paying for an Apple Developer account and maintaining native iOS code. If the experience proves valuable, the next steps are a PWA install experience, then a Capacitor wrapper if store distribution becomes important. Notifications, camera-heavy features, or store discovery would be the triggers to reconsider native code; none are in v1.
+
+### Roadmap — ideas, not current features
+
+These are deliberately kept outside the first version so that the learning experience stays focused, local, and trustworthy:
+
+1. **Sharing** — later, optional one-click sharing to TikTok, X, or Instagram, subject to each platform's current sharing APIs and policies. No tracking pixels or auto-posting in v1.
+2. **Ingredient and cookware discovery** — later, clearly labelled links to shops for ingredients and tools. Affiliate relationships would be disclosed, and links would never change a lesson's recommendation without that label.
+3. **Advertising** — only after there is validated usage. Ads would be clearly marked and would not break the current local-only privacy promise.
+4. **Vertical marketplace** — much later, if the community and the learning experience validate demand. V1 contains no cart, checkout, or payments.
+
+## Development
+
+Requirements: **Node.js 24+**, **pnpm 10.34.5**. The current project uses Node 26.15 locally. Google Chrome is needed for the Playwright end-to-end tests.
 
 ```sh
 pnpm install
 pnpm dev        # Vite Node SSR → http://127.0.0.1:5174/
-pnpm build      # 官方 cf（Cloudflare Workers）构建
+pnpm build      # official cf build → Cloudflare Worker bundle
 ```
 
-当前这台 Windows 机器的 workerd 无法创建 Worker 缓存目录，所以 `pnpm dev` 使用 Vite 自带的 Node SSR（`vite.config.ts` 只在 build 时接入 Cloudflare 插件；同时关闭了本地无法运行的 runtime types 生成）。`pnpm dev:cf` 保留给 workerd 正常的环境。`pnpm build` 已验证可以通过，未做任何云端部署。
+No deployment is configured or has been performed. `pnpm build` runs locally through the official `cf` CLI with the Cloudflare Vite plugin.
 
-常用检查：
+On this Windows machine the `workerd` child process could not create its cache directory, so `pnpm dev` uses Vite's built-in Node dev server instead. `vite.config.ts` attaches the Cloudflare plugin only for `command === 'build'`, where the official `cf build` still produces the Worker bundle. The same workerd limitation also requires disabling runtime type generation for the local build.
+
+### Checks
 
 ```sh
-pnpm run lint       # Biome
-pnpm run typecheck  # 生成路由 + tsc
-pnpm run test:app   # 数据/匹配/购物清单逻辑单测（38 条）
-pnpm run test:e2e   # Playwright + 本机 Chrome（6 条流程）
-pnpm test           # build → typecheck → test:app → test:e2e
+pnpm run lint         # Biome check
+pnpm run typecheck    # generate routes + tsc --noEmit
+pnpm run test:app     # 19 Node logic tests (data, search, filters, progress, timers)
+pnpm run test:e2e     # 10 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, mobile, dark)
+pnpm test             # build → typecheck → test:app → test:e2e
 ```
 
-E2E 复用了正在运行的开发服务器，`playwright.config.ts` 里配置了 `reuseExistingServer`。测试覆盖了选食材后菜单重排、缺料加入清单、勾选已买并放回冰箱、详情页步骤打勾与收藏、刷新持久化、筛选与搜索、空状态、损坏的本地存储、390px 窄屏不截断/不横向溢出、深色主题和控制台无报错。
+### Stack and structure
 
-## 目录速览
+- **TanStack Start** with **React 19** and **Vite 8**; TypeScript; plain CSS built on the `--a7s-*` token system.
+- **Cloudflare Workers** build output via the official `cf` CLI (`pnpm build`). Nothing is deployed by these scripts automatically.
+- **Biome** for linting, Node's built-in test runner for logic, and **Playwright** with the installed Chrome channel for browser flows.
 
-- `src/fridge/data.ts` — 食材目录、预设与 34 道菜谱数据
-- `src/fridge/logic.ts` — 匹配评分、筛选、购物清单与存储容错
-- `src/fridge/store.ts` — 外部 store、localStorage 同步、toast 与清单抽屉状态
-- `src/fridge/HomePage.tsx`、`RecipePage.tsx`、`components.tsx`、`icons.tsx` — 界面
-- `src/style.css` — 全部产品样式与 `--a7s-*` 设计变量
-- `tests/fridge/logic.test.ts`、`tests/e2e/fridge.spec.ts` — 自动化测试
-- `docs/screenshots/` — 最终界面截图
+```
+src/
+  routes/          TanStack Start file routes (/, /learn, /cook, /pantry, /my-kitchen)
+  school/
+    types.ts       typed domain model: recipes, lessons, techniques, pantry, progress
+    recipes.ts     16 complete recipes
+    lessons.ts     6 lessons with checks and practice dishes
+    guides.ts      11 techniques and 15 pantry entries
+    logic.ts       pure filtering, searching and progress helpers
+    store.ts       localStorage-backed progress store
+    *.tsx          pages, shared UI, icons and the original wok illustration
+  style.css        responsive light/dark visual system
+tests/
+  school/          logic tests
+  e2e/             Playwright product flows
+docs/screenshots/  current product screenshots
+```
 
-## 来源与许可
+## Credits and license
 
-本项目由 **a7S Builder v1.0.0**（MIT，[A7s-AI/a7s-builder](https://github.com/A7s-AI/a7s-builder)）脚手架生成，按 MIT 许可发布，详见 `LICENSE`。产品数据、界面与逻辑为本项目原创。
+Built on the **a7S Builder v1.0.0** open-source starter (MIT) and scaffolded with the official starter generator. The original license is preserved in [LICENSE](LICENSE).

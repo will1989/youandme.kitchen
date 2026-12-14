@@ -1,0 +1,256 @@
+import assert from 'node:assert/strict'
+import { describe, it } from 'node:test'
+import {
+  LESSONS,
+  LESSON_MAP,
+  PANTRY,
+  PANTRY_MAP,
+  RECIPES,
+  RECIPE_MAP,
+  TECHNIQUES,
+  TECHNIQUE_MAP,
+} from '../../src/school/data.ts'
+import {
+  RECIPE_FILTERS,
+  STORAGE_KEY,
+  countRecipes,
+  emptyProgress,
+  formatTimer,
+  listRecipes,
+  matchesRecipeFilter,
+  nextLesson,
+  nextRecipeToCook,
+  parseProgress,
+  practicedTechniques,
+  searchRecipes,
+  stripDiacritics,
+} from '../../src/school/logic.ts'
+
+describe('Wokwise data integrity', () => {
+  it('ships the promised course and cookbook counts', () => {
+    assert.equal(RECIPES.length, 16)
+    assert.equal(LESSONS.length, 6)
+    assert.equal(TECHNIQUES.length, 11)
+    assert.equal(PANTRY.length, 15)
+    assert.equal(RECIPES.filter((recipe) => recipe.starter).length, 6)
+    assert.equal(RECIPES.filter((recipe) => recipe.time <= 20).length, 10)
+    assert.equal(RECIPES.filter((recipe) => recipe.vegetarian).length, 8)
+    assert.equal(PANTRY.filter((item) => item.starter).length, 8)
+  })
+
+  it('keeps every id unique and reachable through its lookup map', () => {
+    for (const [items, map] of [
+      [RECIPES, RECIPE_MAP],
+      [LESSONS, LESSON_MAP],
+      [TECHNIQUES, TECHNIQUE_MAP],
+      [PANTRY, PANTRY_MAP],
+    ] as const) {
+      const ids = items.map((item) => item.id)
+      assert.equal(new Set(ids).size, ids.length)
+      for (const id of ids) assert.ok(map.has(id), `missing map entry for ${id}`)
+    }
+  })
+
+  it('gives every recipe real content and valid reference ids', () => {
+    for (const recipe of RECIPES) {
+      for (const key of ['name', 'chinese', 'pinyin', 'emoji', 'description', 'why', 'tip', 'category'] as const) {
+        assert.ok(recipe[key].trim().length > 0, `${recipe.id} has an empty ${key}`)
+      }
+      assert.ok(recipe.time > 0)
+      assert.ok(recipe.servings > 0)
+      assert.ok(recipe.equipment.length > 0)
+      assert.ok(recipe.ingredients.length >= 3)
+      assert.ok(recipe.steps.length >= 3)
+      assert.ok(recipe.techniques.length > 0)
+      for (const ingredient of recipe.ingredients) {
+        assert.ok(ingredient.name.trim().length > 0)
+        assert.ok(ingredient.amount.trim().length > 0)
+        if (ingredient.pantryId) {
+          assert.ok(PANTRY_MAP.has(ingredient.pantryId), `${recipe.id}: unknown pantry id ${ingredient.pantryId}`)
+        }
+      }
+      for (const step of recipe.steps) {
+        assert.ok(step.text.trim().length > 0)
+        if (step.timerSeconds !== undefined) assert.ok(step.timerSeconds > 0)
+      }
+      for (const techniqueId of recipe.techniques) {
+        assert.ok(TECHNIQUE_MAP.has(techniqueId), `${recipe.id}: unknown technique ${techniqueId}`)
+      }
+    }
+  })
+
+  it('keeps every practice recipe and every technique reference valid', () => {
+    for (const lesson of LESSONS) {
+      assert.ok(RECIPE_MAP.has(lesson.practiceRecipeId), `${lesson.id}: missing practice recipe`)
+      assert.ok(lesson.sections.length >= 3)
+      assert.ok(lesson.quiz.options.length >= 3)
+      assert.ok(lesson.quiz.answer >= 0 && lesson.quiz.answer < lesson.quiz.options.length)
+      assert.ok(lesson.rule.do.trim().length > 0)
+      assert.ok(lesson.rule.dont.trim().length > 0)
+    }
+    for (const technique of TECHNIQUES) {
+      assert.ok(RECIPE_MAP.has(technique.practiceRecipeId), `${technique.id}: missing practice recipe`)
+      assert.ok(technique.cue.trim().length > 0)
+    }
+    for (const item of PANTRY) {
+      for (const key of ['name', 'chinese', 'pinyin', 'pronunciation', 'family', 'what', 'tastes', 'useIn', 'swap'] as const) {
+        assert.ok(item[key].trim().length > 0, `${item.id}: empty ${key}`)
+      }
+    }
+  })
+
+  it('orders the course and exposes the expected lesson quiz answers', () => {
+    assert.deepEqual(
+      LESSONS.map((lesson) => lesson.id),
+      ['setup', 'heat', 'aromatics', 'soy', 'rhythm', 'balance'],
+    )
+    assert.deepEqual(
+      LESSONS.map((lesson) => lesson.quiz.answer),
+      [1, 2, 1, 1, 1, 0],
+    )
+    assert.deepEqual(
+      LESSONS.map((lesson) => lesson.order),
+      [1, 2, 3, 4, 5, 6],
+    )
+  })
+})
+
+describe('progress parsing and storage', () => {
+  it('uses the versioned wokwise storage key', () => {
+    assert.equal(STORAGE_KEY, 'wokwise:v1')
+  })
+
+  it('falls back to a fresh start for missing, broken or non-object data', () => {
+    for (const raw of [null, undefined, '', '{bad-json', '[]', '"hello"', '42', 'true']) {
+      assert.deepEqual(parseProgress(raw), emptyProgress())
+    }
+  })
+
+  it('keeps only clean unique strings from each progress bucket', () => {
+    assert.deepEqual(
+      parseProgress(
+        JSON.stringify({
+          completedLessonIds: ['setup', 'setup', '', '  ', 7, 'heat'],
+          cookedRecipeIds: ['tomato-egg', null],
+          savedRecipeIds: 'not-an-array',
+        }),
+      ),
+      { completedLessonIds: ['setup', 'heat'], cookedRecipeIds: ['tomato-egg'], savedRecipeIds: [] },
+    )
+  })
+})
+
+describe('recipe search', () => {
+  it('searches pinyin without requiring tone marks', () => {
+    assert.equal(stripDiacritics('fānqié chǎo dàn'), 'fanqie chao dan')
+    assert.deepEqual(
+      searchRecipes(RECIPES, 'fanqie').map((recipe) => recipe.id),
+      ['tomato-egg', 'tomato-tofu-soup'],
+    )
+  })
+
+  it('is case-insensitive and looks across ingredients and techniques', () => {
+    assert.deepEqual(
+      searchRecipes(RECIPES, 'WOK HEI').map((recipe) => recipe.id),
+      ['hand-torn-cabbage'],
+    )
+    assert.ok(searchRecipes(RECIPES, 'SICHUAN').some((recipe) => recipe.id === 'mapo-tofu'))
+    assert.deepEqual(
+      searchRecipes(RECIPES, 'velvet').map((recipe) => recipe.id),
+      ['pepper-pork', 'shrimp-scrambled-eggs'],
+    )
+  })
+
+  it('returns all recipes for a blank query and none for nonsense', () => {
+    assert.equal(searchRecipes(RECIPES, '   ').length, RECIPES.length)
+    assert.equal(searchRecipes(RECIPES, 'unicorn tears').length, 0)
+  })
+})
+
+describe('cookbook filters and counts', () => {
+  it('exposes the five expected filters', () => {
+    assert.deepEqual(
+      RECIPE_FILTERS.map((filter) => filter.id),
+      ['all', 'start', 'quick', 'vegetarian', 'saved'],
+    )
+  })
+
+  it('counts all, starter, quick, vegetarian and saved recipes', () => {
+    assert.deepEqual(countRecipes(RECIPES, new Set()), { all: 16, start: 6, quick: 10, vegetarian: 8, saved: 0 })
+    assert.deepEqual(countRecipes(RECIPES, new Set(['tomato-egg', 'not-a-recipe'])), {
+      all: 16,
+      start: 6,
+      quick: 10,
+      vegetarian: 8,
+      saved: 1,
+    })
+  })
+
+  it('filters by each individual rule', () => {
+    const saved = new Set(['mapo-tofu'])
+    const options = { query: '', savedIds: saved }
+    assert.equal(listRecipes(RECIPES, { ...options, filter: 'all' }).length, 16)
+    assert.equal(listRecipes(RECIPES, { ...options, filter: 'start' }).length, 6)
+    assert.equal(listRecipes(RECIPES, { ...options, filter: 'quick' }).length, 10)
+    assert.equal(listRecipes(RECIPES, { ...options, filter: 'vegetarian' }).length, 8)
+    assert.deepEqual(
+      listRecipes(RECIPES, { ...options, filter: 'saved' }).map((recipe) => recipe.id),
+      ['mapo-tofu'],
+    )
+    for (const recipe of RECIPES) {
+      assert.equal(matchesRecipeFilter(recipe, 'quick', saved), recipe.time <= 20)
+      assert.equal(matchesRecipeFilter(recipe, 'vegetarian', saved), recipe.vegetarian)
+      assert.equal(matchesRecipeFilter(recipe, 'start', saved), recipe.starter)
+    }
+  })
+
+  it('combines a search query with the active filter', () => {
+    const results = listRecipes(RECIPES, { query: 'tofu', filter: 'vegetarian', savedIds: new Set() })
+    assert.deepEqual(
+      results.map((recipe) => recipe.id),
+      ['tomato-tofu-soup'],
+    )
+    assert.deepEqual(
+      listRecipes(RECIPES, { query: 'tofu', filter: 'saved', savedIds: new Set(['mapo-tofu']) }).map(
+        (recipe) => recipe.id,
+      ),
+      ['mapo-tofu'],
+    )
+  })
+})
+
+describe('next steps and practice', () => {
+  it('suggests the next unfinished lesson in order', () => {
+    assert.equal(nextLesson(LESSONS, [])?.id, 'setup')
+    assert.equal(nextLesson(LESSONS, ['setup'])?.id, 'heat')
+    assert.equal(nextLesson(LESSONS, ['heat', 'setup'])?.id, 'aromatics')
+    assert.equal(nextLesson(LESSONS, LESSONS.map((lesson) => lesson.id)), null)
+  })
+
+  it('suggests the next uncooked dish in cookbook order', () => {
+    assert.equal(nextRecipeToCook(RECIPES, [])?.id, 'tomato-egg')
+    assert.equal(nextRecipeToCook(RECIPES, ['tomato-egg'])?.id, 'egg-fried-rice')
+    assert.equal(nextRecipeToCook(RECIPES, RECIPES.map((recipe) => recipe.id)), null)
+  })
+
+  it('collects practised techniques in order without duplicates', () => {
+    assert.deepEqual(practicedTechniques(RECIPES, []), [])
+    assert.deepEqual(practicedTechniques(RECIPES, ['tomato-egg']), ['mise', 'heat', 'balance'])
+    assert.deepEqual(practicedTechniques(RECIPES, ['tomato-egg', 'egg-fried-rice']), [
+      'mise',
+      'heat',
+      'balance',
+      'wok-hei',
+    ])
+    assert.deepEqual(practicedTechniques(RECIPES, ['unknown-recipe']), [])
+  })
+
+  it('formats timer values safely as mm:ss', () => {
+    assert.equal(formatTimer(0), '00:00')
+    assert.equal(formatTimer(-10), '00:00')
+    assert.equal(formatTimer(59.9), '00:59')
+    assert.equal(formatTimer(65), '01:05')
+    assert.equal(formatTimer(3599), '59:59')
+    assert.equal(formatTimer(3600), '60:00')
+  })
+})

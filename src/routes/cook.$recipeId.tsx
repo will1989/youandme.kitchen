@@ -1,9 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { RecipePage } from '../fridge/RecipePage'
+import { RecipePage } from '../school/RecipePage'
 
-export const Route = createFileRoute('/recipe/$recipeId')({
+export const Route = createFileRoute('/cook/$recipeId')({
   head: () => ({
-    meta: [{ title: '菜谱做法 · 冰箱清道夫' }],
+    meta: [{ title: 'A recipe to cook · Wokwise' }],
   }),
   component: RecipeRoute,
 })

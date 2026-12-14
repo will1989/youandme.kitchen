@@ -1,0 +1,319 @@
+import { expect, test, type Page } from '@playwright/test'
+
+interface StoredProgress {
+  completedLessonIds: string[]
+  cookedRecipeIds: string[]
+  savedRecipeIds: string[]
+}
+
+const errorsByPage = new WeakMap<Page, string[]>()
+const allowsNotFoundByPage = new WeakSet<Page>()
+const UNESCO_URL =
+  'https://ich.unesco.org/en/RL/chinese-cuisine-knowledge-and-practices-of-the-chinese-people-regarding-the-preparation-and-enjoyment-of-food-02444'
+
+test.beforeEach(async ({ page }) => {
+  const errors: string[] = []
+  errorsByPage.set(page, errors)
+  page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`))
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(`console: ${message.text()}`)
+  })
+})
+
+test.afterEach(async ({ page }) => {
+  const errors = errorsByPage.get(page) ?? []
+  const unexpected = allowsNotFoundByPage.has(page)
+    ? errors.filter((error) => !error.includes('Failed to load resource: the server responded with a status of 404'))
+    : errors
+  expect(unexpected).toEqual([])
+})
+
+async function waitForHydration(page: Page) {
+  await page.waitForFunction(() => document.documentElement.dataset.hydrated === 'true')
+}
+
+async function openApp(page: Page, path: string) {
+  await page.goto(path, { waitUntil: 'networkidle' })
+  await waitForHydration(page)
+  await page.waitForTimeout(250)
+}
+
+async function readProgress(page: Page): Promise<StoredProgress | null> {
+  return page.evaluate(() => JSON.parse(window.localStorage.getItem('wokwise:v1') ?? 'null') as StoredProgress | null)
+}
+
+async function chipLabels(page: Page): Promise<string[]> {
+  return page
+    .locator('.filter-chip')
+    .evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const label = node.firstChild?.textContent?.trim() ?? ''
+        const count = node.querySelector('.filter-count')?.textContent?.trim() ?? ''
+        return `${label} ${count}`
+      }),
+    )
+}
+
+async function layoutAudit(page: Page) {
+  return page.evaluate(() => ({
+    width: document.documentElement.scrollWidth,
+    viewport: window.innerWidth,
+  }))
+}
+
+test('home page introduces Wokwise and links into the first lesson', async ({ page }) => {
+  await openApp(page, '/')
+  await expect(page).toHaveTitle('Wokwise — Chinese cooking, finally made clear.')
+  await expect(page.locator('h1')).toContainText('Chinese cooking,')
+  await expect(page.locator('h1')).toContainText('finally made clear.')
+  await expect(page.locator('.kitchen-count')).toHaveText('0/6')
+  await expect(page.locator('.stat-number')).toHaveText(['06', '16', '11', '00'])
+  await expect(page.getByRole('link', { name: /Start Lesson 01/ }).first()).toHaveAttribute('href', '/learn/setup')
+  await expect(page.locator('.heritage-band')).toContainText('December 2026')
+  await expect(page.locator('.heritage-band')).toContainText('not affiliated with UNESCO')
+  await expect(page.locator('.heritage-link')).toHaveAttribute('href', UNESCO_URL)
+})
+
+test('a lesson quiz marks the lesson complete only on the right answer and persists it', async ({ page }) => {
+  await openApp(page, '/learn')
+  await expect(page.locator('.lesson-row')).toHaveCount(6)
+  await expect(page.locator('.lesson-row').first()).toHaveClass(/is-next/)
+  await expect(page.locator('.course-summary [role="progressbar"]')).toBeVisible()
+  await page.locator('.lesson-row').first().click()
+  await page.waitForURL('**/learn/setup')
+  await expect(page.locator('.lesson-page h1')).toHaveText('Set up like a home cook')
+
+  const radios = page.getByRole('radio')
+  await expect(radios).toHaveCount(3)
+  await radios.nth(0).check()
+  await page.getByRole('button', { name: 'Check answer' }).click()
+  await expect(page.locator('.quiz-try-again')).toContainText('Not quite')
+  await expect(page.locator('.kitchen-count')).toHaveText('0/6')
+  expect((await readProgress(page))?.completedLessonIds ?? []).toEqual([])
+
+  await radios.nth(1).check()
+  await page.getByRole('button', { name: 'Check answer' }).click()
+  await expect(page.locator('.quiz-feedback')).toContainText('Exactly right. Lesson marked complete.')
+  await expect(page.locator('.kitchen-count')).toHaveText('1/6')
+  expect((await readProgress(page))?.completedLessonIds).toEqual(['setup'])
+  await expect(page.getByRole('link', { name: /Next lesson: Read your wok's heat/ })).toHaveAttribute('href', '/learn/heat')
+  await expect(page.locator('a.practice-card')).toHaveAttribute('href', '/cook/tomato-egg')
+
+  await page.reload({ waitUntil: 'networkidle' })
+  await waitForHydration(page)
+  await expect(page.locator('.lesson-done-banner')).toBeVisible()
+  await expect(page.locator('.kitchen-count')).toHaveText('1/6')
+  expect((await readProgress(page))?.completedLessonIds).toEqual(['setup'])
+})
+
+test('the cookbook can search by pinyin, filter, and save a dish', async ({ page }) => {
+  await openApp(page, '/cook')
+  await expect(page).toHaveTitle('The cookbook · Wokwise')
+  await expect(page.locator('.dish-card')).toHaveCount(16)
+  expect(await chipLabels(page)).toEqual([
+    'All dishes 16',
+    'Start here 6',
+    'Under 20 min 10',
+    'Vegetarian 8',
+    'Saved 0',
+  ])
+
+  await page.getByRole('searchbox', { name: 'Search dishes, ingredients or techniques' }).fill('fanqie')
+  await expect(page.locator('.dish-card')).toHaveCount(2)
+  await expect(page.locator('.dish-name')).toHaveText(['Tomato & Egg Stir-Fry', 'Tomato & Soft Tofu Soup'])
+  await page.getByRole('button', { name: 'Clear search', exact: true }).click()
+  await expect(page.locator('.dish-card')).toHaveCount(16)
+
+  await page.locator('.filter-chip', { hasText: 'Start here' }).click()
+  await expect(page.locator('.dish-card')).toHaveCount(6)
+  await page.locator('.filter-chip', { hasText: 'Vegetarian' }).click()
+  await expect(page.locator('.dish-card')).toHaveCount(8)
+  await page.locator('.filter-chip', { hasText: 'Saved' }).click()
+  await expect(page.locator('.empty-state')).toContainText('Nothing saved yet.')
+  await page.locator('.filter-chip', { hasText: 'All dishes' }).click()
+  await expect(page.locator('.dish-card')).toHaveCount(16)
+
+  await page.getByRole('button', { name: 'Save Tomato & Egg Stir-Fry' }).click()
+  await expect(page.locator('.filter-chip', { hasText: 'Saved' })).toContainText('1')
+  expect((await readProgress(page))?.savedRecipeIds).toEqual(['tomato-egg'])
+  await page.locator('.filter-chip', { hasText: 'Saved' }).click()
+  await expect(page.locator('.dish-card')).toHaveCount(1)
+
+  await page.reload({ waitUntil: 'networkidle' })
+  await waitForHydration(page)
+  await expect(page.locator('.dish-card').first()).toBeVisible()
+  await expect(
+    page.locator('.dish-card').first().getByRole('button', { name: 'Remove Tomato & Egg Stir-Fry from saved' }),
+  ).toBeVisible()
+
+  await page.getByRole('searchbox', { name: 'Search dishes, ingredients or techniques' }).fill('wok hei')
+  await expect(page.locator('.dish-card')).toHaveCount(1)
+  await expect(page.locator('.dish-name')).toHaveText(['Hand-Torn Cabbage with Black Vinegar'])
+})
+
+test('recipe cook-along runs through steps, timer, save and cook completion', async ({ page }) => {
+  await openApp(page, '/cook/tomato-egg')
+  await expect(page.locator('h1')).toHaveText('Tomato & Egg Stir-Fry')
+  await expect(page.locator('.ing-ready-count')).toHaveText('0 / 6 ready')
+  await page.locator('.ingredient-row').first().click()
+  await expect(page.locator('.ing-ready-count')).toHaveText('1 / 6 ready')
+
+  await page.getByRole('button', { name: 'Save Tomato & Egg Stir-Fry' }).click()
+  await expect(page.getByRole('button', { name: 'Remove Tomato & Egg Stir-Fry from saved' })).toContainText('Saved')
+  await page.getByRole('button', { name: /Start cooking/ }).click()
+  await page.getByRole('button', { name: 'Start cook-along' }).click()
+  await expect(page.locator('.cook-count')).toContainText('Step 1 of 5')
+
+  await page.getByRole('button', { name: 'Next step' }).click()
+  await expect(page.locator('.cook-count')).toContainText('Step 2 of 5')
+  await expect(page.locator('.timer-digits')).toHaveText('00:40')
+  await page.getByRole('button', { name: 'Start timer' }).click()
+  await expect(page.locator('.timer-digits')).not.toHaveText('00:40', { timeout: 5000 })
+  await page.getByRole('button', { name: 'Pause timer' }).click()
+  const pausedAt = await page.locator('.timer-digits').innerText()
+  await page.waitForTimeout(700)
+  await expect(page.locator('.timer-digits')).toHaveText(pausedAt)
+
+  for (let step = 0; step < 8; step += 1) {
+    const finish = page.getByRole('button', { name: 'Finish & mark cooked' })
+    if (await finish.count()) {
+      await finish.click()
+      break
+    }
+    await page.getByRole('button', { name: 'Next step' }).click()
+  }
+  await expect(page.locator('.cook-done h2')).toHaveText('Gōngxǐ! You made it.')
+  expect((await readProgress(page))?.cookedRecipeIds).toEqual(['tomato-egg'])
+  expect((await readProgress(page))?.savedRecipeIds).toEqual(['tomato-egg'])
+
+  await page.reload({ waitUntil: 'networkidle' })
+  await waitForHydration(page)
+  await expect(page.locator('.meta-cooked')).toContainText('Cooked before')
+  await expect(page.locator('.cook-start-btn')).toContainText('Cook it again')
+  await expect(page.locator('.technique-chip')).toHaveCount(3)
+})
+
+test('pantry guide filters ingredients and links techniques to recipes', async ({ page }) => {
+  await openApp(page, '/pantry')
+  await expect(page.locator('.pantry-card')).toHaveCount(15)
+  await expect(page.locator('.technique-card')).toHaveCount(11)
+  await expect(page.locator('#pantry-title')).toHaveText("What's in the bottle?")
+  await expect(page.locator('#techniques-title')).toHaveText('The moves behind the meal.')
+
+  await page.locator('.pantry-filter .filter-chip', { hasText: 'Starter shelf' }).click()
+  await expect(page.locator('.pantry-card')).toHaveCount(8)
+  await page.locator('.pantry-filter .filter-chip', { hasText: 'All pantry' }).click()
+  await expect(page.locator('.pantry-card')).toHaveCount(15)
+
+  await page.getByRole('link', { name: 'Technique handbook' }).click()
+  await expect(page).toHaveURL(/#techniques$/)
+  await expect(page.locator('#steam .technique-practice')).toHaveAttribute('href', '/cook/steamed-sea-bass')
+  await page.locator('#steam .technique-practice').click()
+  await page.waitForURL('**/cook/steamed-sea-bass')
+  await expect(page.locator('.recipe-page h1')).toHaveText('Cantonese Steamed Sea Bass')
+})
+
+test('unknown lesson and dish routes show the branded missing states', async ({ page }) => {
+  allowsNotFoundByPage.add(page)
+  await openApp(page, '/learn/not-a-lesson')
+  await expect(page.locator('.missing-card h1')).toHaveText("That page isn't in the lesson plan.")
+  await expect(page.getByRole('link', { name: 'See all lessons' })).toHaveAttribute('href', '/learn')
+
+  await openApp(page, '/cook/not-a-dish')
+  await expect(page.locator('.missing-card h1')).toHaveText("That dish isn't on the menu tonight.")
+  await expect(page.getByRole('link', { name: 'Back to the cookbook' })).toHaveAttribute('href', '/cook')
+})
+
+test('my kitchen reflects progress and resets only after confirmation', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem(
+      'wokwise:v1',
+      JSON.stringify({
+        completedLessonIds: ['setup'],
+        cookedRecipeIds: ['tomato-egg'],
+        savedRecipeIds: ['tomato-egg'],
+      }),
+    )
+  })
+  await openApp(page, '/my-kitchen')
+  await expect(page.locator('.stat-number')).toHaveText(['01', '01', '01', '03'])
+  await expect(page.locator('.kitchen-count')).toHaveText('1/6')
+  await expect(page.locator('.kitchen-next-grid')).toContainText("Read your wok's heat")
+  await expect(page.locator('.kitchen-next-grid')).toContainText('Egg Fried Rice')
+  await expect(page.locator('.kitchen-library').first().locator('.dish-card')).toHaveCount(1)
+
+  await page.getByRole('button', { name: 'Reset my progress' }).click()
+  await expect(page.getByRole('button', { name: 'Keep my progress' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Yes, reset everything' })).toBeVisible()
+  await page.getByRole('button', { name: 'Keep my progress' }).click()
+  await expect(page.getByRole('button', { name: 'Reset my progress' })).toBeVisible()
+  expect((await readProgress(page))?.completedLessonIds).toEqual(['setup'])
+
+  await page.getByRole('button', { name: 'Reset my progress' }).click()
+  await page.getByRole('button', { name: 'Yes, reset everything' }).click()
+  await expect(page.locator('.kitchen-reset-note')).toContainText('Your kitchen is fresh again.')
+  await expect(page.locator('.stat-number')).toHaveText(['00', '00', '00', '00'])
+  await expect(page.locator('.kitchen-count')).toHaveText('0/6')
+  expect(await readProgress(page)).toEqual({ completedLessonIds: [], cookedRecipeIds: [], savedRecipeIds: [] })
+})
+
+test('malformed local progress falls back to a fresh kitchen without crashing', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem('wokwise:v1', '{this-is-not-json')
+  })
+  await openApp(page, '/')
+  await expect(page.locator('.kitchen-count')).toHaveText('0/6')
+  await expect(page.locator('.hero h1')).toContainText('Chinese cooking,')
+  await openApp(page, '/my-kitchen')
+  await expect(page.locator('.stat-number')).toHaveText(['00', '00', '00', '00'])
+})
+
+test.describe('mobile layout', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test('the mobile menu navigates and pages do not overflow horizontally', async ({ page }) => {
+    await openApp(page, '/')
+    expect(await layoutAudit(page)).toEqual({ width: 390, viewport: 390 })
+    const toggle = page.locator('.menu-toggle')
+    await expect(toggle).toHaveAttribute('aria-label', 'Open menu')
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(page.locator('#mobile-nav')).toBeVisible()
+    await expect(page.locator('.mobile-nav-link')).toHaveCount(4)
+
+    await page.locator('.mobile-nav-link', { hasText: 'Cookbook' }).click()
+    await page.waitForURL('**/cook')
+    await expect(page.locator('#mobile-nav')).toHaveCount(0)
+    await expect(page.locator('.dish-card')).toHaveCount(16)
+    expect(await layoutAudit(page)).toEqual({ width: 390, viewport: 390 })
+
+    await page.locator('.dish-name a').first().click()
+    await page.waitForURL('**/cook/tomato-egg')
+    await expect(page.locator('.recipe-page h1')).toHaveText('Tomato & Egg Stir-Fry')
+    expect(await layoutAudit(page)).toEqual({ width: 390, viewport: 390 })
+
+    for (const path of ['/learn', '/learn/setup', '/pantry', '/my-kitchen']) {
+      await openApp(page, path)
+      expect(await layoutAudit(page)).toEqual({ width: 390, viewport: 390 })
+    }
+  })
+})
+
+test.describe('dark appearance', () => {
+  test.use({ colorScheme: 'dark' })
+
+  test('dark tokens are applied to the landing page', async ({ page }) => {
+    await openApp(page, '/')
+    const appearance = await page.evaluate(() => {
+      const styles = getComputedStyle(document.documentElement)
+      return {
+        prefersDark: window.matchMedia('(prefers-color-scheme: dark)').matches,
+        paper: styles.getPropertyValue('--a7s-paper').trim(),
+        ink: styles.getPropertyValue('--a7s-ink').trim(),
+      }
+    })
+    expect(appearance).toEqual({ prefersDark: true, paper: '#16120e', ink: '#f3e9d8' })
+    await expect(page.locator('.hero')).toBeVisible()
+  })
+})

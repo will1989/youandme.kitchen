@@ -1,17 +1,12 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Link, Scripts, createRootRoute } from '@tanstack/react-router'
 import { type ReactNode, useEffect } from 'react'
-import {
-  SiteFooter,
-  SiteHeader,
-  ShoppingDrawer,
-  Toaster,
-} from '../fridge/components'
-import { hydrateFridge } from '../fridge/store'
+import { SiteFooter, SiteHeader } from '../school/components'
+import { hydrateProgress } from '../school/store'
 import styles from '../style.css?url'
 
-const defaultTitle = '冰箱清道夫 · 今晚吃什么，交给冰箱'
+const defaultTitle = 'Wokwise — Chinese cooking, finally made clear.'
 const defaultDescription =
-  '勾一勾冰箱里现有的食材，冰箱清道夫按「用得上得多、缺得少」替你排好今晚的菜，附做法和缺料买菜清单。'
+  'An independent, local-first introduction to Chinese home cooking. Six short lessons, sixteen everyday dishes, eleven kitchen techniques.'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -33,24 +28,22 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: ReactNode }) {
   useEffect(() => {
-    hydrateFridge()
+    hydrateProgress()
     document.documentElement.dataset.hydrated = 'true'
   }, [])
 
   return (
-    <html lang="zh-CN">
+    <html lang="en">
       <head>
         <HeadContent />
       </head>
       <body>
         <a className="skip-link" href="#main">
-          跳到主要内容
+          Skip to main content
         </a>
         <SiteHeader />
         {children}
         <SiteFooter />
-        <ShoppingDrawer />
-        <Toaster />
         <Scripts />
       </body>
     </html>
@@ -59,15 +52,22 @@ function RootDocument({ children }: { children: ReactNode }) {
 
 function NotFound() {
   return (
-    <main id="main" className="page detail-page">
-      <div className="detail-missing">
-        <span aria-hidden="true">🍽️</span>
-        <p className="eyebrow">404 · PAGE NOT FOUND</p>
-        <h1>这页不在今晚的菜单里</h1>
-        <p>可能是地址写错了。回菜单看看，冰箱里总有一道能做的。</p>
-        <a href="/" className="button button--primary">
-          回到今晚的菜单
-        </a>
+    <main id="main" className="page missing-page">
+      <div className="wrap">
+        <div className="missing-card">
+          <span className="missing-art" aria-hidden="true">
+            🍜
+          </span>
+          <p className="eyebrow">404 · Page not found</p>
+          <h1>This page slipped off the stove.</h1>
+          <p>
+            The link may be mistyped or the page has moved. Head back to Wokwise and pick up where you
+            left off.
+          </p>
+          <Link to="/" className="btn btn--primary">
+            Back to Wokwise
+          </Link>
+        </div>
       </div>
     </main>
   )

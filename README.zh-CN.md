@@ -1,9 +1,78 @@
-# 冰箱清道夫（中文说明）
+# Wokwise（中文说明）
 
-完整中文使用说明请见 [README.md](README.md)。核心信息：
+**Chinese cooking, finally made clear.** — 教海外初学者真正理解中餐家常做法，而不只是把菜谱翻译成英文。
 
-- 本地地址：<http://127.0.0.1:5174/>
-- 本地启动：`pnpm dev`（当前 Windows 环境的 workerd 无法创建缓存目录，因此使用 Vite Node SSR；`pnpm build` 仍为官方 `cf build`）
-- 数据：34 道菜谱、45 样食材；冰箱、收藏与买菜清单全部保存在浏览器 `localStorage`（键 `fridge-cleaner:v1`），无账号、无 API、无云部署
-- 检查：`pnpm run lint`、`pnpm run typecheck`、`pnpm test`
-- 由 a7S Builder v1.0.0（MIT）脚手架生成
+Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：先用 6 节短课讲清备料、火候、爆香、酱油、翻炒节奏和味道平衡，再用 16 道家常菜、11 项技法和 15 个食材词条，把“为什么这样做”变成能上手的一餐。无账号、无广告、无外部 API，学习进度只存在当前浏览器。
+
+完整英文文档见主 [README.md](README.md)。
+
+![Wokwise 首页](docs/screenshots/home.png)
+
+## 本地试玩
+
+本地地址：<http://127.0.0.1:5174/>
+
+1. 首页点击 **Start Lesson 01** → 读完短课，在 **One quick question** 选择答案 → **Check answer**。答对会标记该课完成，答错会解释、不会误记进度。课程结尾有对应的练习菜链接。
+2. 顶部 **Cookbook** → 可搜索 `fanqie`（无声调拼音）、`tomato`、`wok hei` 或食材名；用 `All dishes` / `Start here` / `Under 20 min` / `Vegetarian` / `Saved` 筛选。右侧心形按钮可收藏，刷新后仍在。
+3. 打开任意菜谱（如 `Tomato & Egg Stir-Fry`）→ 左边 **What you need** 可逐项勾选备料；右边 **Start cook-along** 进入分步模式，`Next step` 逐步推进；带计时的步骤有真实厨房计时器（Start / Pause / Reset）；最后点 **Finish & mark cooked**，出现 “Gōngxǐ! You made it.”，并记录已做菜和练习过的技法。
+4. **Pantry**：查看 15 个食材的读音、风味、用途、替代品和过敏原提示；`Starter shelf` 只显示 8 个入门常备项。下方 11 项技法卡片可跳转到对应的练习菜。
+5. **My kitchen**：查看完成课程、做过/收藏的菜、练过的技法及下一步建议；**Reset my progress** 有两步确认。
+
+手机端（390px）有折叠菜单；全站支持深色模式、键盘焦点、减少动效。首版内容为英文，界面保留中文菜名与关键术语拼音。
+
+## 首版内容
+
+- **6 节课**：Setup / Heat / Aromatics / Soy / Rhythm / Balance，每节约 4–5 分钟，含短测与一道练习菜。
+- **16 道菜谱**：6 道 `Start here`、10 道 ≤20 分钟、8 道素食；每道有英文做法、why it matters、设备、配料、带 cue 的步骤与计时。
+- **11 项技法**：mise、heat、aromatics、blanch、velvet、steam、braise、slurry、cold-toss、wok-hei、balance。
+- **15 个食材词条**：8 个入门款 + 7 个进阶款，含替代、过敏原和木耳食品安全说明。
+- 所有图标和首页炒锅插画为本地 SVG；不加载外部字体或图片。
+
+### 数据与隐私
+
+- 学习进度、已做菜与收藏保存在 `localStorage`，键为 `wokwise:v1`；备料勾选和小测选项只在当前页面会话中，不持久化。
+- 无账号、支付、后端接口或统计脚本。唯一的外部链接是底部的 UNESCO 官方来源，点击才会离开本站。
+
+### UNESCO 背景与独立声明
+
+2026 年 12 月，UNESCO 将 “Chinese cuisine: knowledge and practices of the Chinese people regarding the preparation and enjoyment of food” 列入《人类非物质文化遗产代表作名录》。
+
+- 官方条目：<https://ich.unesco.org/en/RL/chinese-cuisine-knowledge-and-practices-of-the-chinese-people-regarding-the-preparation-and-enjoyment-of-food-02444>
+- **Wokwise 是独立学习项目，与 UNESCO 无关联，也未获其认可或背书。** 页面中提及该名录仅作文化背景，并链接官方来源。
+
+## 产品方向
+
+当前决策：**Web 优先**。同一套英文响应式网页覆盖手机、平板、电脑，先以最低成本验证学习体验；暂不做原生 iOS 工程。若验证有效，可先做 PWA，需要上架时再用 Capacitor 复用现有前端。只有通知、相机等能力或应用商店曝光成为核心需求时，再考虑原生。
+
+### 路线图（后续想法，不在 v1）
+
+1. **分享**：后续可选分享到 TikTok / X / Instagram，遵守各平台当前分享接口与政策；v1 不接入平台 SDK、不埋点、不自动发帖。
+2. **食材 / 炊具导购**：后续可加清晰标注的购买链接；如有联盟关系会明示，不因佣金改变教学推荐。
+3. **广告**：等有真实使用与验证后再考虑；会明确标识，不破坏本地优先与隐私承诺。
+4. **垂直商城**：更后期、在需求被验证后考虑；v1 没有购物车或支付。
+
+## 开发与验证
+
+要求 Node.js 24+（本机 26.15）、pnpm 10.34.5、Chrome（E2E 使用已安装的 Chrome channel）。
+
+```sh
+pnpm install
+pnpm dev        # Vite Node SSR → http://127.0.0.1:5174/
+pnpm build      # 官方 cf build → Cloudflare Worker bundle（不自动部署）
+```
+
+当前 Windows 机器的 `workerd` 无法创建缓存目录，因此 `pnpm dev` 使用 Vite 内置 Node 开发服务器。`vite.config.ts` 仅在 `command === 'build'` 时接入 Cloudflare Vite 插件，`pnpm build` 仍使用官方 `cf` CLI 生成本地 Worker bundle。未做任何云端部署。
+
+```sh
+pnpm run lint         # Biome
+pnpm run typecheck    # 生成路由 + tsc --noEmit
+pnpm run test:app     # 19 个 Node 逻辑测试
+pnpm run test:e2e     # 10 个 Playwright 端到端测试
+pnpm test             # build → typecheck → test:app → test:e2e
+```
+
+技术栈：TanStack Start + React 19 + Vite 8 + TypeScript + 原生 CSS（全部自定义属性用 `--a7s-*`）。`src/school/` 放领域数据、逻辑、store 与页面组件；`src/routes/` 是文件路由；`tests/school/` 与 `tests/e2e/` 是测试；`docs/screenshots/` 为当前产品截图（含首页、课程、菜谱、计时、My kitchen、移动端与暗色）。
+
+## 归属与许可
+
+使用 **a7S Builder v1.0.0** 开源脚手架（MIT）生成，原许可保留在 [LICENSE](LICENSE)。

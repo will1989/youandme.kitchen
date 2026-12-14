@@ -1,0 +1,277 @@
+import { Link, useRouterState } from '@tanstack/react-router'
+import { useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
+import { LESSONS } from './data'
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CheckIcon, ClockIcon, CloseIcon, HeartIcon, MenuIcon, SparkIcon, UtensilsIcon, WokMark } from './icons'
+import { toggleSavedRecipe, useProgress } from './store'
+import type { Recipe } from './types'
+import { LEVEL_LABELS } from './recipes'
+
+const NAV_ITEMS = [
+  { to: '/learn', label: 'Learn', match: '/learn' },
+  { to: '/cook', label: 'Cookbook', match: '/cook' },
+  { to: '/pantry', label: 'Pantry', match: '/pantry' },
+] as const
+
+export function Brand() {
+  return (
+    <Link to="/" className="brand" aria-label="Wokwise — home">
+      <span className="brand-seal" aria-hidden="true">
+        <WokMark size={27} />
+      </span>
+      <span className="brand-words">
+        <span className="brand-name">Wokwise</span>
+        <span className="brand-sub">Chinese cooking, made clear</span>
+      </span>
+    </Link>
+  )
+}
+
+function isActive(pathname: string, prefix: string) {
+  return pathname === prefix || pathname.startsWith(`${prefix}/`)
+}
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false)
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const { completedLessonIds } = useProgress()
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: close the mobile menu whenever the route changes
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!open) return
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
+
+  return (
+    <header className="site-header">
+      <div className="wrap header-inner">
+        <Brand />
+        <nav className="desktop-nav" aria-label="Primary">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className={`nav-link${isActive(pathname, item.match) ? ' is-active' : ''}`}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="header-actions">
+          <Link
+            to="/my-kitchen"
+            className={`kitchen-link${isActive(pathname, '/my-kitchen') ? ' is-active' : ''}`}
+            aria-label={`My kitchen: ${completedLessonIds.length} of ${LESSONS.length} lessons complete`}
+          >
+            <UtensilsIcon size={17} />
+            <span className="kitchen-link-label">My kitchen</span>
+            <span className="kitchen-count" aria-hidden="true">
+              {completedLessonIds.length}/{LESSONS.length}
+            </span>
+          </Link>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <CloseIcon size={22} /> : <MenuIcon size={22} />}
+          </button>
+        </div>
+      </div>
+      {open ? (
+        <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile primary">
+          <div className="wrap mobile-nav-inner">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`mobile-nav-link${isActive(pathname, item.match) ? ' is-active' : ''}`}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              to="/my-kitchen"
+              className={`mobile-nav-link${isActive(pathname, '/my-kitchen') ? ' is-active' : ''}`}
+            >
+              My kitchen
+            </Link>
+          </div>
+        </nav>
+      ) : null}
+    </header>
+  )
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <div className="wrap footer-grid">
+        <div className="footer-brand">
+          <Brand />
+          <p className="footer-note">
+            A calm, practical introduction to Chinese home cooking. Learn the why, practise the moves,
+            and make the dishes your own.
+          </p>
+        </div>
+        <div className="footer-col">
+          <h2 className="footer-heading">Explore</h2>
+          <Link to="/learn">The little course</Link>
+          <Link to="/cook">The cookbook</Link>
+          <Link to="/pantry">Pantry &amp; techniques</Link>
+          <Link to="/my-kitchen">My kitchen</Link>
+        </div>
+        <div className="footer-col footer-col--source">
+          <h2 className="footer-heading">A note on heritage</h2>
+          <p>
+            Chinese cuisine was inscribed on UNESCO&apos;s Representative List in December 2026.
+            Wokwise is an independent project, not affiliated with or endorsed by UNESCO.
+          </p>
+          <a href="https://ich.unesco.org/en/RL/chinese-cuisine-knowledge-and-practices-of-the-chinese-people-regarding-the-preparation-and-enjoyment-of-food-02444" target="_blank" rel="noreferrer">
+            Read the UNESCO entry <ArrowUpRightIcon size={14} />
+          </a>
+        </div>
+      </div>
+      <div className="wrap footer-base">
+        <p>No account. No tracking. No ads. Your progress stays in this browser.</p>
+        <p className="footer-credit">
+          An independent learning project · Built on the a7S Builder open source kit
+        </p>
+      </div>
+    </footer>
+  )
+}
+
+export function SaveButton({
+  recipeId,
+  recipeName,
+  withLabel = false,
+}: {
+  recipeId: string
+  recipeName: string
+  withLabel?: boolean
+}) {
+  const { savedRecipeIds } = useProgress()
+  const saved = savedRecipeIds.includes(recipeId)
+  const label = saved ? `Remove ${recipeName} from saved` : `Save ${recipeName}`
+  return (
+    <button
+      type="button"
+      className={`save-button${saved ? ' is-saved' : ''}${withLabel ? ' save-button--label' : ''}`}
+      aria-label={label}
+      aria-pressed={saved}
+      onClick={(event) => {
+        event.preventDefault()
+        event.stopPropagation()
+        toggleSavedRecipe(recipeId)
+      }}
+    >
+      <HeartIcon size={withLabel ? 18 : 19} filled={saved} />
+      {withLabel ? <span>{saved ? 'Saved' : 'Save dish'}</span> : null}
+    </button>
+  )
+}
+
+export function RecipeCard({ recipe }: { recipe: Recipe }) {
+  return (
+    <article className={`dish-card tone-${recipe.tone}`}>
+      <div className="dish-art">
+        <span className="dish-art-shape dish-art-shape--one" aria-hidden="true" />
+        <span className="dish-art-shape dish-art-shape--two" aria-hidden="true" />
+        <span className="dish-emoji" aria-hidden="true">
+          {recipe.emoji}
+        </span>
+        <span className="dish-art-label">{recipe.starter ? 'Start here' : LEVEL_LABELS[recipe.level]}</span>
+        <SaveButton recipeId={recipe.id} recipeName={recipe.name} />
+      </div>
+      <div className="dish-body">
+        <p className="dish-kicker">
+          <span className="dish-chinese" lang="zh-Hans">
+            {recipe.chinese}
+          </span>
+          <span className="dish-pinyin">{recipe.pinyin}</span>
+        </p>
+        <h3 className="dish-name">
+          <Link to="/cook/$recipeId" params={{ recipeId: recipe.id }}>
+            {recipe.name}
+          </Link>
+        </h3>
+        <p className="dish-desc">{recipe.description}</p>
+        <div className="dish-meta">
+          <span>
+            <ClockIcon size={16} /> {recipe.time} min
+          </span>
+          <span>{LEVEL_LABELS[recipe.level]}</span>
+          {recipe.vegetarian ? <span className="dish-meta-veg">Vegetarian</span> : null}
+        </div>
+        <div className="dish-footer">
+          <span>{recipe.techniques.length} techniques</span>
+          <span className="dish-link">
+            See recipe <ArrowRightIcon size={16} />
+          </span>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+export function BackLink({ to, children }: { to: '/learn' | '/cook' | '/pantry' | '/my-kitchen'; children: ReactNode }) {
+  return (
+    <Link to={to} className="back-link">
+      <ArrowLeftIcon size={16} /> {children}
+    </Link>
+  )
+}
+
+export function PageEyebrow({ children }: { children: ReactNode }) {
+  return (
+    <p className="eyebrow">
+      <SparkIcon size={13} /> {children}
+    </p>
+  )
+}
+
+export function ProgressBar({ value, max, label }: { value: number; max: number; label: string }) {
+  const percent = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0
+  return (
+    <div
+      className="progress-track"
+      role="progressbar"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={max}
+      aria-valuenow={value}
+    >
+      <span className="progress-fill" style={{ width: `${percent}%` }} />
+    </div>
+  )
+}
+
+export function StatCard({ number, label, note }: { number: string; label: string; note?: string }) {
+  return (
+    <div className="stat-card">
+      <span className="stat-number">{number}</span>
+      <span className="stat-label">{label}</span>
+      {note ? <span className="stat-note">{note}</span> : null}
+    </div>
+  )
+}
+
+export function CompletedMark({ children }: { children: ReactNode }) {
+  return (
+    <span className="done-pill">
+      <CheckIcon size={14} /> {children}
+    </span>
+  )
+}
