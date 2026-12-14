@@ -45,3 +45,6 @@ jobs:
 
       - name: Build Cloudflare Worker bundle
         run: pnpm run build
+
+      - name: Build static GitHub Pages export
+        run: pnpm run build:pages

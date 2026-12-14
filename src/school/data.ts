@@ -1,6 +1,6 @@
-import { PANTRY, TECHNIQUES } from './guides'
-import { LESSONS } from './lessons'
-import { LEVEL_LABELS, RECIPES } from './recipes'
+import { PANTRY, TECHNIQUES } from './guides.ts'
+import { LESSONS } from './lessons.ts'
+import { LEVEL_LABELS, RECIPES } from './recipes.ts'
 
 export { LESSONS, LEVEL_LABELS, PANTRY, RECIPES, TECHNIQUES }
 
