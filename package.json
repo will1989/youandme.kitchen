@@ -4,13 +4,13 @@
   "private": true,
   "license": "MIT",
   "author": "A7s AI <builder@a7s.ai>",
-  "homepage": "https://github.com/will1989/wokwise#readme",
+  "homepage": "https://github.com/will1989/youandme.kitchen#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/will1989/wokwise.git"
+    "url": "git+https://github.com/will1989/youandme.kitchen.git"
   },
   "bugs": {
-    "url": "https://github.com/will1989/wokwise/issues"
+    "url": "https://github.com/will1989/youandme.kitchen/issues"
   },
   "type": "module",
   "packageManager": "pnpm@10.34.5",
