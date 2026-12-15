@@ -71,7 +71,8 @@ test('home page introduces Wokwise and links into the first lesson', async ({ pa
   await expect(page.getByRole('link', { name: /Start Lesson 01/ }).first()).toHaveAttribute('href', '/learn/setup')
   await expect(page.locator('.heritage-band')).toContainText('December 2026')
   await expect(page.locator('.heritage-band')).toContainText('not affiliated with UNESCO')
-  await expect(page.locator('.heritage-link')).toHaveAttribute('href', UNESCO_URL)
+  await expect(page.locator('.heritage-link:not(.heritage-link--local)')).toHaveAttribute('href', UNESCO_URL)
+  await expect(page.getByRole('link', { name: 'Explore food as care' })).toHaveAttribute('href', '/heritage')
 })
 
 test('a lesson quiz marks the lesson complete only on the right answer and persists it', async ({ page }) => {
@@ -275,6 +276,37 @@ test('malformed local progress falls back to a fresh kitchen without crashing', 
   await expect(page.locator('.stat-number')).toHaveText(['00', '00', '00', '00'])
 })
 
+test('the Heritage Kitchen opens eight food stories with safety notes and a checkable mise en place', async ({ page }) => {
+  await openApp(page, '/heritage')
+  await expect(page).toHaveTitle('Food as care · The Heritage Kitchen · Wokwise')
+  await expect(page.locator('.heritage-page h1')).toContainText('Food as care.')
+  await expect(page.locator('.care-notice')).toContainText('Food, not a prescription.')
+  await expect(page.locator('.care-dish-grid .dish-card')).toHaveCount(8)
+  await expect(page.locator('.care-dish-grid a.dish-link')).toHaveCount(8)
+  await expect(page.locator('.care-concept-card')).toHaveCount(4)
+  await expect(page.locator('.care-principle-list li')).toHaveCount(5)
+  await expect(page.locator('.care-source-card')).toHaveCount(4)
+
+  await page.getByRole('link', { name: 'Read the story: Chinese Yam & Lotus Seed Congee' }).click()
+  await page.waitForURL('**/heritage/yam-lotus-congee')
+  await expect(page.locator('.heritage-recipe-page h1')).toHaveText('Chinese Yam & Lotus Seed Congee')
+  await expect(page.locator('.care-safety-panel')).toContainText('Before you serve it.')
+  expect(await page.locator('.care-safety-list li').count()).toBeGreaterThan(0)
+  await expect(page.locator('.care-reality-panel')).toContainText('What tradition says')
+  await expect(page.locator('.ing-ready-count')).toHaveText(/^0 \/ \d+ ready$/)
+  await page.locator('.ingredient-row').first().click()
+  await expect(page.locator('.ing-ready-count')).toHaveText(/^1 \/ \d+ ready$/)
+
+  await page.locator('.care-more-head a.text-link').click()
+  await page.waitForURL('**/heritage')
+  allowsNotFoundByPage.add(page)
+  await openApp(page, '/heritage/not-a-story')
+  await expect(page.locator('.missing-card h1')).toHaveText("That story isn't at this table.")
+  await page.getByRole('link', { name: 'Back to Food as care' }).click()
+  await page.waitForURL('**/heritage')
+  await expect(page.locator('.heritage-page h1')).toContainText('Food as care.')
+})
+
 test.describe('mobile layout', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
@@ -287,7 +319,7 @@ test.describe('mobile layout', () => {
     await toggle.click()
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
     await expect(page.locator('#mobile-nav')).toBeVisible()
-    await expect(page.locator('.mobile-nav-link')).toHaveCount(4)
+    await expect(page.locator('.mobile-nav-link')).toHaveCount(5)
 
     await page.locator('.mobile-nav-link', { hasText: 'Cookbook' }).click()
     await page.waitForURL('**/cook')
@@ -300,7 +332,7 @@ test.describe('mobile layout', () => {
     await expect(page.locator('.recipe-page h1')).toHaveText('Tomato & Egg Stir-Fry')
     expect(await layoutAudit(page)).toEqual({ width: 390, viewport: 390 })
 
-    for (const path of ['/learn', '/learn/setup', '/pantry', '/my-kitchen']) {
+    for (const path of ['/learn', '/learn/setup', '/pantry', '/my-kitchen', '/heritage', '/heritage/yam-lotus-congee']) {
       await openApp(page, path)
       expect(await layoutAudit(page)).toEqual({ width: 390, viewport: 390 })
     }
@@ -322,5 +354,11 @@ test.describe('dark appearance', () => {
     })
     expect(appearance).toEqual({ prefersDark: true, paper: '#16120e', ink: '#f3e9d8' })
     await expect(page.locator('.hero')).toBeVisible()
+  })
+
+  test('the Heritage Kitchen renders in dark mode', async ({ page }) => {
+    await openApp(page, '/heritage')
+    await expect(page.locator('.care-hero h1')).toContainText('Food as care.')
+    await expect(page.locator('.care-dish-grid .dish-card')).toHaveCount(8)
   })
 })

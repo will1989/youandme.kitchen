@@ -2,7 +2,7 @@
 
 **Chinese cooking, finally made clear.**
 
-Wokwise is a calm, local-first introduction to Chinese home cooking, written for curious cooks abroad. It teaches the moves behind the meal first, then turns those moves into dinner: six short lessons, sixteen everyday dishes, eleven repeatable techniques, and a practical pantry you can actually shop for.
+Wokwise is a calm, local-first introduction to Chinese home cooking, written for curious cooks abroad. It teaches the moves behind the meal first, then turns those moves into dinner: six short lessons, sixteen everyday dishes, eleven repeatable techniques, and a practical pantry you can actually shop for. A separate **Food as care** collection adds eight stories from the Chinese kitchen about everyday food traditions and the ways people care for one another around the table.
 
 No account, no ads, no external APIs. Progress stays in this browser.
 
@@ -18,7 +18,8 @@ Local address: <http://127.0.0.1:5174/>
 2. **Open the practice dish** — or go to **Cookbook**. Search `fanqie`, `tomato`, `wok hei`, or an ingredient; then narrow the sixteen dishes with `Start here`, `Under 20 min`, `Vegetarian`, or `Saved`.
 3. **Cook along.** On a recipe page, tick off the mise en place checklist, press `Start cook-along`, and move through the steps one at a time. Steps with a timer get a real kitchen timer. `Finish & mark cooked` records the dish and the techniques you practised.
 4. **Explore the Pantry & techniques.** Fifteen ingredients are explained with pronunciation, taste, swaps, and allergen notes. Every technique links back to a dish where you can practise it.
-5. **Visit My kitchen** to see lessons completed, dishes cooked, dishes saved, and the techniques you have practised. Resetting progress takes a second confirmation.
+5. **Visit Heritage → Food as care.** Eight everyday dishes are presented as cultural stories—what people make, why it matters to them, how to cook it, and what tradition does *not* claim. Tick the ingredient list as you go and read the safety notes before you begin.
+6. **Visit My kitchen** to see lessons completed, dishes cooked, dishes saved, and the techniques you have practised. Resetting progress takes a second confirmation.
 
 Everything is responsive and works in light or dark mode. On a narrow phone screen, open the menu with the button in the header.
 
@@ -29,12 +30,13 @@ Everything is responsive and works in light or dark mode. On a narrow phone scre
 - **11 technique entries** — `mise`, `heat`, `aromatics`, `blanch`, `velvet`, `steam`, `braise`, `slurry`, `cold-toss`, `wok-hei`, and `balance`, each with a cue for what to look, listen, or smell for.
 - **15 pantry entries** — eight on the starter shelf and seven worth upgrading to later; with honest substitutions, allergens, and a food-safety note for wood ear mushrooms.
 - **Cook-along mode** — numbered steps, a `The cue` note for each step, kitchen timers, and a completion screen that marks the dish and its techniques.
+- **The Heritage Kitchen: Food as care** — eight standalone food stories (Chinese yam and lotus seed congee, tangerine peel and red bean sweet soup, ginger and jujube tea, snow fungus and pear sweet soup, black sesame paste, millet and pumpkin porridge, Four-Treasure Soup, and mung bean and lily bulb soup). Each has a cultural story, a reality check, ingredients, practical steps, a tip, and its own safety notes. These are deliberately kept outside the 16-dish cookbook and its progress counts.
 
 ### Data and privacy
 
 - Progress is stored only in `localStorage` under the key `wokwise:v1`: completed lessons, cooked dishes, and saved dishes.
 - The ingredient checklist and quiz answers are in-page session state, not saved between visits.
-- There is no backend, account, payment, analytics, or third-party API. External network access is not needed to use the app; the only external link is the optional UNESCO source in the heritage band and footer.
+- There is no backend, account, payment, analytics, or third-party API. External network access is not needed to use the app. Outbound links are optional reading only: the UNESCO source in the heritage band and footer, and the National Health Commission and Centre for Food Safety sources on the Food as care page.
 
 ### A note on UNESCO's recognition
 
@@ -43,6 +45,14 @@ In December 2026, UNESCO inscribed **“Chinese cuisine: knowledge and practices
 - Official entry: <https://ich.unesco.org/en/RL/chinese-cuisine-knowledge-and-practices-of-the-chinese-people-regarding-the-preparation-and-enjoyment-of-food-02444>
 - Wokwise is an independent learning project. It is **not affiliated with, endorsed by, or associated with UNESCO**. The heritage band and the UNESCO link are informational context, not an official endorsement.
 
+### Food as care — heritage, not a prescription
+
+The Food as care collection is about everyday food traditions, not medical treatment. The pages explain cultural ideas such as qi, spleen and stomach, warm and cool foods, and black foods as **traditional lenses**, not as diagnoses or scientific measurements. The collection does not promise to cure, treat, or prevent any condition.
+
+- Read each recipe's safety notes before cooking. Use only food-grade ingredients and ordinary kitchen amounts; the collection is not a herbal prescription.
+- If you are pregnant or breastfeeding, take medicines, or manage a health condition, ask a qualified clinician how an ingredient fits your diet. Do not give herbal tonics or supplements to babies; honey is not safe for children under 12 months.
+- The National Health Commission's 2002 food–medicine ingredient list and 2024 notice, the Centre for Food Safety (Hong Kong) infant botulism guidance, and the UNESCO entry are linked on the page as sources and context. None of them endorses Wokwise.
+
 ## Screenshots
 
 | Learning | Cooking |
@@ -50,6 +60,7 @@ In December 2026, UNESCO inscribed **“Chinese cuisine: knowledge and practices
 | ![Learn page](docs/screenshots/learn.png) | ![Cookbook](docs/screenshots/cookbook.png) |
 | ![Lesson quiz](docs/screenshots/lesson-quiz.png) | ![Cook-along step with timer](docs/screenshots/cook-timer.png) |
 | ![Pantry guide](docs/screenshots/pantry.png) | ![My kitchen progress](docs/screenshots/my-kitchen.png) |
+| ![Food as care heritage collection](docs/screenshots/heritage.png) | ![Heritage recipe with safety notes](docs/screenshots/heritage-safety.png) |
 
 More product views, including mobile and dark mode, are in [`docs/screenshots/`](docs/screenshots/).
 
@@ -65,6 +76,7 @@ These are deliberately kept outside the first version so that the learning exper
 2. **Ingredient and cookware discovery** — later, clearly labelled links to shops for ingredients and tools. Affiliate relationships would be disclosed, and links would never change a lesson's recommendation without that label.
 3. **Advertising** — only after there is validated usage. Ads would be clearly marked and would not break the current local-only privacy promise.
 4. **Vertical marketplace** — much later, if the community and the learning experience validate demand. V1 contains no cart, checkout, or payments.
+5. **Language versions** — English first for now. Simplified and Traditional Chinese versions are intentionally deferred until the core learning experience is validated; Traditional Chinese would need regional wording review, and each language should get its own indexable URL rather than a client-side switch.
 
 ## Development
 
@@ -85,7 +97,7 @@ On this Windows machine the `workerd` child process could not create its cache d
 
 - **Project site:** <https://will1989.github.io/youandme.kitchen/>
 - [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds, uploads, and deploys `dist-pages/client/` on every push to `main` and on manual dispatch.
-- `pnpm run build:pages` pre-renders 27 routes (home, learn, cook, pantry, my-kitchen, six lessons, and sixteen recipes), plus a branded `404.html` fallback and `.nojekyll`. It passes `WOKWISE_BASE_PATH` to Vite and TanStack Router; the local default is `/youandme.kitchen/`. CI supplies the `base_path` output from `actions/configure-pages`, so the same code works at a project path or a custom-domain root. Root-path mode has also been verified locally with `WOKWISE_BASE_PATH=/`.
+- `pnpm run build:pages` pre-renders 36 routes (home, learn, cook, pantry, my-kitchen, six lessons, sixteen recipes, plus the `/heritage/` collection and its eight stories), plus a branded `404.html` fallback and `.nojekyll`. It passes `WOKWISE_BASE_PATH` to Vite and TanStack Router; the local default is `/youandme.kitchen/`. CI supplies the `base_path` output from `actions/configure-pages`, so the same code works at a project path or a custom-domain root. Root-path mode has also been verified locally with `WOKWISE_BASE_PATH=/`.
 - **Custom domain later:** no custom domain is attached yet. After `youandme.kitchen` is registered, add it under **Settings → Pages → Custom domain**, follow GitHub's DNS instructions (ALIAS/A records for an apex domain as documented by GitHub, or a CNAME for `www`), wait for verification, enable **Enforce HTTPS**, and re-run the `Deploy to GitHub Pages` workflow. `configure-pages` will then return an empty `base_path`; `scripts/build-pages.mjs` normalizes that to `/`, and the re-run switches links, assets, and routing to the root automatically.
 
 ### Checks
@@ -93,8 +105,8 @@ On this Windows machine the `workerd` child process could not create its cache d
 ```sh
 pnpm run lint         # Biome check
 pnpm run typecheck    # generate routes + tsc --noEmit
-pnpm run test:app     # 19 Node logic tests (data, search, filters, progress, timers)
-pnpm run test:e2e     # 10 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, mobile, dark)
+pnpm run test:app     # 22 Node logic tests (data, search, filters, progress, timers, heritage content)
+pnpm run test:e2e     # 12 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, heritage, mobile, dark)
 pnpm test             # build → typecheck → test:app → test:e2e
 pnpm run build:pages  # static export used by the GitHub Pages workflow
 ```
@@ -108,15 +120,16 @@ pnpm run build:pages  # static export used by the GitHub Pages workflow
 
 ```
 src/
-  routes/          TanStack Start file routes (/, /learn, /cook, /pantry, /my-kitchen)
+  routes/          TanStack Start file routes (/, /learn, /cook, /pantry, /my-kitchen, /heritage)
   school/
     types.ts       typed domain model: recipes, lessons, techniques, pantry, progress
     recipes.ts     16 complete recipes
     lessons.ts     6 lessons with checks and practice dishes
     guides.ts      11 techniques and 15 pantry entries
+    heritage.ts    eight Food as care stories, concepts, principles and sources
     logic.ts       pure filtering, searching and progress helpers
     store.ts       localStorage-backed progress store
-    *.tsx          pages, shared UI, icons and the original wok illustration
+    *.tsx          pages (including HeritagePage and HeritageRecipePage), shared UI, icons and the original wok illustration
   style.css        responsive light/dark visual system
 tests/
   school/          logic tests

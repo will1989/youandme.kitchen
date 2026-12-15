@@ -3,6 +3,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { LESSONS, RECIPES } from './src/school/data.ts'
+import { HERITAGE_RECIPES } from './src/school/heritage.ts'
 import site from './site.config.json' with { type: 'json' }
 
 const officialDemo = 'officialDemo' in site && site.officialDemo === true
@@ -29,6 +30,10 @@ const routerBasepath = publicBase === '/' ? '/' : publicBase.replace(/\/$/, '')
 const prerenderPages = [
   ...LESSONS.map((lesson) => ({ path: `/learn/${lesson.id}`, prerender: { enabled: true } })),
   ...RECIPES.map((recipe) => ({ path: `/cook/${recipe.id}`, prerender: { enabled: true } })),
+  ...HERITAGE_RECIPES.map((recipe) => ({
+    path: `/heritage/${recipe.id}`,
+    prerender: { enabled: true },
+  })),
 ]
 
 export default defineConfig(({ command }) => ({

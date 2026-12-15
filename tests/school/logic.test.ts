@@ -25,6 +25,13 @@ import {
   searchRecipes,
   stripDiacritics,
 } from '../../src/school/logic.ts'
+import {
+  HERITAGE_CONCEPTS,
+  HERITAGE_MAP,
+  HERITAGE_PRINCIPLES,
+  HERITAGE_RECIPES,
+  HERITAGE_SOURCES,
+} from '../../src/school/heritage.ts'
 
 describe('Wokwise data integrity', () => {
   it('ships the promised course and cookbook counts', () => {
@@ -252,5 +259,60 @@ describe('next steps and practice', () => {
     assert.equal(formatTimer(65), '01:05')
     assert.equal(formatTimer(3599), '59:59')
     assert.equal(formatTimer(3600), '60:00')
+  })
+})
+
+describe('The Heritage Kitchen data', () => {
+  it('ships eight unique food stories with lookup entries and valid tones', () => {
+    assert.equal(HERITAGE_RECIPES.length, 8)
+    const ids = HERITAGE_RECIPES.map((recipe) => recipe.id)
+    assert.equal(new Set(ids).size, ids.length)
+    for (const id of ids) assert.equal(HERITAGE_MAP.get(id)?.id, id)
+    for (const recipe of HERITAGE_RECIPES) {
+      assert.ok(['tomato', 'jade', 'gold', 'clay', 'plum'].includes(recipe.tone))
+      assert.ok(recipe.time > 0)
+      assert.ok(recipe.servings > 0)
+    }
+  })
+
+  it('gives every story real content, practical steps and kitchen safety notes', () => {
+    for (const recipe of HERITAGE_RECIPES) {
+      for (const key of ['name', 'chinese', 'pinyin', 'emoji', 'category', 'description', 'diet', 'tradition', 'reality', 'tip'] as const) {
+        assert.ok(recipe[key].trim().length > 0, `${recipe.id} has an empty ${key}`)
+      }
+      assert.ok(recipe.story.length >= 2, `${recipe.id} needs a fuller story`)
+      assert.ok(recipe.ingredients.length >= 4, `${recipe.id} needs a useful ingredient list`)
+      assert.ok(recipe.steps.length >= 3, `${recipe.id} needs real steps`)
+      assert.ok(recipe.safety.length >= 3, `${recipe.id} needs kitchen safety notes`)
+      for (const ingredient of recipe.ingredients) {
+        assert.ok(ingredient.name.trim().length > 0)
+        assert.ok(ingredient.amount.trim().length > 0)
+      }
+      for (const step of recipe.steps) assert.ok(step.text.trim().length > 0)
+      for (const note of recipe.safety) assert.ok(note.trim().length > 0)
+    }
+  })
+
+  it('frames the collection as cultural heritage with principles and sources, not treatment advice', () => {
+    assert.equal(HERITAGE_CONCEPTS.length, 4)
+    assert.equal(HERITAGE_PRINCIPLES.length, 5)
+    assert.equal(HERITAGE_SOURCES.length, 4)
+    for (const principle of HERITAGE_PRINCIPLES) {
+      assert.ok(principle.title.trim().length > 0)
+      assert.ok(principle.text.trim().length > 0)
+    }
+    for (const concept of HERITAGE_CONCEPTS) {
+      assert.ok(concept.term.trim().length > 0)
+      assert.ok(concept.chinese.trim().length > 0)
+      assert.ok(concept.pinyin.trim().length > 0)
+      assert.ok(concept.gloss.trim().length > 0)
+      assert.ok(concept.text.trim().length > 0)
+    }
+    for (const source of HERITAGE_SOURCES) {
+      assert.ok(source.title.trim().length > 0)
+      assert.ok(source.publisher.trim().length > 0)
+      assert.ok(source.href.startsWith('https://'))
+      assert.ok(source.note.trim().length > 0)
+    }
   })
 })

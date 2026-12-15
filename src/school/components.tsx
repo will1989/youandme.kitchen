@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { to: '/learn', label: 'Learn', match: '/learn' },
   { to: '/cook', label: 'Cookbook', match: '/cook' },
   { to: '/pantry', label: 'Pantry', match: '/pantry' },
+  { to: '/heritage', label: 'Heritage', match: '/heritage' },
 ] as const
 
 export function Brand() {
@@ -130,6 +131,7 @@ export function SiteFooter() {
           <Link to="/learn">The little course</Link>
           <Link to="/cook">The cookbook</Link>
           <Link to="/pantry">Pantry &amp; techniques</Link>
+          <Link to="/heritage">Food as care</Link>
           <Link to="/my-kitchen">My kitchen</Link>
         </div>
         <div className="footer-col footer-col--source">
@@ -231,7 +233,13 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
   )
 }
 
-export function BackLink({ to, children }: { to: '/learn' | '/cook' | '/pantry' | '/my-kitchen'; children: ReactNode }) {
+export function BackLink({
+  to,
+  children,
+}: {
+  to: '/learn' | '/cook' | '/pantry' | '/heritage' | '/my-kitchen'
+  children: ReactNode
+}) {
   return (
     <Link to={to} className="back-link">
       <ArrowLeftIcon size={16} /> {children}

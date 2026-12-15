@@ -110,14 +110,19 @@ export function HomePage() {
               project, not affiliated with UNESCO. We simply believe the best way to honour a living
               tradition is to cook it.
             </p>
-            <a
-              className="heritage-link"
-              href="https://ich.unesco.org/en/RL/chinese-cuisine-knowledge-and-practices-of-the-chinese-people-regarding-the-preparation-and-enjoyment-of-food-02444"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Read the UNESCO inscription <ArrowUpRightIcon size={16} />
-            </a>
+            <div className="heritage-actions">
+              <Link to="/heritage" className="heritage-link heritage-link--local">
+                Explore food as care <ArrowRightIcon size={16} />
+              </Link>
+              <a
+                className="heritage-link"
+                href="https://ich.unesco.org/en/RL/chinese-cuisine-knowledge-and-practices-of-the-chinese-people-regarding-the-preparation-and-enjoyment-of-food-02444"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Read the UNESCO inscription <ArrowUpRightIcon size={16} />
+              </a>
+            </div>
           </div>
         </div>
       </section>

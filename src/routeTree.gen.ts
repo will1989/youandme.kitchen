@@ -14,6 +14,8 @@ import { Route as MyKitchenRouteImport } from './routes/my-kitchen'
 import { Route as PantryRouteImport } from './routes/pantry'
 import { Route as CookIndexRouteImport } from './routes/cook.index'
 import { Route as CookRecipeIdRouteImport } from './routes/cook.$recipeId'
+import { Route as HeritageIndexRouteImport } from './routes/heritage.index'
+import { Route as HeritageHeritageIdRouteImport } from './routes/heritage.$heritageId'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnLessonIdRouteImport } from './routes/learn.$lessonId'
 
@@ -42,6 +44,16 @@ const CookRecipeIdRoute = CookRecipeIdRouteImport.update({
   path: '/cook/$recipeId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HeritageIndexRoute = HeritageIndexRouteImport.update({
+  id: '/heritage/',
+  path: '/heritage/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HeritageHeritageIdRoute = HeritageHeritageIdRouteImport.update({
+  id: '/heritage/$heritageId',
+  path: '/heritage/$heritageId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnIndexRoute = LearnIndexRouteImport.update({
   id: '/learn/',
   path: '/learn/',
@@ -58,8 +70,10 @@ export interface FileRoutesByFullPath {
   '/my-kitchen': typeof MyKitchenRoute
   '/pantry': typeof PantryRoute
   '/cook/$recipeId': typeof CookRecipeIdRoute
+  '/heritage/$heritageId': typeof HeritageHeritageIdRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/cook/': typeof CookIndexRoute
+  '/heritage/': typeof HeritageIndexRoute
   '/learn/': typeof LearnIndexRoute
 }
 export interface FileRoutesByTo {
@@ -67,8 +81,10 @@ export interface FileRoutesByTo {
   '/my-kitchen': typeof MyKitchenRoute
   '/pantry': typeof PantryRoute
   '/cook/$recipeId': typeof CookRecipeIdRoute
+  '/heritage/$heritageId': typeof HeritageHeritageIdRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/cook': typeof CookIndexRoute
+  '/heritage': typeof HeritageIndexRoute
   '/learn': typeof LearnIndexRoute
 }
 export interface FileRoutesById {
@@ -77,8 +93,10 @@ export interface FileRoutesById {
   '/my-kitchen': typeof MyKitchenRoute
   '/pantry': typeof PantryRoute
   '/cook/$recipeId': typeof CookRecipeIdRoute
+  '/heritage/$heritageId': typeof HeritageHeritageIdRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/cook/': typeof CookIndexRoute
+  '/heritage/': typeof HeritageIndexRoute
   '/learn/': typeof LearnIndexRoute
 }
 export interface FileRouteTypes {
@@ -88,8 +106,10 @@ export interface FileRouteTypes {
     | '/my-kitchen'
     | '/pantry'
     | '/cook/$recipeId'
+    | '/heritage/$heritageId'
     | '/learn/$lessonId'
     | '/cook/'
+    | '/heritage/'
     | '/learn/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -97,8 +117,10 @@ export interface FileRouteTypes {
     | '/my-kitchen'
     | '/pantry'
     | '/cook/$recipeId'
+    | '/heritage/$heritageId'
     | '/learn/$lessonId'
     | '/cook'
+    | '/heritage'
     | '/learn'
   id:
     | '__root__'
@@ -106,8 +128,10 @@ export interface FileRouteTypes {
     | '/my-kitchen'
     | '/pantry'
     | '/cook/$recipeId'
+    | '/heritage/$heritageId'
     | '/learn/$lessonId'
     | '/cook/'
+    | '/heritage/'
     | '/learn/'
   fileRoutesById: FileRoutesById
 }
@@ -116,8 +140,10 @@ export interface RootRouteChildren {
   MyKitchenRoute: typeof MyKitchenRoute
   PantryRoute: typeof PantryRoute
   CookRecipeIdRoute: typeof CookRecipeIdRoute
+  HeritageHeritageIdRoute: typeof HeritageHeritageIdRoute
   LearnLessonIdRoute: typeof LearnLessonIdRoute
   CookIndexRoute: typeof CookIndexRoute
+  HeritageIndexRoute: typeof HeritageIndexRoute
   LearnIndexRoute: typeof LearnIndexRoute
 }
 
@@ -158,6 +184,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CookRecipeIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/heritage/': {
+      id: '/heritage/'
+      path: '/heritage'
+      fullPath: '/heritage/'
+      preLoaderRoute: typeof HeritageIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/heritage/$heritageId': {
+      id: '/heritage/$heritageId'
+      path: '/heritage/$heritageId'
+      fullPath: '/heritage/$heritageId'
+      preLoaderRoute: typeof HeritageHeritageIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/': {
       id: '/learn/'
       path: '/learn'
@@ -180,8 +220,10 @@ const rootRouteChildren: RootRouteChildren = {
   MyKitchenRoute: MyKitchenRoute,
   PantryRoute: PantryRoute,
   CookRecipeIdRoute: CookRecipeIdRoute,
+  HeritageHeritageIdRoute: HeritageHeritageIdRoute,
   LearnLessonIdRoute: LearnLessonIdRoute,
   CookIndexRoute: CookIndexRoute,
+  HeritageIndexRoute: HeritageIndexRoute,
   LearnIndexRoute: LearnIndexRoute,
 }
 export const routeTree = rootRouteImport

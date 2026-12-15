@@ -2,13 +2,17 @@
 
 **Chinese cooking, finally made clear.** — 教海外初学者真正理解中餐家常做法，而不只是把菜谱翻译成英文。
 
-Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：先用 6 节短课讲清备料、火候、爆香、酱油、翻炒节奏和味道平衡，再用 16 道家常菜、11 项技法和 15 个食材词条，把“为什么这样做”变成能上手的一餐。无账号、无广告、无外部 API，学习进度只存在当前浏览器。
+Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：先用 6 节短课讲清备料、火候、爆香、酱油、翻炒节奏和味道平衡，再用 16 道家常菜、11 项技法和 15 个食材词条，把“为什么这样做”变成能上手的一餐。另有 **Food as care · The Heritage Kitchen** 文化小专题：8 道日常食养故事，讲食物的来历、做法与餐桌上的人情，不包装成疗法。无账号、无广告、无外部 API，学习进度只存在当前浏览器。
 
 完整英文文档见主 [README.md](README.md)。
 
 **在线体验（GitHub Pages）：** <https://will1989.github.io/youandme.kitchen/>
 
 ![Wokwise 首页](docs/screenshots/home.png)
+
+| Food as care | 文化故事与安全提示 |
+| --- | --- |
+| ![Food as care 专题](docs/screenshots/heritage.png) | ![专题食谱页](docs/screenshots/heritage-safety.png) |
 
 ## 本地试玩
 
@@ -18,7 +22,8 @@ Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：�
 2. 顶部 **Cookbook** → 可搜索 `fanqie`（无声调拼音）、`tomato`、`wok hei` 或食材名；用 `All dishes` / `Start here` / `Under 20 min` / `Vegetarian` / `Saved` 筛选。右侧心形按钮可收藏，刷新后仍在。
 3. 打开任意菜谱（如 `Tomato & Egg Stir-Fry`）→ 左边 **What you need** 可逐项勾选备料；右边 **Start cook-along** 进入分步模式，`Next step` 逐步推进；带计时的步骤有真实厨房计时器（Start / Pause / Reset）；最后点 **Finish & mark cooked**，出现 “Gōngxǐ! You made it.”，并记录已做菜和练习过的技法。
 4. **Pantry**：查看 15 个食材的读音、风味、用途、替代品和过敏原提示；`Starter shelf` 只显示 8 个入门常备项。下方 11 项技法卡片可跳转到对应的练习菜。
-5. **My kitchen**：查看完成课程、做过/收藏的菜、练过的技法及下一步建议；**Reset my progress** 有两步确认。
+5. **Heritage → Food as care**：8 篇文化小故事，每篇有来历、Reality check、配料、做法、小贴士和安全提示；可在左侧逐项勾选备料，但不会写入学习进度。
+6. **My kitchen**：查看完成课程、做过/收藏的菜、练过的技法及下一步建议；**Reset my progress** 有两步确认。
 
 手机端（390px）有折叠菜单；全站支持深色模式、键盘焦点、减少动效。首版内容为英文，界面保留中文菜名与关键术语拼音。
 
@@ -29,11 +34,12 @@ Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：�
 - **11 项技法**：mise、heat、aromatics、blanch、velvet、steam、braise、slurry、cold-toss、wok-hei、balance。
 - **15 个食材词条**：8 个入门款 + 7 个进阶款，含替代、过敏原和木耳食品安全说明。
 - 所有图标和首页炒锅插画为本地 SVG；不加载外部字体或图片。
+- **The Heritage Kitchen · Food as care**：8 道独立专题食谱——山药莲子粥、陈皮红豆沙、姜枣茶、银耳雪梨羹、黑芝麻糊、小米南瓜粥、四神汤、绿豆百合汤；每道包含文化故事、Reality check、步骤、提示与厨房安全说明。专题不改变 cookbook 的 16 道计数，也不写入课程或做菜进度。
 
 ### 数据与隐私
 
 - 学习进度、已做菜与收藏保存在 `localStorage`，键为 `wokwise:v1`；备料勾选和小测选项只在当前页面会话中，不持久化。
-- 无账号、支付、后端接口或统计脚本。唯一的外部链接是底部的 UNESCO 官方来源，点击才会离开本站。
+- 无账号、支付、后端接口或统计脚本。外部链接都是可选的延伸阅读：底部 UNESCO 来源，以及 Food as care 页面上的国家卫健委和香港食物安全中心资料。
 
 ### UNESCO 背景与独立声明
 
@@ -41,6 +47,14 @@ Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：�
 
 - 官方条目：<https://ich.unesco.org/en/RL/chinese-cuisine-knowledge-and-practices-of-the-chinese-people-regarding-the-preparation-and-enjoyment-of-food-02444>
 - **Wokwise 是独立学习项目，与 UNESCO 无关联，也未获其认可或背书。** 页面中提及该名录仅作文化背景，并链接官方来源。
+
+### Food as care：文化遗产，不是处方
+
+Food as care 讲的是日常饮食传统，不是医疗方案。页面中的气、脾胃、寒热、黑色食物都明确解释为**传统文化视角**，不是诊断或科学测量；不承诺治愈、治疗或预防任何疾病。
+
+- 烹饪前先读每道食谱的安全提示；只用食用级食材和日常厨房用量，本专题不是草药处方。
+- 孕期、哺乳期、正在服药或有慢性疾病者，规律食用前先咨询合格临床医生。不要给婴儿草药补品或“补汤”；1 岁以下婴儿不要食用蜂蜜。
+- 国家卫健委 2002 年既是食品又是药品的物品名单及 2024 年公告、香港食物安全中心的婴儿肉毒中毒提示，以及 UNESCO 条目都作为来源与背景列在页面中；这些机构均未为 Wokwise 背书。
 
 ## 产品方向
 
@@ -52,6 +66,7 @@ Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：�
 2. **食材 / 炊具导购**：后续可加清晰标注的购买链接；如有联盟关系会明示，不因佣金改变教学推荐。
 3. **广告**：等有真实使用与验证后再考虑；会明确标识，不破坏本地优先与隐私承诺。
 4. **垂直商城**：更后期、在需求被验证后考虑；v1 没有购物车或支付。
+5. **多语言**：目前不做。先以英文验证核心学习体验；以后再做简体 / 繁体中文时，繁体需做地区用词审校，并应为各语言设置可被索引的独立 URL，而不是只在客户端切换。
 
 ## 开发与验证
 
@@ -70,19 +85,19 @@ pnpm run build:pages  # GitHub Pages 静态预渲染 → dist-pages/client/
 
 - 项目页：<https://will1989.github.io/youandme.kitchen/>；目前**未绑定自定义域名**。
 - [`.github/workflows/pages.yml`](.github/workflows/pages.yml) 在每次推送到 `main` 或手动触发时构建、上传并部署 `dist-pages/client/`。
-- `pnpm run build:pages` 预渲染 27 个路由（首页、learn、cook、pantry、my-kitchen、6 节课、16 道菜），生成品牌化 `404.html` 兜底页和 `.nojekyll`。它把 `WOKWISE_BASE_PATH` 传给 Vite 与 TanStack Router；本地默认 `/youandme.kitchen/`，CI 使用 `actions/configure-pages` 的 `base_path` 输出，因此同一套代码可在项目子路径或自定义域名根路径运行。根路径模式已在本地用 `WOKWISE_BASE_PATH=/` 验证。
+- `pnpm run build:pages` 预渲染 36 个路由（首页、learn、cook、pantry、my-kitchen、6 节课、16 道菜，加上 `/heritage/` 专题页与 8 篇故事），生成品牌化 `404.html` 兜底页和 `.nojekyll`。它把 `WOKWISE_BASE_PATH` 传给 Vite 与 TanStack Router；本地默认 `/youandme.kitchen/`，CI 使用 `actions/configure-pages` 的 `base_path` 输出，因此同一套代码可在项目子路径或自定义域名根路径运行。根路径模式已在本地用 `WOKWISE_BASE_PATH=/` 验证。
 - **以后启用 `youandme.kitchen`：** 申请到域名后，到仓库 **Settings → Pages → Custom domain** 填入域名，按 GitHub 提示配置 DNS（根域名按 GitHub 文档使用 A/ALIAS 记录；`www` 用 CNAME），等待验证后开启 **Enforce HTTPS**，再重跑一次 `Deploy to GitHub Pages` workflow。此时 `configure-pages` 的 `base_path` 为空，`scripts/build-pages.mjs` 会规范化为 `/`，重跑后链接、资源与路由自动切到根路径。
 
 ```sh
 pnpm run lint         # Biome
 pnpm run typecheck    # 生成路由 + tsc --noEmit
-pnpm run test:app     # 19 个 Node 逻辑测试
-pnpm run test:e2e     # 10 个 Playwright 端到端测试
+pnpm run test:app     # 22 个 Node 逻辑测试
+pnpm run test:e2e     # 12 个 Playwright 端到端测试
 pnpm test             # build → typecheck → test:app → test:e2e
 pnpm run build:pages  # GitHub Pages workflow 使用的静态导出
 ```
 
-技术栈：TanStack Start + React 19 + Vite 8 + TypeScript + 原生 CSS（全部自定义属性用 `--a7s-*`）；GitHub Pages 托管静态导出。`src/school/` 放领域数据、逻辑、store 与页面组件；`src/routes/` 是文件路由；`tests/school/` 与 `tests/e2e/` 是测试；`docs/screenshots/` 为当前产品截图（含首页、课程、菜谱、计时、My kitchen、移动端与暗色）。
+技术栈：TanStack Start + React 19 + Vite 8 + TypeScript + 原生 CSS（全部自定义属性用 `--a7s-*`）；GitHub Pages 托管静态导出。`src/school/` 放领域数据、逻辑、store 与页面组件（含 `heritage.ts`、`HeritagePage.tsx`、`HeritageRecipePage.tsx`）；`src/routes/` 是文件路由；`tests/school/` 与 `tests/e2e/` 是测试；`docs/screenshots/` 为当前产品截图（含首页、课程、菜谱、计时、My kitchen、Heritage 专题、移动端与暗色）。
 
 ## 归属与许可
 
