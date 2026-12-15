@@ -23,7 +23,7 @@ Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：�
 3. 打开任意菜谱（如 `Tomato & Egg Stir-Fry`）→ 左边 **What you need** 可逐项勾选备料；点 **Start cooking** 直接进入第 1 步，`Next step` 逐步推进；随时可点 **View all steps** 回到总览。带计时的步骤有真实厨房计时器（Start / Pause / Reset）；最后点 **Finish & mark cooked**，出现 “Gōngxǐ! You made it.”，并记录已做菜和练习过的技法。
 4. **Pantry**：查看 15 个食材的读音、风味、用途、替代品和过敏原提示；`Starter shelf` 只显示 8 个入门常备项。下方 11 项技法卡片可跳转到对应的练习菜。
 5. **Heritage → Food as care**：8 篇文化小故事，每篇有来历、Reality check、配料、做法、小贴士和安全提示；可在左侧逐项勾选备料，但不会写入学习进度。
-6. **My kitchen**：查看完成课程、做过/收藏的菜、练过的技法及下一步建议；**Reset my progress** 有两步确认。
+6. **My kitchen**：查看完成课程、做过/收藏的菜、练过的技法及下一步建议。顶部徽章只统计**已完成课程数**（答对一节小测 +1）；做菜、收藏、勾选配料都不会改变它。**Reset my progress** 有两步确认。
 
 手机端（390px）有折叠菜单；全站支持深色模式、键盘焦点、减少动效。首版内容为英文，界面保留中文菜名与关键术语拼音。
 

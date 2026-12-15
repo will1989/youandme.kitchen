@@ -112,8 +112,11 @@ export function SiteHeader() {
           >
             <UtensilsIcon size={17} />
             <span className="kitchen-link-label">My kitchen</span>
-            <span key={completedLessonIds.length} className="kitchen-count" aria-hidden="true">
-              {completedLessonIds.length}/{LESSONS.length}
+            <span className="kitchen-progress" aria-hidden="true">
+              <span key={completedLessonIds.length} className="kitchen-count">
+                {completedLessonIds.length}/{LESSONS.length}
+              </span>
+              <span className="kitchen-count-unit">lessons</span>
             </span>
           </Link>
           <button

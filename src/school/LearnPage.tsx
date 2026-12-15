@@ -25,7 +25,8 @@ export function LearnPage() {
             <p className="page-lead">
               Six short lessons on the things that make Chinese home cooking work: how to set up, read
               the heat, wake up aromatics, choose a soy sauce, keep a stir-fry sizzling and taste like
-              a cook. Every lesson finishes with one dish to practise.
+              a cook. Each ends with a quick check and a dish to practise—answer the check correctly
+              to mark the lesson complete and add it to your progress.
             </p>
           </div>
           <aside className="course-summary" aria-label="Course progress">

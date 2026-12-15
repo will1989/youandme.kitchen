@@ -74,6 +74,8 @@ test('home page introduces Wokwise and links into the first lesson', async ({ pa
   await expect(page.locator('h1')).toContainText('Chinese cooking,')
   await expect(page.locator('h1')).toContainText('finally made clear.')
   await expect(page.locator('.kitchen-count')).toHaveText('0/6')
+  await expect(page.locator('.kitchen-count-unit')).toHaveText('lessons')
+  await expect(page.locator('.kitchen-count-unit')).toBeVisible()
   await expect(page.locator('.stat-number')).toHaveText(['06', '16', '11', '00'])
   await expect(page.getByRole('link', { name: /Start Lesson 01/ }).first()).toHaveAttribute('href', '/learn/setup')
   await expect(page.locator('.heritage-band')).toContainText('December 2026')
@@ -88,6 +90,7 @@ test('home page introduces Wokwise and links into the first lesson', async ({ pa
 
 test('a lesson quiz marks the lesson complete only on the right answer and persists it', async ({ page }) => {
   await openApp(page, '/learn')
+  await expect(page.locator('.learn-hero .page-lead')).toContainText('mark the lesson complete')
   await expect(page.locator('.lesson-row')).toHaveCount(6)
   await expect(page.locator('.lesson-row').first()).toHaveClass(/is-next/)
   await expect(page.locator('.course-summary [role="progressbar"]')).toBeVisible()
@@ -107,6 +110,7 @@ test('a lesson quiz marks the lesson complete only on the right answer and persi
   await page.getByRole('button', { name: 'Check answer' }).click()
   await expect(page.locator('.quiz-feedback')).toContainText('Exactly right. Lesson marked complete.')
   await expect(page.locator('.kitchen-count')).toHaveText('1/6')
+  await expect(page.locator('.kitchen-count-unit')).toHaveText('lessons')
   expect((await readProgress(page))?.completedLessonIds).toEqual(['setup'])
   await expect(page.getByRole('link', { name: /Next lesson: Read your wok's heat/ })).toHaveAttribute('href', '/learn/heat')
   await expect(page.locator('a.practice-card')).toHaveAttribute('href', '/cook/tomato-egg')
@@ -316,6 +320,9 @@ test('my kitchen reflects progress and resets only after confirmation', async ({
   await expect(page.locator('.kitchen-count')).toHaveText('1/6')
   await expect(page.locator('.kitchen-next-grid')).toContainText("Read your wok's heat")
   await expect(page.locator('.kitchen-next-grid')).toContainText('Egg Fried Rice')
+  await expect(page.locator('.kitchen-progress-note')).toBeVisible()
+  await expect(page.locator('.kitchen-progress-note')).toContainText('counts completed lessons only')
+  await expect(page.locator('.kitchen-progress-note')).toContainText('Ingredient ticks are just for the moment.')
   await expect(page.locator('.kitchen-library').first().locator('.dish-card')).toHaveCount(1)
 
   await page.getByRole('button', { name: 'Reset my progress' }).click()
@@ -387,6 +394,8 @@ test.describe('mobile layout', () => {
   test('the mobile menu navigates and pages do not overflow horizontally', async ({ page }) => {
     await openApp(page, '/')
     expect(await layoutAudit(page)).toEqual({ width: 390, viewport: 390 })
+    await expect(page.locator('.kitchen-count-unit')).toBeVisible()
+    await expect(page.locator('.kitchen-count-unit')).toHaveText('lessons')
     const toggle = page.locator('.menu-toggle')
     await expect(toggle).toHaveAttribute('aria-label', 'Open menu')
     await expect(toggle).toHaveAttribute('aria-expanded', 'false')

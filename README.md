@@ -19,7 +19,7 @@ Local address: <http://127.0.0.1:5174/>
 3. **Cook along.** On a recipe page, tick off the mise en place checklist and press `Start cooking` to begin step one. Move through the steps one at a time; `View all steps` returns to the overview whenever you want to pause or check the whole method. Steps with a timer get a real kitchen timer. `Finish & mark cooked` records the dish and the techniques you practised.
 4. **Explore the Pantry & techniques.** Fifteen ingredients are explained with pronunciation, taste, swaps, and allergen notes. Every technique links back to a dish where you can practise it.
 5. **Visit Heritage → Food as care.** Eight everyday dishes are presented as cultural stories—what people make, why it matters to them, how to cook it, and what tradition does *not* claim. Tick the ingredient list as you go and read the safety notes before you begin.
-6. **Visit My kitchen** to see lessons completed, dishes cooked, dishes saved, and the techniques you have practised. Resetting progress takes a second confirmation.
+6. **Visit My kitchen** to see lessons completed, dishes cooked, dishes saved, and the techniques you have practised. The badge in the header counts completed lessons only—answer a lesson’s quick check to raise it. Resetting progress takes a second confirmation.
 
 Everything is responsive and works in light or dark mode. On a narrow phone screen, open the menu with the button in the header.
 

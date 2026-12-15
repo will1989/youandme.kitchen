@@ -717,6 +717,27 @@ p {
   line-height: 1.4;
 }
 
+.kitchen-progress {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.kitchen-count-unit {
+  color: var(--a7s-ink-soft);
+  font-family: var(--a7s-sans);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.005em;
+  line-height: 1;
+}
+
+.kitchen-link:hover .kitchen-count-unit,
+.kitchen-link.is-active .kitchen-count-unit {
+  color: var(--a7s-ink);
+}
+
 .menu-toggle {
   display: none;
   align-items: center;
@@ -4376,6 +4397,28 @@ p {
   max-width: 260px;
 }
 
+.kitchen-progress-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 72ch;
+  margin: 16px 0 0;
+  color: var(--a7s-ink-muted);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.kitchen-progress-note > svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--a7s-gold-deep);
+}
+
+.kitchen-progress-note strong {
+  color: var(--a7s-ink);
+  font-weight: 650;
+}
+
 .kitchen-next-section {
   padding-top: clamp(36px, 4.6vw, 58px);
 }
@@ -5737,6 +5780,14 @@ p {
     min-width: 32px;
     padding: 3px 5px;
     font-size: 0.64rem;
+  }
+
+  .kitchen-progress {
+    gap: 4px;
+  }
+
+  .kitchen-count-unit {
+    font-size: 0.62rem;
   }
 
   .menu-toggle {

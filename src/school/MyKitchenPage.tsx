@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { CompletedMark, PageEyebrow, ProgressBar, RecipeCard, StatCard } from './components'
 import { LESSONS, RECIPES, TECHNIQUE_MAP } from './data'
-import { ArrowRightIcon, UtensilsIcon } from './icons'
+import { ArrowRightIcon, SparkIcon, UtensilsIcon } from './icons'
 import { nextLesson, nextRecipeToCook, practicedTechniques } from './logic'
 import { resetProgress, useProgress } from './store'
 
@@ -74,6 +74,15 @@ export function MyKitchenPage() {
             <ProgressBar value={completedCount} max={LESSONS.length} label="Course progress" />
             <span>{completedCount} of {LESSONS.length} lessons complete</span>
           </div>
+          <p className="kitchen-progress-note">
+            <SparkIcon size={16} />
+            <span>
+              <strong>How progress works.</strong> The badge in the header counts completed lessons
+              only. Answer a lesson&rsquo;s quick check correctly to mark it complete. Dishes count
+              after you choose &ldquo;Finish &amp; mark cooked&rdquo;; a heart saves a dish for later.
+              Ingredient ticks are just for the moment.
+            </span>
+          </p>
         </div>
       </section>
 
