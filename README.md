@@ -6,7 +6,7 @@ Wokwise is a calm, local-first introduction to Chinese home cooking, written for
 
 No account, no ads, no external APIs. Progress stays in this browser.
 
-**Live preview (GitHub Pages):** <https://will1989.github.io/youandme.kitchen/>
+**Live on Vercel:** <https://wokwise-will1989.vercel.app/> · **GitHub Pages mirror:** <https://will1989.github.io/youandme.kitchen/> · **Custom domain:** <https://youandme.pub/> (DNS activation pending registry verification)
 
 ![Wokwise home page](docs/screenshots/home.png)
 
@@ -92,6 +92,14 @@ pnpm run build:pages  # static prerender → dist-pages/client/
 `pnpm build` produces an optional Cloudflare Worker bundle locally through the official `cf` CLI. The public preview is hosted on GitHub Pages from the static export instead.
 
 On this Windows machine the `workerd` child process could not create its cache directory, so `pnpm dev` uses Vite's built-in Node dev server instead. `vite.config.ts` attaches the Cloudflare plugin only for `command === 'build'`, where the official `cf build` still produces the Worker bundle. The same workerd limitation also requires disabling runtime type generation for the local build.
+
+### Vercel deployment
+
+- The **wokwise** project in Vercel is linked to `will1989/youandme.kitchen` on GitHub. Pushes to `main` create production deployments; other branches get preview deployments.
+- Production URL: <https://wokwise-will1989.vercel.app/> (also <https://wokwise-flax.vercel.app/>). The build is deliberately served from the root path: [`vercel.json`](vercel.json) uses `pnpm run build:vercel`, `dist-pages/client` as the output directory and `trailingSlash: true`. `scripts/build-vercel.mjs` forces `WOKWISE_BASE_PATH=/`, so the Vercel build does not inherit the `/youandme.kitchen/` prefix used by GitHub Pages.
+- The 36 routes are served as their own pre-rendered HTML files plus the branded `404.html`. There is **no catch-all rewrite** to `/index.html`—that SPA shortcut would break direct links and search indexing for a pre-rendered site.
+- **Custom domain:** `youandme.pub` is attached to the project. Its Aliyun DNS records are `A @ 216.198.79.1`, `A @ 64.29.17.1`, and `CNAME www → abcb33405b7b4622.vercel-dns-017.com` (the values recommended by Vercel). A newly registered domain at a Chinese registrar may stay on `clientHold` until real-name verification is completed; once the registry publishes its NS delegation, Vercel verifies the domain and issues HTTPS automatically.
+- `pnpm run build:vercel` builds the same static export locally with root paths; `node scripts/build-pages.mjs` remains the GitHub Pages default-basename builder.
 
 ### GitHub Pages deployment
 
