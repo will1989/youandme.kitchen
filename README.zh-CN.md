@@ -6,7 +6,7 @@ Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：�
 
 完整英文文档见主 [README.md](README.md)。
 
-**Vercel 线上地址：** <https://wokwise-will1989.vercel.app/> · **GitHub Pages 镜像：** <https://will1989.github.io/youandme.kitchen/> · **自定义域名：** <https://youandme.pub/>（等待域名注册局验证后启用）
+**线上地址（Vercel）：** <https://youandme.pub/>（备用 <https://wokwise-will1989.vercel.app/>）· **GitHub Pages 镜像：** <https://will1989.github.io/youandme.kitchen/>
 
 ![Wokwise 首页](docs/screenshots/home.png)
 
@@ -79,14 +79,14 @@ pnpm build      # 官方 cf build → Cloudflare Worker bundle（不自动部署
 pnpm run build:pages  # GitHub Pages 静态预渲染 → dist-pages/client/
 ```
 
-当前 Windows 机器的 `workerd` 无法创建缓存目录，因此 `pnpm dev` 使用 Vite 内置 Node 开发服务器。`vite.config.ts` 仅在 `command === 'build'` 时接入 Cloudflare Vite 插件，`pnpm build` 仍使用官方 `cf` CLI 生成本地 Worker bundle。`pnpm build` 仅本地生成 Worker bundle；已部署的是 GitHub Pages 静态站点，未部署到 Cloudflare。
+当前 Windows 机器的 `workerd` 无法创建缓存目录，因此 `pnpm dev` 使用 Vite 内置 Node 开发服务器。`vite.config.ts` 仅在 `command === 'build'` 时接入 Cloudflare Vite 插件，`pnpm build` 仍使用官方 `cf` CLI 生成本地 Worker bundle。`pnpm build` 仅本地生成 Worker bundle；线上主站部署在 Vercel，GitHub Pages 为静态镜像，未部署到 Cloudflare。
 
 ### Vercel 部署
 
 - Vercel 项目 **wokwise** 已关联 GitHub 仓库 `will1989/youandme.kitchen`：推送到 `main` 自动触发生产部署，其他分支生成预览部署。
-- 生产地址：<https://wokwise-will1989.vercel.app/>（另有 <https://wokwise-flax.vercel.app/>）。Vercel 使用根路径：`vercel.json` 指定 `pnpm run build:vercel`、输出目录 `dist-pages/client`、`trailingSlash: true`；`scripts/build-vercel.mjs` 强制 `WOKWISE_BASE_PATH=/`，不会带入 GitHub Pages 的 `/youandme.kitchen/` 前缀。
+- 生产地址：<https://youandme.pub/>（备用 <https://wokwise-will1989.vercel.app/> 与 <https://wokwise-flax.vercel.app/>）。Vercel 使用根路径：`vercel.json` 指定 `pnpm run build:vercel`、输出目录 `dist-pages/client`、`trailingSlash: true`；`scripts/build-vercel.mjs` 强制 `WOKWISE_BASE_PATH=/`，不会带入 GitHub Pages 的 `/youandme.kitchen/` 前缀。
 - 36 个路由各自输出预渲染 HTML，另有品牌化 `404.html`；**不使用把所有路径 rewrite 到 `/index.html` 的 SPA 写法**，以免破坏深链刷新和搜索收录。
-- **自定义域名：** `youandme.pub` 已添加到 Vercel 项目。阿里云解析已配置 Vercel 推荐的记录：`A @ 216.198.79.1`、`A @ 64.29.17.1`、`CNAME www → abcb33405b7b4622.vercel-dns-017.com`。新注册域名在完成实名认证前可能处于 `clientHold`；注册局发布 NS 委派后，Vercel 会自动验证域名并签发 HTTPS 证书。
+- **自定义域名：** <https://youandme.pub/> 已在 Vercel 上线并启用 HTTPS，<https://www.youandme.pub/> 以 308 重定向到根域。阿里云解析配置的是 Vercel 推荐的记录：`A @ 216.198.79.1`、`A @ 64.29.17.1`、`CNAME www → abcb33405b7b4622.vercel-dns-017.com`；`www` 也已加入 Vercel 项目并设置为跳转到根域。Vercel 显示根域为 A 记录配置、`www` 为 CNAME 配置（`misconfigured: false`）。新注册域名在完成实名认证前可能处于 `clientHold`；注册局发布 NS 委派后，Vercel 才能验证域名并签发 HTTPS 证书。
 - 本地也可以用 `pnpm run build:vercel` 验证根路径静态构建；GitHub Pages 仍用 `node scripts/build-pages.mjs` 默认的项目路径。
 
 ### GitHub Pages 部署
