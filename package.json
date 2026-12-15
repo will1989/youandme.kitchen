@@ -21,6 +21,7 @@
     "dev": "vite dev --host 127.0.0.1 --port 5174 --strictPort",
     "build": "cf build",
     "build:pages": "node scripts/build-pages.mjs",
+    "build:vercel": "node scripts/build-vercel.mjs",
     "preview": "vite preview",
     "lint": "biome check .",
     "typecheck": "node scripts/generate-routes.mjs && tsc --noEmit",

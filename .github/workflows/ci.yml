@@ -48,3 +48,6 @@ jobs:
 
       - name: Build static GitHub Pages export
         run: pnpm run build:pages
+
+      - name: Build static Vercel export
+        run: pnpm run build:vercel
