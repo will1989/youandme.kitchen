@@ -13,23 +13,26 @@ const STARTING_PANTRY = ['light-soy', 'shaoxing', 'black-vinegar', 'sesame-oil',
 const PATH_STEPS = [
   {
     number: '01',
+    to: '/learn',
     title: 'Learn the move',
     copy: 'Six short, practical lessons on heat, aromatics, soy and balance. Each one ends with a dish to practise.',
     meta: `${LESSONS.length} guided lessons`,
   },
   {
     number: '02',
+    to: '/pantry',
     title: 'Meet the pantry',
     copy: 'Plain-English explanations, pronunciation, honest swaps and the one or two bottles worth keeping on hand.',
     meta: `${PANTRY.length} ingredients · ${TECHNIQUES.length} techniques`,
   },
   {
     number: '03',
+    to: '/cook',
     title: 'Cook it for real',
     copy: 'Sixteen carefully written recipes with cues, timers and a cook-along mode that keeps the next step in view.',
     meta: `${RECIPES.length} recipes · from 10 minutes`,
   },
-]
+] as const
 
 export function HomePage() {
   const { completedLessonIds } = useProgress()
@@ -90,7 +93,7 @@ export function HomePage() {
           <StatCard number={String(LESSONS.length).padStart(2, '0')} label="Short lessons" note="About 25 minutes in total" />
           <StatCard number={String(RECIPES.length).padStart(2, '0')} label="Everyday dishes" note="From 10-minute dinners to slow braises" />
           <StatCard number={String(TECHNIQUES.length).padStart(2, '0')} label="Kitchen techniques" note="Cues you can see, hear and smell" />
-          <StatCard number="00" label="Accounts needed" note="Your progress lives on this device" />
+          <StatCard number="00" label="Accounts needed" note="Your progress stays in this browser" />
         </div>
       </section>
 
@@ -143,12 +146,12 @@ export function HomePage() {
           </div>
           <div className="path-grid">
             {PATH_STEPS.map((step) => (
-              <article className="path-card" key={step.number}>
+              <Link to={step.to} className="path-card" key={step.number}>
                 <span className="path-number">{step.number}</span>
                 <h3>{step.title}</h3>
                 <p>{step.copy}</p>
                 <span className="path-meta">{step.meta}</span>
-              </article>
+              </Link>
             ))}
           </div>
         </div>

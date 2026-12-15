@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BackLink, CompletedMark, PageEyebrow } from './components'
 import { LESSONS, LESSON_MAP, RECIPE_MAP } from './data'
 import { ArrowRightIcon, CheckIcon, SparkIcon, UtensilsIcon } from './icons'
@@ -35,12 +35,27 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
   const done = completedLessonIds.includes(lesson.id)
   const [selected, setSelected] = useState<number | null>(null)
   const [result, setResult] = useState<'wrong' | 'correct' | null>(null)
+  const firstOptionRef = useRef<HTMLInputElement>(null)
+  const shouldRefocusOptions = useRef(false)
   const practice = RECIPE_MAP.get(lesson.practiceRecipeId)
   const next = LESSONS.find((item) => item.order === lesson.order + 1)
   const lessonNumber = String(lesson.order).padStart(2, '0')
 
+  useEffect(() => {
+    if (!shouldRefocusOptions.current || result !== null || selected !== null) return
+    shouldRefocusOptions.current = false
+    firstOptionRef.current?.focus()
+  }, [result, selected])
+
   function chooseOption(index: number) {
+    if (result === 'correct') return
     setSelected(index)
+    setResult(null)
+  }
+
+  function tryAgain() {
+    shouldRefocusOptions.current = true
+    setSelected(null)
     setResult(null)
   }
 
@@ -86,12 +101,20 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
           <div className="lesson-aside-card">
             <span className="aside-kicker">In this lesson</span>
             <ol className="lesson-toc">
-              {lesson.sections.map((section) => (
-                <li key={section.title}>{section.title}</li>
+              {lesson.sections.map((section, index) => (
+                <li key={section.title}>
+                  <a href={`#lesson-${index + 1}`}>{section.title}</a>
+                </li>
               ))}
-              <li>The rule to remember</li>
-              <li>One quick question</li>
-              <li>Your practice dish</li>
+              <li>
+                <a href="#lesson-rule">The rule to remember</a>
+              </li>
+              <li>
+                <a href="#lesson-quiz">One quick question</a>
+              </li>
+              <li>
+                <a href="#lesson-practice">Your practice dish</a>
+              </li>
             </ol>
             <div className="aside-note">
               <SparkIcon size={16} />
@@ -104,7 +127,7 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
       <article className="wrap lesson-layout">
         <div className="lesson-content">
           {lesson.sections.map((section, index) => (
-            <section className="lesson-section" key={section.title}>
+            <section className="lesson-section" key={section.title} id={`lesson-${index + 1}`}>
               <span className="lesson-section-no" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
@@ -128,7 +151,7 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
             </section>
           ))}
 
-          <section className="rule-box" aria-label="The rule to remember">
+          <section className="rule-box" id="lesson-rule" aria-label="The rule to remember">
             <div className="rule-col rule-col--do">
               <span className="rule-label">
                 <CheckIcon size={16} /> Do this
@@ -141,7 +164,7 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
             </div>
           </section>
 
-          <section className="quiz-card" aria-labelledby="quiz-title">
+          <section className="quiz-card" id="lesson-quiz" aria-labelledby="quiz-title">
             <PageEyebrow>Check yourself</PageEyebrow>
             <h2 id="quiz-title">One quick question</h2>
             <fieldset className="quiz-fieldset">
@@ -154,10 +177,12 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
                   return (
                     <label className={`quiz-option${optionClass}${correctClass}${wrongClass}`} key={option}>
                       <input
+                        ref={index === 0 ? firstOptionRef : undefined}
                         type="radio"
                         name="lesson-quiz"
                         value={index}
                         checked={selected === index}
+                        disabled={result === 'correct'}
                         onChange={() => chooseOption(index)}
                       />
                       <span className="quiz-letter" aria-hidden="true">
@@ -170,9 +195,15 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
               </div>
             </fieldset>
             <div className="quiz-actions">
-              <button type="button" className="btn btn--primary" disabled={selected === null} onClick={checkAnswer}>
-                Check answer
-              </button>
+              {result === 'correct' ? (
+                <button type="button" className="btn btn--quiet" onClick={tryAgain}>
+                  Try again
+                </button>
+              ) : (
+                <button type="button" className="btn btn--primary" disabled={selected === null} onClick={checkAnswer}>
+                  Check answer
+                </button>
+              )}
               {result === 'wrong' ? (
                 <span className="quiz-try-again" role="status">
                   Not quite—try another option.
@@ -192,7 +223,7 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
             ) : null}
           </section>
 
-          <section className="lesson-practice" aria-labelledby="practice-title">
+          <section className="lesson-practice" id="lesson-practice" aria-labelledby="practice-title">
             <div className="lesson-practice-copy">
               <PageEyebrow>Now put it to work</PageEyebrow>
               <h2 id="practice-title">Your practice dish</h2>

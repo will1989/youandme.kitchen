@@ -122,7 +122,7 @@ function HeritageRecipeContent({ recipe }: { recipe: HeritageRecipe }) {
             <div className="ingredients-head">
               <PageEyebrow>Mise en place</PageEyebrow>
               <span className="ing-ready-count" aria-live="polite">
-                {checked.size} / {recipe.ingredients.length} ready
+                {checked.size} of {recipe.ingredients.length} ready
               </span>
             </div>
             <h2 id="ingredients-title">What you need</h2>

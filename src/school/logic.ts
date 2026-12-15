@@ -4,10 +4,10 @@ export const STORAGE_KEY = 'wokwise:v1'
 
 export const RECIPE_FILTERS: { id: RecipeFilter; label: string }[] = [
   { id: 'all', label: 'All dishes' },
+  { id: 'saved', label: 'Saved' },
   { id: 'start', label: 'Start here' },
   { id: 'quick', label: 'Under 20 min' },
   { id: 'vegetarian', label: 'Vegetarian' },
-  { id: 'saved', label: 'Saved' },
 ]
 
 export function emptyProgress(): ProgressState {

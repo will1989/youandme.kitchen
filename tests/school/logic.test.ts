@@ -178,7 +178,7 @@ describe('cookbook filters and counts', () => {
   it('exposes the five expected filters', () => {
     assert.deepEqual(
       RECIPE_FILTERS.map((filter) => filter.id),
-      ['all', 'start', 'quick', 'vegetarian', 'saved'],
+      ['all', 'saved', 'start', 'quick', 'vegetarian'],
     )
   })
 

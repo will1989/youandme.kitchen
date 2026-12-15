@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CompletedMark, PageEyebrow, ProgressBar, RecipeCard, StatCard } from './components'
 import { LESSONS, RECIPES, TECHNIQUE_MAP } from './data'
 import { ArrowRightIcon, UtensilsIcon } from './icons'
@@ -10,6 +10,9 @@ export function MyKitchenPage() {
   const progress = useProgress()
   const [confirmingReset, setConfirmingReset] = useState(false)
   const [justReset, setJustReset] = useState(false)
+  const resetButtonRef = useRef<HTMLButtonElement>(null)
+  const keepButtonRef = useRef<HTMLButtonElement>(null)
+  const wasConfirming = useRef(false)
 
   const completedLessons = new Set(progress.completedLessonIds)
   const completedCount = LESSONS.filter((lesson) => completedLessons.has(lesson.id)).length
@@ -27,6 +30,16 @@ export function MyKitchenPage() {
     setJustReset(true)
   }
 
+  useEffect(() => {
+    if (confirmingReset) {
+      wasConfirming.current = true
+      keepButtonRef.current?.focus()
+    } else if (wasConfirming.current) {
+      wasConfirming.current = false
+      resetButtonRef.current?.focus()
+    }
+  }, [confirmingReset])
+
   return (
     <main id="main" className="page kitchen-page">
       <header className="page-hero kitchen-hero">
@@ -38,7 +51,7 @@ export function MyKitchenPage() {
             </h1>
             <p className="page-lead">
               {hasAnyProgress
-                ? 'Everything you have learned, cooked and saved—kept quietly on this device and nowhere else.'
+                ? 'Everything you have learned, cooked and saved—kept quietly in this browser and nowhere else.'
                 : 'Nothing here yet, and that is a fine place to start. Finish a short lesson, cook one easy dish, and this page starts to fill up.'}
             </p>
           </div>
@@ -83,7 +96,7 @@ export function MyKitchenPage() {
                   <Link
                     to="/learn/$lessonId"
                     params={{ lessonId: upNextLesson.id }}
-                    className="btn btn--primary"
+                    className="btn btn--primary kitchen-next-link"
                   >
                     Continue the course <ArrowRightIcon size={17} />
                   </Link>
@@ -93,10 +106,21 @@ export function MyKitchenPage() {
                   <h3>You finished the course.</h3>
                   <p className="kitchen-next-idea">Six small lessons, one very useful kitchen habit.</p>
                   <p>Keep practising with a dish you have not cooked yet.</p>
-                  <Link to="/cook" className="btn btn--primary">
+                  <Link to="/cook" className="btn btn--primary kitchen-next-link">
                     Explore the cookbook <ArrowRightIcon size={17} />
                   </Link>
                 </>
+              )}
+              {upNextLesson ? (
+                <Link
+                  to="/learn/$lessonId"
+                  params={{ lessonId: upNextLesson.id }}
+                  className="kitchen-next-overlay"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                />
+              ) : (
+                <Link to="/cook" className="kitchen-next-overlay" tabIndex={-1} aria-hidden="true" />
               )}
             </article>
             <article className="kitchen-next-card tone-jade">
@@ -111,7 +135,7 @@ export function MyKitchenPage() {
                   <Link
                     to="/cook/$recipeId"
                     params={{ recipeId: nextDish.id }}
-                    className="btn btn--primary"
+                    className="btn btn--primary kitchen-next-link"
                   >
                     Open the recipe <ArrowRightIcon size={17} />
                   </Link>
@@ -121,10 +145,21 @@ export function MyKitchenPage() {
                   <h3>You cooked the whole cookbook.</h3>
                   <p className="kitchen-next-idea">That is sixteen dinners and a very well-used wok.</p>
                   <p>Cook one again and make it your own.</p>
-                  <Link to="/cook" className="btn btn--primary">
+                  <Link to="/cook" className="btn btn--primary kitchen-next-link">
                     Browse all dishes <ArrowRightIcon size={17} />
                   </Link>
                 </>
+              )}
+              {nextDish ? (
+                <Link
+                  to="/cook/$recipeId"
+                  params={{ recipeId: nextDish.id }}
+                  className="kitchen-next-overlay"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                />
+              ) : (
+                <Link to="/cook" className="kitchen-next-overlay" tabIndex={-1} aria-hidden="true" />
               )}
             </article>
           </div>
@@ -258,43 +293,58 @@ export function MyKitchenPage() {
         </div>
       </section>
 
-      <section className="section kitchen-reset-section" aria-labelledby="kitchen-reset-title">
-        <div className="wrap">
-          <div className="kitchen-reset-card">
-            <div>
-              <h2 id="kitchen-reset-title">Start fresh?</h2>
-              <p>
-                Your progress lives only in this browser. Resetting clears your completed lessons,
-                cooked dishes and saved recipes. It cannot be undone.
-              </p>
-              {justReset ? <p className="kitchen-reset-note" role="status">Your kitchen is fresh again. Take your time.</p> : null}
-            </div>
-            <div className="kitchen-reset-actions">
-              {!confirmingReset ? (
-                <button
-                  type="button"
-                  className="btn btn--quiet"
-                  onClick={() => {
-                    setConfirmingReset(true)
-                    setJustReset(false)
-                  }}
-                >
-                  Reset my progress
-                </button>
-              ) : (
-                <>
-                  <button type="button" className="btn btn--quiet" onClick={() => setConfirmingReset(false)}>
-                    Keep my progress
+      {hasAnyProgress ? (
+        <section className="section kitchen-reset-section" aria-labelledby="kitchen-reset-title">
+          <div className="wrap">
+            <div className="kitchen-reset-card">
+              <div>
+                <h2 id="kitchen-reset-title">Reset everything?</h2>
+                <p>
+                  Your progress lives only in this browser. Resetting clears your completed lessons,
+                  cooked dishes and saved recipes. It cannot be undone.
+                </p>
+              </div>
+              <div className="kitchen-reset-actions">
+                {!confirmingReset ? (
+                  <button
+                    ref={resetButtonRef}
+                    type="button"
+                    className="btn btn--quiet"
+                    onClick={() => {
+                      setConfirmingReset(true)
+                      setJustReset(false)
+                    }}
+                  >
+                    Reset my progress
                   </button>
-                  <button type="button" className="btn btn--primary" onClick={handleReset}>
-                    Yes, reset everything
-                  </button>
-                </>
-              )}
+                ) : (
+                  <>
+                    <button
+                      ref={keepButtonRef}
+                      type="button"
+                      className="btn btn--quiet"
+                      onClick={() => setConfirmingReset(false)}
+                    >
+                      Keep my progress
+                    </button>
+                    <button type="button" className="btn btn--danger" onClick={handleReset}>
+                      Yes, reset everything
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : justReset ? (
+        <section className="section kitchen-reset-section">
+          <div className="wrap">
+            <p className="kitchen-reset-note" role="status">
+              Your kitchen is fresh again. Take your time.
+            </p>
+          </div>
+        </section>
+      ) : null}
     </main>
   )
 }

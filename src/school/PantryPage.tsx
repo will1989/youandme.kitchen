@@ -74,6 +74,11 @@ export function PantryPage() {
               </button>
             </fieldset>
           </div>
+          <p className="sr-only" role="status" aria-live="polite">
+            {starterOnly
+              ? `Showing ${visiblePantry.length} starter-shelf ingredients.`
+              : `Showing all ${PANTRY.length} ingredients.`}
+          </p>
 
           <div className="pantry-grid">
             {visiblePantry.map((item) => (

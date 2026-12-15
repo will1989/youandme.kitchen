@@ -74,6 +74,14 @@
   --a7s-radius-lg: 28px;
   --a7s-shadow-sm: 0 1px 1px rgba(40, 25, 10, 0.04), 0 12px 28px rgba(40, 25, 10, 0.06);
   --a7s-shadow: 0 22px 52px rgba(40, 25, 10, 0.13);
+
+  /* Motion: one quiet rhythm for the whole kitchen */
+  --a7s-dur-press: 120ms;
+  --a7s-dur-fast: 160ms;
+  --a7s-dur-base: 220ms;
+  --a7s-dur-slow: 300ms;
+  --a7s-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --a7s-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -297,7 +305,7 @@ p {
   color: var(--a7s-paper);
   font-weight: 700;
   font-size: 0.88rem;
-  transition: top 0.2s ease;
+  transition: top var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .skip-link:focus {
@@ -346,8 +354,8 @@ p {
   line-height: 1.25;
   letter-spacing: 0.005em;
   text-align: center;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease,
-    border-color 0.22s ease, color 0.22s ease;
+  transition: transform var(--a7s-dur-base) var(--a7s-ease-out), box-shadow var(--a7s-dur-base) var(--a7s-ease-out), background-color var(--a7s-dur-base) var(--a7s-ease-out),
+    border-color var(--a7s-dur-base) var(--a7s-ease-out), color var(--a7s-dur-base) var(--a7s-ease-out);
 }
 
 .btn:hover {
@@ -430,7 +438,7 @@ p {
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
   text-decoration-color: color-mix(in srgb, var(--a7s-red-deep) 40%, transparent);
-  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  transition: color var(--a7s-dur-fast) var(--a7s-ease-out), text-decoration-color var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .text-link:hover {
@@ -461,7 +469,7 @@ p {
   color: var(--a7s-ink-muted);
   font-size: 0.82rem;
   font-weight: 600;
-  transition: color 0.2s ease;
+  transition: color var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .back-link:hover {
@@ -479,8 +487,8 @@ p {
   border-radius: 50%;
   background: var(--a7s-art-glass);
   color: var(--a7s-ink-soft);
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease,
-    border-color 0.2s ease;
+  transition: transform var(--a7s-dur-fast) var(--a7s-ease-out), background-color var(--a7s-dur-fast) var(--a7s-ease-out), color var(--a7s-dur-fast) var(--a7s-ease-out),
+    border-color var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .save-button:hover {
@@ -528,10 +536,12 @@ p {
 
 .progress-fill {
   display: block;
+  width: 100%;
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, var(--a7s-red), var(--a7s-gold));
-  transition: width 0.35s ease;
+  transform-origin: left center;
+  transition: transform var(--a7s-dur-slow) var(--a7s-ease-out);
 }
 
 .done-pill,
@@ -637,7 +647,7 @@ p {
   color: var(--a7s-ink-soft);
   font-size: 0.92rem;
   font-weight: 600;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition: color var(--a7s-dur-fast) var(--a7s-ease-out), background-color var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .nav-link:hover {
@@ -678,7 +688,7 @@ p {
   font-size: 0.82rem;
   font-weight: 650;
   line-height: 1.2;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--a7s-dur-fast) var(--a7s-ease-out), border-color var(--a7s-dur-fast) var(--a7s-ease-out), color var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .kitchen-link:hover {
@@ -780,7 +790,7 @@ p {
   gap: 6px;
   color: color-mix(in srgb, var(--a7s-forest-ink) 88%, transparent);
   line-height: 1.55;
-  transition: color 0.2s ease;
+  transition: color var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .footer-col a:hover {
@@ -1535,7 +1545,7 @@ p {
   background: var(--a7s-surface);
   box-shadow: var(--a7s-shadow-sm);
   color: var(--a7s-ink);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform var(--a7s-dur-base) var(--a7s-ease-out), box-shadow var(--a7s-dur-base) var(--a7s-ease-out);
 }
 
 .upnext-card::after {
@@ -1812,7 +1822,7 @@ p {
   border-radius: 22px;
   background: var(--a7s-surface);
   box-shadow: var(--a7s-shadow-sm);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform var(--a7s-dur-base) var(--a7s-ease-out), box-shadow var(--a7s-dur-base) var(--a7s-ease-out);
 }
 
 .dish-card:hover {
@@ -1859,7 +1869,7 @@ p {
   font-size: 4.35rem;
   line-height: 1.1;
   filter: drop-shadow(0 12px 10px color-mix(in srgb, var(--a7s-tone-ink) 24%, transparent));
-  transition: transform 0.35s ease;
+  transition: transform var(--a7s-dur-slow) var(--a7s-ease-out);
 }
 
 .dish-card:hover .dish-emoji {
@@ -1930,7 +1940,7 @@ p {
 }
 
 .dish-name a {
-  transition: color 0.2s ease;
+  transition: color var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .dish-name a:hover {
@@ -1989,7 +1999,7 @@ p {
 }
 
 .dish-link svg {
-  transition: transform 0.2s ease;
+  transition: transform var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .dish-card:hover .dish-link {
@@ -2128,7 +2138,7 @@ p {
   border-radius: 20px;
   background: var(--a7s-surface);
   color: var(--a7s-ink);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  transition: transform var(--a7s-dur-base) var(--a7s-ease-out), box-shadow var(--a7s-dur-base) var(--a7s-ease-out), border-color var(--a7s-dur-base) var(--a7s-ease-out);
 }
 
 .lesson-row:hover {
@@ -2230,7 +2240,7 @@ p {
   border: 1px solid var(--a7s-hairline);
   border-radius: 50%;
   color: var(--a7s-ink);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color var(--a7s-dur-fast) var(--a7s-ease-out), color var(--a7s-dur-fast) var(--a7s-ease-out), border-color var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .lesson-row:hover .lesson-row-arrow {
@@ -2580,7 +2590,7 @@ p {
   font-size: 0.89rem;
   line-height: 1.6;
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color var(--a7s-dur-fast) var(--a7s-ease-out), background-color var(--a7s-dur-fast) var(--a7s-ease-out), box-shadow var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .quiz-option:hover {
@@ -2592,6 +2602,10 @@ p {
   width: 1px;
   height: 1px;
   opacity: 0;
+}
+
+.quiz-option:has(input:disabled) {
+  cursor: default;
 }
 
 .quiz-option:has(input:focus-visible) {
@@ -2613,7 +2627,7 @@ p {
   font-size: 0.66rem;
   font-weight: 500;
   line-height: 1;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color var(--a7s-dur-fast) var(--a7s-ease-out), color var(--a7s-dur-fast) var(--a7s-ease-out), border-color var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .quiz-option:hover .quiz-letter {
@@ -2742,7 +2756,7 @@ p {
   border-radius: 18px;
   background: linear-gradient(140deg, var(--a7s-tone-soft), var(--a7s-tone-mid));
   color: var(--a7s-tone-ink);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  transition: transform var(--a7s-dur-base) var(--a7s-ease-out), box-shadow var(--a7s-dur-base) var(--a7s-ease-out);
 }
 
 .practice-card:hover {
@@ -2904,7 +2918,7 @@ p {
   border-radius: 999px;
   background: var(--a7s-paper);
   color: var(--a7s-ink-muted);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color var(--a7s-dur-fast) var(--a7s-ease-out), box-shadow var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .search-box:focus-within {
@@ -2972,7 +2986,7 @@ p {
   font-size: 0.77rem;
   font-weight: 650;
   line-height: 1.3;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color var(--a7s-dur-fast) var(--a7s-ease-out), color var(--a7s-dur-fast) var(--a7s-ease-out), border-color var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .filter-chip:hover {
@@ -3401,7 +3415,7 @@ p {
   border-radius: 7px;
   background: var(--a7s-paper);
   color: transparent;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color var(--a7s-dur-fast) var(--a7s-ease-out), color var(--a7s-dur-fast) var(--a7s-ease-out), border-color var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .ingredient-row:hover .ing-checkmark {
@@ -3848,7 +3862,7 @@ p {
   font-size: 0.74rem;
   font-weight: 650;
   line-height: 1.45;
-  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: border-color var(--a7s-dur-fast) var(--a7s-ease-out), color var(--a7s-dur-fast) var(--a7s-ease-out), transform var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .technique-chip:hover {
@@ -3966,7 +3980,7 @@ p {
   background: var(--a7s-surface);
   box-shadow: 0 1px 0 var(--a7s-hairline);
   scroll-margin-top: 104px;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color var(--a7s-dur-base) var(--a7s-ease-out), box-shadow var(--a7s-dur-base) var(--a7s-ease-out);
 }
 
 .pantry-card:target {
@@ -4141,7 +4155,7 @@ p {
   border-radius: 22px;
   background: var(--a7s-paper);
   scroll-margin-top: 104px;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color var(--a7s-dur-base) var(--a7s-ease-out), box-shadow var(--a7s-dur-base) var(--a7s-ease-out);
 }
 
 .technique-card:target {
@@ -6241,7 +6255,7 @@ p {
   border: 1px solid var(--a7s-hairline);
   border-radius: 18px;
   background: var(--a7s-surface);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color var(--a7s-dur-fast) var(--a7s-ease-out), box-shadow var(--a7s-dur-fast) var(--a7s-ease-out), transform var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .care-source-card:hover {
@@ -6528,7 +6542,7 @@ p {
   border-radius: 16px;
   background: linear-gradient(120deg, color-mix(in srgb, var(--a7s-tone-soft) 55%, var(--a7s-surface)), var(--a7s-surface) 72%);
   color: var(--a7s-ink);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color var(--a7s-dur-fast) var(--a7s-ease-out), transform var(--a7s-dur-fast) var(--a7s-ease-out);
 }
 
 .care-more-link:hover {
@@ -6710,6 +6724,506 @@ p {
 }
 
 /* --------------------------------------------------------------------------
+   Interaction & motion polish
+   -------------------------------------------------------------------------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* One link, one card-sized target. The footer is a visual affordance only,
+   and the save button stays an independent control above the title link. */
+.dish-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.dish-name a {
+  cursor: pointer;
+}
+
+.dish-name a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.dish-name a:focus-visible {
+  outline: none;
+}
+
+.dish-card:has(.dish-name a:focus-visible) {
+  outline: 3px solid var(--a7s-jade);
+  outline-offset: 3px;
+}
+
+.dish-link {
+  pointer-events: none;
+}
+
+.dish-art .save-button {
+  z-index: 3;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  right: 15px;
+  bottom: 3px;
+  left: 15px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--a7s-red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--a7s-dur-base) var(--a7s-ease-out);
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.lesson-toc li {
+  align-items: center;
+  padding: 0;
+}
+
+.lesson-toc li::before {
+  padding-top: 0;
+}
+
+.lesson-toc a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-height: 40px;
+  color: inherit;
+  transition: color var(--a7s-dur-fast) var(--a7s-ease-out);
+}
+
+.lesson-toc a:hover {
+  color: var(--a7s-red-deep);
+}
+
+.dish-emoji {
+  transition: transform var(--a7s-dur-base) var(--a7s-ease-out);
+}
+
+.step-timer {
+  transition: border-color var(--a7s-dur-fast) var(--a7s-ease-out), background-color var(--a7s-dur-fast) var(--a7s-ease-out);
+}
+
+.timer-digits {
+  transition: color var(--a7s-dur-fast) var(--a7s-ease-out);
+}
+
+.cook-overview-toggle {
+  display: block;
+  margin: 14px auto 0;
+  font-size: 0.8rem;
+}
+
+.filter-chip,
+.menu-toggle,
+.search-clear {
+  transition: transform var(--a7s-dur-press) var(--a7s-ease-out), background-color var(--a7s-dur-fast) var(--a7s-ease-out), border-color var(--a7s-dur-fast) var(--a7s-ease-out), color var(--a7s-dur-fast) var(--a7s-ease-out);
+}
+
+.filter-chip:active,
+.menu-toggle:active,
+.search-clear:active {
+  transform: scale(0.96);
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+}
+
+.save-button:not(.save-button--label):active {
+  transform: scale(0.92);
+}
+
+.save-button.save-button--label:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.dish-link:active svg {
+  transform: translateX(1px);
+}
+
+.dish-card:has(.dish-name a:active) {
+  transform: translateY(-1px) scale(0.995);
+}
+
+@keyframes a7s-panel-in {
+  from {
+    opacity: 0.65;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes a7s-step-in {
+  from {
+    opacity: 0.55;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes a7s-feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes a7s-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes a7s-count-pop {
+  from {
+    transform: scale(0.88);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes a7s-heart-pop {
+  0% {
+    transform: scale(0.82);
+  }
+
+  60% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.cook-section > .cook-panel {
+  animation: a7s-panel-in var(--a7s-dur-base) var(--a7s-ease-out) backwards;
+}
+
+.cook-step-card {
+  animation: a7s-step-in var(--a7s-dur-base) var(--a7s-ease-out) backwards;
+}
+
+.quiz-feedback {
+  animation: a7s-feedback-in var(--a7s-dur-base) var(--a7s-ease-out) backwards;
+}
+
+.quiz-try-again {
+  animation: a7s-feedback-in var(--a7s-dur-fast) var(--a7s-ease-out) backwards;
+}
+
+.timer-done-note,
+.kitchen-reset-note {
+  animation: a7s-feedback-in var(--a7s-dur-base) var(--a7s-ease-out) backwards;
+}
+
+.kitchen-count {
+  animation: a7s-count-pop var(--a7s-dur-base) var(--a7s-ease-out) backwards;
+}
+
+.save-button.is-pulsing > svg {
+  animation: a7s-heart-pop var(--a7s-dur-base) var(--a7s-ease-out) backwards;
+}
+
+.kitchen-reset-section .wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.kitchen-reset-section .kitchen-reset-note {
+  padding: 10px 16px;
+  border: 1px solid var(--a7s-hairline);
+  border-radius: 999px;
+  background: var(--a7s-surface);
+  color: var(--a7s-jade-deep);
+  font-size: 0.86rem;
+  font-weight: 650;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.btn--danger {
+  border-color: var(--a7s-red);
+  background: transparent;
+  color: var(--a7s-red-deep);
+  box-shadow: none;
+}
+
+.btn--danger:hover {
+  background: var(--a7s-red);
+  color: var(--a7s-on-red);
+}
+
+.path-card {
+  display: block;
+  color: inherit;
+  cursor: pointer;
+}
+
+.path-card h3 {
+  transition: color var(--a7s-dur-fast) var(--a7s-ease-out);
+}
+
+.path-card:hover h3 {
+  color: var(--a7s-red-deep);
+}
+
+.kitchen-next-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.kitchen-next-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+}
+
+.kitchen-next-card .btn {
+  z-index: 3;
+}
+
+.kitchen-next-link:focus-visible {
+  outline: none;
+}
+
+.kitchen-next-card:has(.kitchen-next-link:focus-visible) {
+  outline: 3px solid var(--a7s-jade);
+  outline-offset: 3px;
+}
+
+.recipe-art-caption {
+  font-family: var(--a7s-sans);
+  letter-spacing: 0.01em;
+}
+
+.technique-card:target {
+  border-color: var(--a7s-red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--a7s-red) 22%, transparent);
+}
+
+/* Keep the cookbook controls close at hand on a phone. */
+@media (max-width: 680px) {
+  .cookbook-hero {
+    padding-top: 26px;
+    padding-bottom: 20px;
+  }
+
+  .cookbook-hero-inner {
+    gap: 12px;
+  }
+
+  .cookbook-hero-copy h1 {
+    font-size: clamp(2.15rem, 9.2vw, 2.55rem);
+  }
+
+  .cookbook-hero-copy p {
+    display: none;
+  }
+
+  .cookbook-hero-seal {
+    width: 64px;
+    height: 64px;
+    margin-right: 0;
+    border-radius: 11px;
+  }
+
+  .cookbook-hero-seal span {
+    font-size: 1.24rem;
+  }
+
+  .cookbook-hero-seal small {
+    font-size: 0.42rem;
+  }
+
+  .cookbook-controls {
+    position: sticky;
+    top: 73px;
+    z-index: 30;
+    background: var(--a7s-surface);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--a7s-ink) 8%, transparent);
+  }
+
+  .controls-inner {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding-block: 10px;
+  }
+
+  .search-box {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    min-height: 44px;
+  }
+
+  .cookbook-controls .filter-row {
+    flex-wrap: nowrap;
+    width: 100%;
+    padding-bottom: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cookbook-controls .filter-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cookbook-controls .filter-chip {
+    flex: none;
+  }
+
+  .cookbook-list {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  .cookbook-controls {
+    top: 67px;
+  }
+}
+
+@media (pointer: coarse) {
+  .search-box input {
+    font-size: 16px;
+  }
+
+  .search-clear {
+    width: 44px;
+    height: 44px;
+    margin-right: -8px;
+  }
+
+  .filter-chip {
+    min-height: 44px;
+  }
+
+  .save-button:not(.save-button--label) {
+    width: 44px;
+    height: 44px;
+  }
+
+  .save-button--label {
+    min-height: 44px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover::after {
+    transform: scaleX(0.35);
+  }
+
+  .nav-link.is-active:hover::after {
+    transform: scaleX(1);
+  }
+
+  .dish-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .dish-card:hover .dish-emoji {
+    transform: scale(1.05) rotate(-3deg);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .btn:hover,
+  .save-button:hover,
+  .save-button--label:hover,
+  .upnext-card:hover,
+  .dish-card:hover,
+  .lesson-row:hover,
+  .practice-card:hover,
+  .technique-chip:hover,
+  .care-source-card:hover,
+  .care-more-link:hover,
+  .dish-card:hover .dish-emoji,
+  .dish-card:hover .dish-link svg {
+    transform: none;
+  }
+
+  .dish-card:hover {
+    box-shadow: var(--a7s-shadow-sm);
+  }
+}
+
+@media (max-width: 880px) {
+  .mobile-nav {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity var(--a7s-dur-fast) var(--a7s-ease-out), transform var(--a7s-dur-fast) var(--a7s-ease-out), visibility 0s linear var(--a7s-dur-fast);
+  }
+
+  .mobile-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    animation: a7s-menu-in var(--a7s-dur-base) var(--a7s-ease-out) backwards;
+    transition: opacity var(--a7s-dur-fast) var(--a7s-ease-out), transform var(--a7s-dur-fast) var(--a7s-ease-out), visibility 0s linear 0s;
+  }
+
+  .mobile-nav-scrim {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 100vh;
+    border: 0;
+    background: color-mix(in srgb, var(--a7s-ink) 38%, transparent);
+    cursor: default;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Reduced motion
    -------------------------------------------------------------------------- */
 
@@ -6724,8 +7238,43 @@ p {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: var(--a7s-dur-fast) !important;
     scroll-behavior: auto !important;
+  }
+
+  .btn:hover,
+  .btn:active,
+  .save-button:hover,
+  .save-button:active,
+  .save-button--label:hover,
+  .save-button.save-button--label:active,
+  .upnext-card:hover,
+  .dish-card:hover,
+  .dish-card:has(.dish-name a:active),
+  .dish-card:hover .dish-emoji,
+  .dish-card:hover .dish-link svg,
+  .dish-link:active svg,
+  .lesson-row:hover,
+  .practice-card:hover,
+  .technique-chip:hover,
+  .care-source-card:hover,
+  .care-more-link:hover,
+  .filter-chip:active,
+  .menu-toggle:active,
+  .search-clear:active,
+  .mobile-nav,
+  .mobile-nav.is-open {
+    transform: none !important;
+  }
+
+  .dish-card:hover {
+    box-shadow: var(--a7s-shadow-sm) !important;
+  }
+
+  .progress-fill,
+  .skip-link,
+  .nav-link::after {
+    transition: none !important;
   }
 
   .wok-illo .illo-steam,

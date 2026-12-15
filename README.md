@@ -15,8 +15,8 @@ No account, no ads, no external APIs. Progress stays in this browser.
 Local address: <http://127.0.0.1:5174/>
 
 1. **Start Lesson 01** on the home page. Read the three short ideas, answer the one-question check, and the lesson is marked complete. A wrong answer is gently explained and never marks progress.
-2. **Open the practice dish** — or go to **Cookbook**. Search `fanqie`, `tomato`, `wok hei`, or an ingredient; then narrow the sixteen dishes with `Start here`, `Under 20 min`, `Vegetarian`, or `Saved`.
-3. **Cook along.** On a recipe page, tick off the mise en place checklist, press `Start cook-along`, and move through the steps one at a time. Steps with a timer get a real kitchen timer. `Finish & mark cooked` records the dish and the techniques you practised.
+2. **Open the practice dish** — or go to **Cookbook**. Search `fanqie`, `tomato`, `wok hei`, or an ingredient; then narrow the sixteen dishes with `Start here`, `Under 20 min`, `Vegetarian`, or `Saved`. Tap anywhere on a dish card to open it; the heart saves it without leaving the list.
+3. **Cook along.** On a recipe page, tick off the mise en place checklist and press `Start cooking` to begin step one. Move through the steps one at a time; `View all steps` returns to the overview whenever you want to pause or check the whole method. Steps with a timer get a real kitchen timer. `Finish & mark cooked` records the dish and the techniques you practised.
 4. **Explore the Pantry & techniques.** Fifteen ingredients are explained with pronunciation, taste, swaps, and allergen notes. Every technique links back to a dish where you can practise it.
 5. **Visit Heritage → Food as care.** Eight everyday dishes are presented as cultural stories—what people make, why it matters to them, how to cook it, and what tradition does *not* claim. Tick the ingredient list as you go and read the safety notes before you begin.
 6. **Visit My kitchen** to see lessons completed, dishes cooked, dishes saved, and the techniques you have practised. Resetting progress takes a second confirmation.
@@ -106,7 +106,7 @@ On this Windows machine the `workerd` child process could not create its cache d
 pnpm run lint         # Biome check
 pnpm run typecheck    # generate routes + tsc --noEmit
 pnpm run test:app     # 22 Node logic tests (data, search, filters, progress, timers, heritage content)
-pnpm run test:e2e     # 12 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, heritage, mobile, dark)
+pnpm run test:e2e     # 14 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, heritage, mobile, dark)
 pnpm test             # build → typecheck → test:app → test:e2e
 pnpm run build:pages  # static export used by the GitHub Pages workflow
 ```

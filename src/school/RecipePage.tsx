@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BackLink, PageEyebrow, ProgressBar, SaveButton } from './components'
 import { PANTRY_MAP, RECIPE_MAP, TECHNIQUE_MAP } from './data'
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ClockIcon, PlayIcon, SparkIcon, UtensilsIcon } from './icons'
@@ -34,28 +34,46 @@ export function RecipePage({ recipeId }: { recipeId: string }) {
 
 function StepTimer({ seconds }: { seconds: number }) {
   const [left, setLeft] = useState(seconds)
-  const [running, setRunning] = useState(false)
+  const [endAt, setEndAt] = useState<number | null>(null)
 
   useEffect(() => {
-    if (!running || left <= 0) return
-    const id = window.setTimeout(() => setLeft((value) => Math.max(0, value - 1)), 1000)
-    return () => window.clearTimeout(id)
-  }, [running, left])
+    if (endAt === null) return
+    const update = () => {
+      const remaining = Math.max(0, Math.ceil((endAt - Date.now()) / 1000))
+      setLeft(remaining)
+      if (remaining === 0) setEndAt(null)
+    }
+    update()
+    const id = window.setInterval(update, 250)
+    const handleWake = () => update()
+    document.addEventListener('visibilitychange', handleWake)
+    window.addEventListener('focus', handleWake)
+    return () => {
+      window.clearInterval(id)
+      document.removeEventListener('visibilitychange', handleWake)
+      window.removeEventListener('focus', handleWake)
+    }
+  }, [endAt])
 
   const done = left === 0
-  const runningNow = running && !done
+  const runningNow = endAt !== null && !done
 
   function toggleTimer() {
     if (done) {
+      setEndAt(Date.now() + seconds * 1000)
       setLeft(seconds)
-      setRunning(true)
       return
     }
-    setRunning((value) => !value)
+    if (endAt !== null) {
+      setLeft(Math.max(0, Math.ceil((endAt - Date.now()) / 1000)))
+      setEndAt(null)
+      return
+    }
+    setEndAt(Date.now() + left * 1000)
   }
 
   function resetTimer() {
-    setRunning(false)
+    setEndAt(null)
     setLeft(seconds)
   }
 
@@ -80,50 +98,64 @@ function StepTimer({ seconds }: { seconds: number }) {
   )
 }
 
-function CookAlong({ recipe, onStart }: { recipe: Recipe; onStart: () => void }) {
+function CookAlong({
+  recipe,
+  started,
+  current,
+  finished,
+  onStart,
+  onNext,
+  onPrevious,
+  onFinish,
+  onOverview,
+  onCookAgain,
+}: {
+  recipe: Recipe
+  started: boolean
+  current: number
+  finished: boolean
+  onStart: () => void
+  onNext: () => void
+  onPrevious: () => void
+  onFinish: () => void
+  onOverview: () => void
+  onCookAgain: () => void
+}) {
   const { cookedRecipeIds } = useProgress()
   const cookedBefore = cookedRecipeIds.includes(recipe.id)
-  const [started, setStarted] = useState(false)
-  const [current, setCurrent] = useState(0)
-  const [finished, setFinished] = useState(false)
   const total = recipe.steps.length
   const isLast = current === total - 1
   const step = recipe.steps[current]
+  const overviewHeadingRef = useRef<HTMLHeadingElement>(null)
+  const doneHeadingRef = useRef<HTMLHeadingElement>(null)
+  const stepRef = useRef<HTMLFieldSetElement>(null)
+  const view = finished ? 'done' : started ? 'cooking' : 'overview'
+  const previousView = useRef(view)
 
-  function startCooking() {
-    setStarted(true)
-    setFinished(false)
-    setCurrent(0)
-    onStart()
-  }
-
-  function nextStep() {
-    setCurrent((value) => Math.min(total - 1, value + 1))
-  }
-
-  function previousStep() {
-    setCurrent((value) => Math.max(0, value - 1))
-  }
-
-  function finishCooking() {
-    markRecipeCooked(recipe.id)
-    setFinished(true)
-  }
+  useEffect(() => {
+    if (previousView.current === view) return
+    previousView.current = view
+    const target =
+      view === 'done' ? doneHeadingRef.current : view === 'overview' ? overviewHeadingRef.current : stepRef.current
+    target?.focus({ preventScroll: true })
+  }, [view])
 
   if (finished) {
     return (
-      <div className="cook-panel cook-done">
+      <div className="cook-panel cook-done" key="done">
         <span className="cook-done-emoji" aria-hidden="true">
           {recipe.emoji}
         </span>
         <p className="eyebrow">Well cooked · 恭喜</p>
-        <h2>Gōngxǐ! You made it.</h2>
+        <h2 ref={doneHeadingRef} tabIndex={-1}>
+          Gōngxǐ! You made it.
+        </h2>
         <p className="cook-done-lead">
           {recipe.name} is now marked as cooked in your kitchen. Every time you make one of these dishes,
           the techniques become a little more yours.
         </p>
         <div className="cook-done-actions">
-          <button type="button" className="btn btn--quiet" onClick={startCooking}>
+          <button type="button" className="btn btn--quiet" onClick={onCookAgain}>
             Cook it again
           </button>
           <Link to="/cook" className="btn btn--primary">
@@ -137,14 +169,16 @@ function CookAlong({ recipe, onStart }: { recipe: Recipe; onStart: () => void })
 
   if (!started) {
     return (
-      <div className="cook-panel">
+      <div className="cook-panel" key="overview">
         <div className="cook-panel-head">
           <PageEyebrow>Cook-along</PageEyebrow>
           <span className="cook-count">
             {total} steps · about {recipe.time} min
           </span>
         </div>
-        <h2>Ready when you are.</h2>
+        <h2 ref={overviewHeadingRef} tabIndex={-1}>
+          Ready when you are.
+        </h2>
         <p className="cook-intro">
           Switch on cook-along mode and the page shows one step at a time, with the cues to look, listen
           and smell for. Steps with a timer get a built-in kitchen timer.
@@ -164,7 +198,7 @@ function CookAlong({ recipe, onStart }: { recipe: Recipe; onStart: () => void })
             </li>
           ))}
         </ol>
-        <button type="button" className="btn btn--primary btn--wide cook-start-btn" onClick={startCooking}>
+        <button type="button" className="btn btn--primary btn--wide cook-start-btn" onClick={onStart}>
           <PlayIcon size={17} /> {cookedBefore ? 'Cook it again' : 'Start cook-along'}
         </button>
         <p className="cook-footnote">Cooking is not a race. Pause whenever you need, and read a cue twice.</p>
@@ -173,7 +207,7 @@ function CookAlong({ recipe, onStart }: { recipe: Recipe; onStart: () => void })
   }
 
   return (
-    <div className="cook-panel is-cooking">
+    <div className="cook-panel is-cooking" key="cooking">
       <div className="cook-panel-head">
         <span className="eyebrow">
           <SparkIcon size={13} /> Cook-along
@@ -183,7 +217,13 @@ function CookAlong({ recipe, onStart }: { recipe: Recipe; onStart: () => void })
         </span>
       </div>
       <ProgressBar value={current + 1} max={total} label="Recipe steps completed" />
-      <div className="cook-step-card">
+      <fieldset
+        className="cook-step-card"
+        key={current}
+        ref={stepRef}
+        tabIndex={-1}
+        aria-label={`Step ${current + 1} of ${total}`}
+      >
         <span className="cook-step-no" aria-hidden="true">
           {String(current + 1).padStart(2, '0')}
         </span>
@@ -198,21 +238,24 @@ function CookAlong({ recipe, onStart }: { recipe: Recipe; onStart: () => void })
           </div>
         ) : null}
         {step.timerSeconds ? <StepTimer key={`${recipe.id}-${current}`} seconds={step.timerSeconds} /> : null}
-      </div>
+      </fieldset>
       <div className="cook-nav">
-        <button type="button" className="btn btn--quiet" onClick={previousStep} disabled={current === 0}>
+        <button type="button" className="btn btn--quiet" onClick={onPrevious} disabled={current === 0}>
           <ArrowLeftIcon size={18} /> Previous
         </button>
         {isLast ? (
-          <button type="button" className="btn btn--primary" onClick={finishCooking}>
+          <button type="button" className="btn btn--primary" onClick={onFinish}>
             Finish &amp; mark cooked <CheckIcon size={18} />
           </button>
         ) : (
-          <button type="button" className="btn btn--primary" onClick={nextStep}>
+          <button type="button" className="btn btn--primary" onClick={onNext}>
             Next step <ArrowRightIcon size={18} />
           </button>
         )}
       </div>
+      <button type="button" className="text-button cook-overview-toggle" onClick={onOverview}>
+        View all steps
+      </button>
     </div>
   )
 }
@@ -221,6 +264,9 @@ function RecipeContent({ recipe }: { recipe: Recipe }) {
   const { cookedRecipeIds } = useProgress()
   const cooked = cookedRecipeIds.includes(recipe.id)
   const [checked, setChecked] = useState<Set<number>>(() => new Set())
+  const [cookStarted, setCookStarted] = useState(false)
+  const [cookCurrent, setCookCurrent] = useState(0)
+  const [cookFinished, setCookFinished] = useState(false)
 
   function toggleIngredient(index: number) {
     setChecked((previous) => {
@@ -233,8 +279,49 @@ function RecipeContent({ recipe }: { recipe: Recipe }) {
 
   function scrollToCook() {
     window.requestAnimationFrame(() => {
-      document.getElementById('cook-along')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      document
+        .getElementById('cook-along')
+        ?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
     })
+  }
+
+  function startCooking(shouldScroll: boolean) {
+    setCookStarted(true)
+    setCookFinished(false)
+    setCookCurrent(0)
+    if (shouldScroll) scrollToCook()
+  }
+
+  function startFromHero() {
+    if (cookFinished) {
+      startCooking(true)
+      return
+    }
+    if (cookStarted) {
+      scrollToCook()
+      return
+    }
+    startCooking(true)
+  }
+
+  function nextStep() {
+    setCookCurrent((value) => Math.min(recipe.steps.length - 1, value + 1))
+  }
+
+  function previousStep() {
+    setCookCurrent((value) => Math.max(0, value - 1))
+  }
+
+  function finishCooking() {
+    markRecipeCooked(recipe.id)
+    setCookFinished(true)
+  }
+
+  function showOverview() {
+    setCookFinished(false)
+    setCookStarted(false)
+    setCookCurrent(0)
   }
 
   const readyCount = checked.size
@@ -283,8 +370,9 @@ function RecipeContent({ recipe }: { recipe: Recipe }) {
                 {cooked ? <span className="meta-cooked">Cooked before ✓</span> : null}
               </div>
               <div className="recipe-actions">
-                <button type="button" className="btn btn--primary" onClick={scrollToCook}>
-                  <PlayIcon size={16} /> Start cooking
+                <button type="button" className="btn btn--primary" onClick={startFromHero}>
+                  <PlayIcon size={16} />{' '}
+                  {cookFinished ? 'Cook it again' : cookStarted ? 'Continue cooking' : 'Start cooking'}
                 </button>
                 <SaveButton recipeId={recipe.id} recipeName={recipe.name} withLabel />
               </div>
@@ -302,9 +390,9 @@ function RecipeContent({ recipe }: { recipe: Recipe }) {
           <aside className="ingredients-panel" aria-labelledby="ingredients-title">
             <div className="ingredients-head">
               <PageEyebrow>Mise en place</PageEyebrow>
-              <span className="ing-ready-count">
-                {readyCount} / {recipe.ingredients.length} ready
-              </span>
+                <span className="ing-ready-count" aria-live="polite">
+                  {readyCount} of {recipe.ingredients.length} ready
+                </span>
             </div>
             <h2 id="ingredients-title">What you need</h2>
             <p className="ingredients-lead">Check each item off as it lands in its bowl. The optional extras are exactly that—optional.</p>
@@ -355,7 +443,25 @@ function RecipeContent({ recipe }: { recipe: Recipe }) {
 
           <div className="cook-column">
             <section id="cook-along" className="cook-section" aria-label="Cook-along">
-              <CookAlong recipe={recipe} onStart={scrollToCook} />
+              <p className="sr-only" role="status" aria-live="polite">
+                {cookFinished
+                  ? 'Done. Dish marked cooked.'
+                  : cookStarted
+                    ? `Step ${cookCurrent + 1} of ${recipe.steps.length}.`
+                    : ''}
+              </p>
+              <CookAlong
+                recipe={recipe}
+                started={cookStarted}
+                current={cookCurrent}
+                finished={cookFinished}
+                onStart={() => startCooking(false)}
+                onNext={nextStep}
+                onPrevious={previousStep}
+                onFinish={finishCooking}
+                onOverview={showOverview}
+                onCookAgain={() => startCooking(false)}
+              />
             </section>
 
             <div className="techniques-used">

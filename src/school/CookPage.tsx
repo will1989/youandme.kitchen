@@ -82,13 +82,17 @@ export function CookPage() {
         </div>
       </section>
 
-      <section className="section section--flush-top cookbook-list" aria-live="polite">
+      <section className="section section--flush-top cookbook-list">
         <div className="wrap">
           <div className="results-head">
-            <p className="results-count">
-              {hasActiveFilters ? 'Showing' : 'All dishes'} <strong>{visible.length}</strong>{' '}
+            <p className="results-count" aria-live="polite">
+              <strong>{visible.length}</strong>{' '}
               {visible.length === 1 ? 'dish' : 'dishes'}
-              {query.trim() ? <> for “{query.trim()}”</> : null}
+              {query.trim() ? (
+                <> for “{query.trim()}”</>
+              ) : filter !== 'all' ? (
+                <> · {RECIPE_FILTERS.find((item) => item.id === filter)?.label}</>
+              ) : null}
             </p>
             {hasActiveFilters ? (
               <button type="button" className="text-button" onClick={clearFilters}>

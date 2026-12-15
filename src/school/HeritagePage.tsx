@@ -38,7 +38,7 @@ function HeritageCard({ recipe }: { recipe: HeritageRecipe }) {
           <span className="dish-pinyin">{recipe.pinyin}</span>
         </p>
         <h3 className="dish-name">
-          <Link to="/heritage/$heritageId" params={{ heritageId: recipe.id }}>
+          <Link to="/heritage/$heritageId" params={{ heritageId: recipe.id }} className="dish-title-link">
             {recipe.name}
           </Link>
         </h3>
@@ -53,14 +53,9 @@ function HeritageCard({ recipe }: { recipe: HeritageRecipe }) {
         </div>
         <div className="dish-footer">
           <span>{recipe.ingredients.length} ingredients</span>
-          <Link
-            to="/heritage/$heritageId"
-            params={{ heritageId: recipe.id }}
-            className="dish-link"
-            aria-label={`Read the story: ${recipe.name}`}
-          >
+          <span className="dish-link" aria-hidden="true">
             Read the story <ArrowRightIcon size={16} />
-          </Link>
+          </span>
         </div>
       </div>
     </article>

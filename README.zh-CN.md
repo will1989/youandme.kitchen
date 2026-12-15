@@ -19,8 +19,8 @@ Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：�
 本地地址：<http://127.0.0.1:5174/>
 
 1. 首页点击 **Start Lesson 01** → 读完短课，在 **One quick question** 选择答案 → **Check answer**。答对会标记该课完成，答错会解释、不会误记进度。课程结尾有对应的练习菜链接。
-2. 顶部 **Cookbook** → 可搜索 `fanqie`（无声调拼音）、`tomato`、`wok hei` 或食材名；用 `All dishes` / `Start here` / `Under 20 min` / `Vegetarian` / `Saved` 筛选。右侧心形按钮可收藏，刷新后仍在。
-3. 打开任意菜谱（如 `Tomato & Egg Stir-Fry`）→ 左边 **What you need** 可逐项勾选备料；右边 **Start cook-along** 进入分步模式，`Next step` 逐步推进；带计时的步骤有真实厨房计时器（Start / Pause / Reset）；最后点 **Finish & mark cooked**，出现 “Gōngxǐ! You made it.”，并记录已做菜和练习过的技法。
+2. 顶部 **Cookbook** → 可搜索 `fanqie`（无声调拼音）、`tomato`、`wok hei` 或食材名；用 `All dishes` / `Start here` / `Under 20 min` / `Vegetarian` / `Saved` 筛选。整张菜谱卡片都可点击进入详情；右侧心形只收藏，不会跳转，刷新后仍在。
+3. 打开任意菜谱（如 `Tomato & Egg Stir-Fry`）→ 左边 **What you need** 可逐项勾选备料；点 **Start cooking** 直接进入第 1 步，`Next step` 逐步推进；随时可点 **View all steps** 回到总览。带计时的步骤有真实厨房计时器（Start / Pause / Reset）；最后点 **Finish & mark cooked**，出现 “Gōngxǐ! You made it.”，并记录已做菜和练习过的技法。
 4. **Pantry**：查看 15 个食材的读音、风味、用途、替代品和过敏原提示；`Starter shelf` 只显示 8 个入门常备项。下方 11 项技法卡片可跳转到对应的练习菜。
 5. **Heritage → Food as care**：8 篇文化小故事，每篇有来历、Reality check、配料、做法、小贴士和安全提示；可在左侧逐项勾选备料，但不会写入学习进度。
 6. **My kitchen**：查看完成课程、做过/收藏的菜、练过的技法及下一步建议；**Reset my progress** 有两步确认。
@@ -92,7 +92,7 @@ pnpm run build:pages  # GitHub Pages 静态预渲染 → dist-pages/client/
 pnpm run lint         # Biome
 pnpm run typecheck    # 生成路由 + tsc --noEmit
 pnpm run test:app     # 22 个 Node 逻辑测试
-pnpm run test:e2e     # 12 个 Playwright 端到端测试
+pnpm run test:e2e     # 14 个 Playwright 端到端测试
 pnpm test             # build → typecheck → test:app → test:e2e
 pnpm run build:pages  # GitHub Pages workflow 使用的静态导出
 ```

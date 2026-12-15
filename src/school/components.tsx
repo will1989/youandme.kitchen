@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { LESSONS } from './data'
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CheckIcon, ClockIcon, CloseIcon, HeartIcon, MenuIcon, SparkIcon, UtensilsIcon, WokMark } from './icons'
@@ -34,8 +34,21 @@ function isActive(pathname: string, prefix: string) {
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
+  const [menuVisible, setMenuVisible] = useState(false)
+  const menuToggleRef = useRef<HTMLButtonElement>(null)
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const { completedLessonIds } = useProgress()
+
+  // Keep the menu mounted briefly so it can animate out as well as in.
+  useEffect(() => {
+    if (open) {
+      setMenuVisible(true)
+      return
+    }
+    if (!menuVisible) return
+    const timeout = window.setTimeout(() => setMenuVisible(false), 180)
+    return () => window.clearTimeout(timeout)
+  }, [open, menuVisible])
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: close the mobile menu whenever the route changes
   useEffect(() => {
@@ -45,10 +58,35 @@ export function SiteHeader() {
   useEffect(() => {
     if (!open) return
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key === 'Escape') {
+        setOpen(false)
+        menuToggleRef.current?.focus()
+      }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const regions = Array.from(document.querySelectorAll<HTMLElement>('main, .site-footer'))
+    const previous = regions.map((region) => region.hasAttribute('inert'))
+    for (const region of regions) region.setAttribute('inert', '')
+    return () => {
+      regions.forEach((region, index) => {
+        if (previous[index]) region.setAttribute('inert', '')
+        else region.removeAttribute('inert')
+      })
+    }
   }, [open])
 
   return (
@@ -74,11 +112,12 @@ export function SiteHeader() {
           >
             <UtensilsIcon size={17} />
             <span className="kitchen-link-label">My kitchen</span>
-            <span className="kitchen-count" aria-hidden="true">
+            <span key={completedLessonIds.length} className="kitchen-count" aria-hidden="true">
               {completedLessonIds.length}/{LESSONS.length}
             </span>
           </Link>
           <button
+            ref={menuToggleRef}
             type="button"
             className="menu-toggle"
             aria-expanded={open}
@@ -91,7 +130,25 @@ export function SiteHeader() {
         </div>
       </div>
       {open ? (
-        <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile primary">
+        <button
+          type="button"
+          className="mobile-nav-scrim"
+          aria-label="Close menu"
+          tabIndex={-1}
+          onClick={() => {
+            setOpen(false)
+            menuToggleRef.current?.focus()
+          }}
+        />
+      ) : null}
+      {menuVisible ? (
+        <nav
+          id="mobile-nav"
+          className={`mobile-nav${open ? ' is-open' : ''}`}
+          aria-label="Mobile primary"
+          aria-hidden={!open}
+          inert={!open}
+        >
           <div className="wrap mobile-nav-inner">
             {NAV_ITEMS.map((item) => (
               <Link
@@ -166,16 +223,19 @@ export function SaveButton({
 }) {
   const { savedRecipeIds } = useProgress()
   const saved = savedRecipeIds.includes(recipeId)
+  const [pulse, setPulse] = useState(false)
   const label = saved ? `Remove ${recipeName} from saved` : `Save ${recipeName}`
   return (
     <button
       type="button"
-      className={`save-button${saved ? ' is-saved' : ''}${withLabel ? ' save-button--label' : ''}`}
+      className={`save-button${saved ? ' is-saved' : ''}${pulse ? ' is-pulsing' : ''}${withLabel ? ' save-button--label' : ''}`}
       aria-label={label}
       aria-pressed={saved}
+      onAnimationEnd={() => setPulse(false)}
       onClick={(event) => {
         event.preventDefault()
         event.stopPropagation()
+        setPulse(!saved)
         toggleSavedRecipe(recipeId)
       }}
     >
@@ -205,7 +265,7 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
           <span className="dish-pinyin">{recipe.pinyin}</span>
         </p>
         <h3 className="dish-name">
-          <Link to="/cook/$recipeId" params={{ recipeId: recipe.id }}>
+          <Link to="/cook/$recipeId" params={{ recipeId: recipe.id }} className="dish-title-link">
             {recipe.name}
           </Link>
         </h3>
@@ -219,14 +279,9 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
         </div>
         <div className="dish-footer">
           <span>{recipe.techniques.length} techniques</span>
-          <Link
-            to="/cook/$recipeId"
-            params={{ recipeId: recipe.id }}
-            className="dish-link"
-            aria-label={`See recipe: ${recipe.name}`}
-          >
+          <span className="dish-link" aria-hidden="true">
             See recipe <ArrowRightIcon size={16} />
-          </Link>
+          </span>
         </div>
       </div>
     </article>
@@ -266,7 +321,7 @@ export function ProgressBar({ value, max, label }: { value: number; max: number;
       aria-valuemax={max}
       aria-valuenow={value}
     >
-      <span className="progress-fill" style={{ width: `${percent}%` }} />
+      <span className="progress-fill" style={{ transform: `scaleX(${percent / 100})` }} />
     </div>
   )
 }
