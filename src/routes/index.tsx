@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { HomePage } from '../school/HomePage'
+import { shareMeta } from '../school/share'
 
 const title = 'Wokwise — Chinese cooking, finally made clear.'
 const description =
@@ -10,10 +11,7 @@ export const Route = createFileRoute('/')({
     meta: [
       { title },
       { name: 'description', content: description },
-      { property: 'og:title', content: title },
-      { property: 'og:description', content: description },
-      { property: 'og:type', content: 'website' },
-      { name: 'twitter:card', content: 'summary_large_image' },
+      ...shareMeta({ title, description, path: '/' }),
     ],
   }),
   component: HomePage,

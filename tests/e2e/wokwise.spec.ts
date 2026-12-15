@@ -77,6 +77,16 @@ test('home page introduces Wokwise and links into the first lesson', async ({ pa
   await expect(page.locator('.kitchen-count-unit')).toHaveText('lessons')
   await expect(page.locator('.kitchen-count-unit')).toBeVisible()
   await expect(page.locator('.stat-number')).toHaveText(['06', '16', '11', '00'])
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://youandme.pub/og/wokwise-og.png',
+  )
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://youandme.pub/')
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image')
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+    'content',
+    'https://youandme.pub/og/wokwise-og.png',
+  )
   await expect(page.getByRole('link', { name: /Start Lesson 01/ }).first()).toHaveAttribute('href', '/learn/setup')
   await expect(page.locator('.heritage-band')).toContainText('December 2026')
   await expect(page.locator('.heritage-band')).toContainText('not affiliated with UNESCO')

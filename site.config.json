@@ -7,8 +7,8 @@
     "siteName": "Wokwise",
     "title": "Wokwise — Chinese cooking, finally made clear.",
     "description": "A calm, interactive introduction to Chinese home cooking for curious cooks abroad: six short lessons, sixteen everyday dishes, and a practical pantry. No account, no ads—progress stays in this browser.",
-    "siteUrl": "",
-    "ogImage": "",
+    "siteUrl": "https://youandme.pub",
+    "ogImage": "/og/wokwise-og.png",
     "twitterCard": "summary_large_image"
   },
   "analytics": {
