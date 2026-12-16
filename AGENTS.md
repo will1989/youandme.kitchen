@@ -2,6 +2,16 @@
 
 This project was generated with **a7S Builder v1.0.0** (MIT, by A7s AI, `https://github.com/A7s-AI/a7s-builder`). Follow these rules whenever you extend, test, or deploy it with **Codex**, **Orca**, **Claude Code**, **Antigravity**, or any other coding agent.
 
+## Feedback-Driven UI Craft Workflow (mandatory)
+
+When the user reports **界面卡顿**, **操作手感怪**, **页面选项太复杂**, **局部报错拖垮全站**, or **怀疑测试假通过**:
+
+1. **Load the skill first.** Call the `software-craft-glossary` skill (`.agents/skills/software-craft-glossary/SKILL.md`) before touching the relevant code, and use its project routing table at `references/wokwise-feedback-playbook.md`.
+2. **Name the craft.** Pick 1–3 concepts that fit the observed symptom (more only for a broad audit); open only those relevant term entries. Do not read the whole glossary or dump jargon.
+3. **Land the fix in the same turn.** Apply the concept's Move to the code. If the user only asked for a review, report findings instead. If no term fits, say so plainly rather than forcing one.
+4. **Verify with evidence.** Re-run the narrowest real check (`pnpm run lint`, `pnpm run typecheck`, the relevant `pnpm run test*`). Do not claim a pass without observed output.
+5. **Explain in plain Chinese.** Tell the user: what was wrong → which named move you used (with a one-line plain-language explanation) → what changed → how you verified it. Lead with the outcome, not the jargon.
+
 ## 1. Non-Negotiable Ground Rules
 
 - **Match the User's Language**: Always communicate, propose plans, write summaries, and author user-facing product copy in the language the user uses. Keep CLI commands, code identifiers, and URLs verbatim.

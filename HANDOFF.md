@@ -1,6 +1,7 @@
 # Wokwise 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
+> 最近更新：2026-12-16 15:39（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
@@ -15,6 +16,7 @@
   2. 反馈入口：<https://youandme.pub/feedback/> 已上线；3 个 GitHub Issue 表单 + 免账号邮件入口；菜谱/Heritage 页有上下文反馈链接。
   3. 每日短视频自动化：16 集英文竖屏短片脚本、渲染器、TikTok/X 原生排期适配器、Windows 计划任务全部已做并提交。
 - **本机任务**：Windows Task Scheduler `Wokwise Daily Social Scheduler` 处于 Ready；上次 2026-12-16 10:51:26 手动触发成功（LastTaskResult=0）；下次 2026-12-17 10:30。
+- **项目 Skill**：2026-12-16 安装 `.agents/skills/software-craft-glossary/`（上游 <https://github.com/Learnmore-smart/software-craft-glossary>，commit `c2de6c2`，MIT，435 terms）。`AGENTS.md` 已加入固定流程：用户反馈界面卡顿 / 操作手感怪 / 页面选项太复杂 / 局部报错拖垮全站 / 怀疑测试假通过时，先调用 `software-craft-glossary`，按 `references/wokwise-feedback-playbook.md` 路由选 1–3 个术语，直接改代码并验证，再用大白话说明用了什么做法。
 - **下一轮计划**已用 `node scripts/social/daily.mjs --plan` 验证：会在 2026-12-17 领取 **ep4 `hand-torn-cabbage-charred` → scheduledFor 2026-12-19，render=true**（TikTok 10:10 / X 10:15 待排）。
 - **当前没有代码改动待提交**。后续最可能的任务是：监控每日排期、审核尚未看过的 ep4–16 视频静帧、补新一季内容、或按用户新需求迭代产品。
 
@@ -76,6 +78,7 @@
 - `src/style.css`：唯一大样式文件（各页面、暗色、移动、动效、feedback、social 独立 CSS 不在这里）。
 - `public/og/wokwise-og.png`：1200×630 OG/Twitter 图；`site.config.json`。
 - `.github/ISSUE_TEMPLATE/`：`bug-report.yml`、`recipe-feedback.yml`、`content-suggestion.yml`、`config.yml`。
+- `.agents/skills/software-craft-glossary/`：Software Craft Glossary skill（435 术语，MIT）；本地在 `SKILL.md` 加了中文触发词与 Wokwise overlay，并新增 `references/wokwise-feedback-playbook.md`（五类反馈 → 术语文件路由 + 验证钩子）。
 - `docs/screenshots/`：产品截图（含 `feedback.png`、桌面/移动/暗色等）。
 - `scripts/build-pages.mjs`, `scripts/build-vercel.mjs`：静态导出；`scripts/generate-routes.mjs`, `scripts/test.mjs`。
 - `scripts/social/`、`social/`：本次新增的短视频自动化（见 §5）。
@@ -185,3 +188,4 @@ Get-Content 'social/logs\<today>.log' -Tail 30 -ErrorAction SilentlyContinue
 2. **ep4–16 成片 QA / 渲染**：尚未逐集出片和审图；每日任务会临时渲染，若要提前审核可先 `--stills`。
 3. **赛季续期**：16 集排完后需要新增 episode + queue（或用户指示换其他内容/平台）。
 4. **非紧急 backlog**：save/unsave undo、reset undo、更多多语言、更多反馈数据/邮件列表等均未要求，先与用户确认再做。
+5. **Skill 上游更新**：改 `.agents/skills/software-craft-glossary/` 前先看本地 overlay / playbook；重拉上游会覆盖 `SKILL.md` 的中文 description 与 Wokwise overlay，需重新合入。
