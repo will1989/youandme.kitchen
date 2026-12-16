@@ -1,0 +1,179 @@
+{
+  "slug": "red-braised-pork-belly",
+  "episode": 15,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "Lacquered, spoon-tender: 3 habits for red-braised pork belly",
+  "shortTitle": "Red-Braised Pork Belly",
+  "recipe": "braised-pork-belly",
+  "recipeUrl": "https://youandme.pub/cook/braised-pork-belly",
+  "posts": {
+    "x": "Lacquered, spoon-tender cubes of pork belly, perfumed with ginger and star anise. A weekend braise that teaches the quiet art of hongshao. 🍖\n\nFull free recipe + cook-along: https://youandme.pub/cook/braised-pork-belly\n\n#ChineseCooking #HomeCooking #RedBraisedPork",
+    "tiktok": "Lacquered, spoon-tender: 3 small habits for red-braised pork belly 🍖 Full free recipe at youandme.pub #ChineseCooking #RedBraisedPork #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "gold",
+      "minDuration": 4.2,
+      "tail": 0.65,
+      "kicker": "RED-BRAISED PORK BELLY",
+      "titleSize": 154,
+      "title": [
+        {
+          "text": "Lacquered."
+        },
+        {
+          "text": "Spoon-tender.",
+          "em": true
+        }
+      ],
+      "subtitle": "Three habits. A weekend braise.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🍖",
+        "emoji2": "🧄",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "Lacquered, spoon-tender pork belly, perfumed with ginger and star anise. It takes time. Three small habits make the wait worth it.",
+      "captions": [
+        "Lacquered, spoon-tender pork belly, perfumed with ginger and star anise.",
+        "It takes time.",
+        "Three small habits make the wait worth it."
+      ]
+    },
+    {
+      "id": "brown",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "01 / 03 — BLANCH & BROWN",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Blanch. Dry."
+        },
+        {
+          "text": "Brown the cubes.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍖",
+        "metric": "6–8 min",
+        "metricSize": 118,
+        "metricLabel": "GOLDEN ON ALL SIDES",
+        "metricNote": "sear in one layer"
+      },
+      "narration": "One: cover the pork belly with cold water, bring it to a boil, and simmer for three minutes. Drain, rinse and pat dry. Brown the cubes in oil in one layer for six to eight minutes, turning until deeply golden.",
+      "captions": [
+        "One: cover the pork belly with cold water, bring it to a boil,",
+        "and simmer for three minutes.",
+        "Drain, rinse and pat dry.",
+        "Brown the cubes in oil in one layer for six to eight minutes,",
+        "turning until deeply golden."
+      ]
+    },
+    {
+      "id": "braise",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — THE BRAISE",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Caramelise."
+        },
+        {
+          "text": "Braise low and slow.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍖",
+        "metric": "60 min",
+        "metricSize": 126,
+        "metricLabel": "BAREST SIMMER",
+        "metricNote": "hot water · partly covered"
+      },
+      "narration": "Two: add rock sugar, ginger, scallion whites and star anise. Stir for two minutes until the sugar melts into an amber glaze. Add Shaoxing wine, light soy, dark soy and hot water just to cover. Braise partly covered at the barest simmer for sixty minutes, turning now and then.",
+      "captions": [
+        "Two: add rock sugar, ginger, scallion whites and star anise.",
+        "Stir for two minutes until the sugar melts into an amber glaze.",
+        "Add Shaoxing wine, light soy, dark soy and hot water just to cover.",
+        "Braise partly covered at the barest simmer for sixty minutes, turning now and then."
+      ]
+    },
+    {
+      "id": "glaze",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "03 / 03 — THE GLAZE",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Uncover. Reduce."
+        },
+        {
+          "text": "Spoon over the glaze.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍖",
+        "metric": "8–12 min",
+        "metricSize": 112,
+        "metricLabel": "UNTIL IT CLINGS",
+        "metricNote": "rest five minutes before serving"
+      },
+      "narration": "Three: uncover the pot and raise the heat to medium-high. Simmer for eight to twelve minutes, spooning the sauce over the pork, until it thickens to a glossy syrup that coats the back of a spoon. Rest for five minutes, skim excess fat, and serve with rice and greens.",
+      "captions": [
+        "Three: uncover the pot and raise the heat to medium-high.",
+        "Simmer for eight to twelve minutes, spooning the sauce over the pork,",
+        "until it thickens to a glossy syrup that coats the back of a spoon.",
+        "Rest for five minutes, skim excess fat, and serve with rice and greens."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        {
+          "text": "Slow-cooked."
+        },
+        {
+          "text": "Unforgettable.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🍖",
+        "recipe": "Red-Braised Pork Belly",
+        "meta": "95 min · Weekend project · Contains meat"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "Slow-cooked, lacquered, unforgettable. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "Slow-cooked, lacquered, unforgettable.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}

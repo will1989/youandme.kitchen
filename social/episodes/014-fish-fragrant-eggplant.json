@@ -1,0 +1,178 @@
+{
+  "slug": "fish-fragrant-eggplant-yuxiang",
+  "episode": 14,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "No fish, all fragrance: 3 habits for fish-fragrant eggplant",
+  "shortTitle": "Fish-Fragrant Eggplant",
+  "recipe": "fish-fragrant-eggplant",
+  "recipeUrl": "https://youandme.pub/cook/fish-fragrant-eggplant",
+  "posts": {
+    "x": "Sweet, sour, savoury, garlicky—no fish in sight. Three small habits turn eggplant into the most delicious misnomer in Sichuan cooking. 🍆\n\nFull free recipe + cook-along: https://youandme.pub/cook/fish-fragrant-eggplant\n\n#ChineseCooking #HomeCooking #Eggplant",
+    "tiktok": "No fish, all fragrance: 3 small habits for Sichuan fish-fragrant eggplant 🍆 Full free recipe at youandme.pub #ChineseCooking #Eggplant #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "jade",
+      "minDuration": 4.2,
+      "tail": 0.65,
+      "kicker": "FISH-FRAGRANT EGGPLANT",
+      "titleSize": 158,
+      "title": [
+        {
+          "text": "No fish."
+        },
+        {
+          "text": "All fragrance.",
+          "em": true
+        }
+      ],
+      "subtitle": "Three habits. Sweet, sour, garlicky.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🍆",
+        "emoji2": "🌶️",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "Sweet, sour, savoury, garlicky eggplant, with no fish in sight. Three small habits make yuxiang sauce unforgettable.",
+      "captions": [
+        "Sweet, sour, savoury, garlicky eggplant, with no fish in sight.",
+        "Three small habits make yuxiang sauce unforgettable."
+      ]
+    },
+    {
+      "id": "fry",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "01 / 03 — FRY THE EGGPLANT",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Salt-soak. Dry."
+        },
+        {
+          "text": "Brown the eggplant.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍆",
+        "metric": "4–6 min",
+        "metricSize": 116,
+        "metricLabel": "SOFT & GOLDEN",
+        "metricNote": "pat very dry before oil"
+      },
+      "narration": "One: soak the eggplant wedges in salted water for ten minutes to keep them from browning, then drain and pat them very dry. Fry in oil for four to six minutes, turning until soft and browned at the edges. Set aside.",
+      "captions": [
+        "One:",
+        "soak the eggplant wedges in salted water for ten minutes to keep them from browning,",
+        "then drain and pat them very dry.",
+        "Fry in oil for four to six minutes, turning until soft and browned at the edges.",
+        "Set aside."
+      ]
+    },
+    {
+      "id": "yuxiang",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — THE YUXIANG BASE",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Crisp pork."
+        },
+        {
+          "text": "Fry garlic & chili bean.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍆",
+        "metric": "30s",
+        "metricSize": 144,
+        "metricLabel": "RED & FRAGRANT",
+        "metricNote": "hold back half the garlic"
+      },
+      "narration": "Two: crisp the pork in the same wok for two to three minutes. Lower the heat and push it aside. Add doubanjiang, half the garlic, the ginger and scallion whites. Fry for thirty seconds until red and fragrant.",
+      "captions": [
+        "Two: crisp the pork in the same wok for two to three minutes.",
+        "Lower the heat and push it aside.",
+        "Add doubanjiang, half the garlic, the ginger and scallion whites.",
+        "Fry for thirty seconds until red and fragrant."
+      ]
+    },
+    {
+      "id": "finish",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "03 / 03 — BRAISE & FINISH",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Sweet-sour braise."
+        },
+        {
+          "text": "Raw garlic last.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍆",
+        "metric": "2–3 min",
+        "metricSize": 120,
+        "metricLabel": "THICK & GLOSSY",
+        "metricNote": "black vinegar, sugar, soy"
+      },
+      "narration": "Three: return the eggplant, pour in the vinegar, sugar, soy and a little water, and braise for two to three minutes. Thicken with a cornstarch slurry, turn off the heat, and stir in the remaining raw garlic and scallion greens.",
+      "captions": [
+        "Three: return the eggplant, pour in the vinegar, sugar, soy and a little water,",
+        "and braise for two to three minutes.",
+        "Thicken with a cornstarch slurry, turn off the heat,",
+        "and stir in the remaining raw garlic and scallion greens."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        {
+          "text": "Silky eggplant."
+        },
+        {
+          "text": "Big flavour.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🍆",
+        "recipe": "Fish-Fragrant Eggplant",
+        "meta": "25 min · Building up · Contains meat"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "Silky eggplant, big flavour, no fish required. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "Silky eggplant, big flavour, no fish required.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}

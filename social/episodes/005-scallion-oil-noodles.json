@@ -1,0 +1,176 @@
+{
+  "slug": "scallion-oil-noodles-slow",
+  "episode": 5,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "Slow scallions, fast dinner: 3 habits for scallion oil noodles",
+  "shortTitle": "Scallion Oil Noodles",
+  "recipe": "scallion-oil-noodles",
+  "recipeUrl": "https://youandme.pub/cook/scallion-oil-noodles",
+  "posts": {
+    "x": "No stock. No meat. Just pantry staples and patience. Three small habits turn scallion oil into a whole bowl of noodles. 🍜\n\nFull free recipe + cook-along: https://youandme.pub/cook/scallion-oil-noodles\n\n#ChineseCooking #HomeCooking #Noodles",
+    "tiktok": "Slow scallions, fast dinner: 3 small habits for glossy scallion oil noodles 🍜 Full free recipe at youandme.pub #ChineseCooking #Noodles #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "warm",
+      "minDuration": 4.2,
+      "tail": 0.65,
+      "kicker": "SCALLION OIL NOODLES",
+      "titleSize": 144,
+      "title": [
+        {
+          "text": "Slow scallions.",
+          "em": true
+        },
+        {
+          "text": "Fast dinner."
+        }
+      ],
+      "subtitle": "Three habits. One glossy bowl.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🍜",
+        "emoji2": "🧅",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "Scallion oil noodles: just a few pantry staples and a little patience. Three small habits make every strand unforgettable.",
+      "captions": [
+        "Scallion oil noodles: just a few pantry staples and a little patience.",
+        "Three small habits make every strand unforgettable."
+      ]
+    },
+    {
+      "id": "whites",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "01 / 03 — THE WHITES",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Cut. Mix."
+        },
+        {
+          "text": "Start cold.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍜",
+        "metric": "3–4 min",
+        "metricSize": 116,
+        "metricLabel": "LOW & SLOW",
+        "metricNote": "scallion whites turn pale gold"
+      },
+      "narration": "One: cut the scallions into short lengths, and mix light soy, dark soy, sugar and water. Start the scallion whites in cool oil over medium-low heat, turning often for three to four minutes.",
+      "captions": [
+        "One: cut the scallions into short lengths, and mix light soy, dark soy,",
+        "sugar and water.",
+        "Start the scallion whites in cool oil over medium-low heat,",
+        "turning often for three to four minutes."
+      ]
+    },
+    {
+      "id": "greens",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — THE GREENS",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Add the greens."
+        },
+        {
+          "text": "Crisp & olive.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍜",
+        "metric": "3–4 min",
+        "metricSize": 116,
+        "metricLabel": "DEEP GREEN, FRAGRANT",
+        "metricNote": "lift out · save for the top"
+      },
+      "narration": "Two: add the green lengths and fry for another three to four minutes, until deep olive-green and crisp at the edges. Lift them out and save every ribbon for the top.",
+      "captions": [
+        "Two: add the green lengths and fry for another three to four minutes,",
+        "until deep olive-green and crisp at the edges.",
+        "Lift them out and save every ribbon for the top."
+      ]
+    },
+    {
+      "id": "toss",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "03 / 03 — THE TOSS",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Soy in. Toss."
+        },
+        {
+          "text": "Gloss every strand.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍜",
+        "metric": "30s",
+        "metricSize": 146,
+        "metricLabel": "OFF THE HEAT",
+        "metricNote": "loosen with a splash of noodle water"
+      },
+      "narration": "Three: take the scallion oil off the heat. Pour in the soy mixture, then add the drained noodles and a splash of noodle water. Toss for about thirty seconds, until every strand is glossy. Top with the fried scallions.",
+      "captions": [
+        "Three: take the scallion oil off the heat.",
+        "Pour in the soy mixture, then add the drained noodles and a splash of noodle water.",
+        "Toss for about thirty seconds, until every strand is glossy.",
+        "Top with the fried scallions."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        {
+          "text": "Slow oil."
+        },
+        {
+          "text": "Fast bowl.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🍜",
+        "recipe": "Scallion Oil Noodles",
+        "meta": "15 min · Easy start · Vegetarian"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "No stock, no meat, just aroma turned into dinner. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "No stock, no meat, just aroma turned into dinner.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}

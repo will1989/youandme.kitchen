@@ -19,4 +19,5 @@ function run(command, args) {
 run(process.execPath, [pnpm, 'run', 'build'])
 run(process.execPath, [pnpm, 'run', 'typecheck'])
 run(process.execPath, [pnpm, 'run', 'test:app'])
+run(process.execPath, [pnpm, 'run', 'test:social'])
 run(process.execPath, [pnpm, 'run', 'test:e2e'])

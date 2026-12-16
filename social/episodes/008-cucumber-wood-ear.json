@@ -1,0 +1,173 @@
+{
+  "slug": "cucumber-wood-ear-crisp",
+  "episode": 8,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "Shatter, salt, dress, done: 3 habits for smashed cucumber salad",
+  "shortTitle": "Smashed Cucumber & Wood Ear Salad",
+  "recipe": "cucumber-wood-ear",
+  "recipeUrl": "https://youandme.pub/cook/cucumber-wood-ear",
+  "posts": {
+    "x": "Cool, crunchy, tangy, a little garlicky. Three small habits turn smashed cucumber and wood ear into a no-wok dinner-table hero. 🥒\n\nFull free recipe + cook-along: https://youandme.pub/cook/cucumber-wood-ear\n\n#ChineseCooking #HomeCooking #CucumberSalad",
+    "tiktok": "Shatter, salt, dress, done: 3 small habits for smashed cucumber & wood ear salad 🥒 Full free recipe at youandme.pub #ChineseCooking #CucumberSalad #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "tomato",
+      "minDuration": 4.2,
+      "tail": 0.65,
+      "kicker": "SMASHED CUCUMBER & WOOD EAR SALAD",
+      "titleSize": 150,
+      "title": [
+        {
+          "text": "Shatter. Salt."
+        },
+        {
+          "text": "Dress. Done.",
+          "em": true
+        }
+      ],
+      "subtitle": "Three habits. No wok needed.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🥒",
+        "emoji2": "🍄",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "Cool, crunchy, tangy, and no wok needed. Three small habits make this smashed cucumber salad a dinner-table hero.",
+      "captions": [
+        "Cool, crunchy, tangy, and no wok needed.",
+        "Three small habits make this smashed cucumber salad a dinner-table hero."
+      ]
+    },
+    {
+      "id": "wood-ear",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "01 / 03 — THE WOOD EAR",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Blanch quickly."
+        },
+        {
+          "text": "Cool it cold.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥒",
+        "metric": "2 min",
+        "metricSize": 140,
+        "metricLabel": "PLUMP & SILKY",
+        "metricNote": "soak briefly, up to 30 minutes"
+      },
+      "narration": "One: soak dried wood ear briefly, for no more than thirty minutes, until plump. Trim it, blanch for two minutes, then drain and cool in cold water.",
+      "captions": [
+        "One: soak dried wood ear briefly, for no more than thirty minutes, until plump.",
+        "Trim it, blanch for two minutes, then drain and cool in cold water."
+      ]
+    },
+    {
+      "id": "cucumber",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — THE CUCUMBER",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Smash. Salt."
+        },
+        {
+          "text": "Let it drain.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥒",
+        "metric": "10 min",
+        "metricSize": 126,
+        "metricLabel": "CRAGGY & CRISP",
+        "metricNote": "rough edges hold the dressing"
+      },
+      "narration": "Two: smash the cucumber with the flat side of a cleaver or a rolling pin until it cracks. Toss with a little salt in a colander and let it drain for ten minutes.",
+      "captions": [
+        "Two:",
+        "smash the cucumber with the flat side of a cleaver or a rolling pin until it cracks.",
+        "Toss with a little salt in a colander and let it drain for ten minutes."
+      ]
+    },
+    {
+      "id": "dress",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "03 / 03 — THE DRESSING",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Punchy dressing."
+        },
+        {
+          "text": "Five-minute rest.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥒",
+        "metric": "5 min",
+        "metricSize": 126,
+        "metricLabel": "LET IT SIT",
+        "metricNote": "black vinegar, soy, sesame, garlic"
+      },
+      "narration": "Three: whisk black vinegar, soy sauce, sesame oil, sugar, garlic and salt. Squeeze the cucumber gently, then toss it with the wood ear, coriander and dressing. Rest for five minutes before serving.",
+      "captions": [
+        "Three: whisk black vinegar, soy sauce, sesame oil, sugar, garlic and salt.",
+        "Squeeze the cucumber gently, then toss it with the wood ear, coriander and dressing.",
+        "Rest for five minutes before serving."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        {
+          "text": "No wok."
+        },
+        {
+          "text": "All crunch.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🥒",
+        "recipe": "Smashed Cucumber & Wood Ear Salad",
+        "meta": "20 min · Easy start · Vegetarian"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "Cool, crunchy, punchy, and no stove. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "Cool, crunchy, punchy, and no stove.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}

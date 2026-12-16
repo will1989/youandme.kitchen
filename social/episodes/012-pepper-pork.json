@@ -1,0 +1,179 @@
+{
+  "slug": "pepper-pork-stir-fry",
+  "episode": 12,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "Juicy pork, snappy peppers: 3 habits for your first proper stir-fry",
+  "shortTitle": "Pepper Pork Stir-Fry",
+  "recipe": "pepper-pork",
+  "recipeUrl": "https://youandme.pub/cook/pepper-pork",
+  "posts": {
+    "x": "Tender pork, crisp green peppers, a silky savoury glaze. Three small habits—starting with velveting—make your first proper stir-fry feel like a pro. 🫑\n\nFull free recipe + cook-along: https://youandme.pub/cook/pepper-pork\n\n#ChineseCooking #HomeCooking #PepperPork",
+    "tiktok": "Juicy pork, snappy peppers: 3 small habits for your first proper stir-fry 🫑 Full free recipe at youandme.pub #ChineseCooking #PepperPork #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "tomato",
+      "minDuration": 4.2,
+      "tail": 0.65,
+      "kicker": "PEPPER PORK STIR-FRY",
+      "titleSize": 152,
+      "title": [
+        {
+          "text": "Juicy pork."
+        },
+        {
+          "text": "Snappy peppers.",
+          "em": true
+        }
+      ],
+      "subtitle": "Three habits. Your first proper stir-fry.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🫑",
+        "emoji2": "🥩",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "Tender pork, crisp peppers, and a silky savoury glaze. Three small habits teach you the rhythm of a proper stir-fry.",
+      "captions": [
+        "Tender pork, crisp peppers, and a silky savoury glaze.",
+        "Three small habits teach you the rhythm of a proper stir-fry."
+      ]
+    },
+    {
+      "id": "velvet",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "01 / 03 — VELVET THE PORK",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Cut thin."
+        },
+        {
+          "text": "Coat & rest.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🫑",
+        "metric": "10 min",
+        "metricSize": 128,
+        "metricLabel": "THE VELVETING STEP",
+        "metricNote": "cornstarch, wine, light soy"
+      },
+      "narration": "One: slice the pork thinly across the grain. Toss it with Shaoxing wine, light soy sauce, cornstarch, white pepper and a little oil. Leave it to rest for ten minutes.",
+      "captions": [
+        "One: slice the pork thinly across the grain.",
+        "Toss it with Shaoxing wine, light soy sauce, cornstarch,",
+        "white pepper and a little oil.",
+        "Leave it to rest for ten minutes."
+      ]
+    },
+    {
+      "id": "sear",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — THE SEAR",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Hot wok."
+        },
+        {
+          "text": "Sear, don't stew.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🫑",
+        "metric": "1–2 min",
+        "metricSize": 116,
+        "metricLabel": "LEAVE, THEN STIR",
+        "metricNote": "blister the peppers next"
+      },
+      "narration": "Two: get the wok very hot. Add oil, spread the pork in one layer, and leave it for twenty seconds before stir-frying for one to two minutes. Move it to a plate. Add the peppers and stir-fry until blistered and just tender.",
+      "captions": [
+        "Two: get the wok very hot.",
+        "Add oil, spread the pork in one layer,",
+        "and leave it for twenty seconds before stir-frying for one to two minutes.",
+        "Move it to a plate.",
+        "Add the peppers and stir-fry until blistered and just tender."
+      ]
+    },
+    {
+      "id": "toss",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "03 / 03 — THE TOSS",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Return. Sauce."
+        },
+        {
+          "text": "Toss and shine.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🫑",
+        "metric": "30s",
+        "metricSize": 146,
+        "metricLabel": "GLOSSY & SAUCY",
+        "metricNote": "soy, sugar, water · sesame finish"
+      },
+      "narration": "Three: return the pork with the garlic and ginger and toss for fifteen seconds. Pour the soy, sugar and water mixture around the edge of the hot wok and toss for twenty to thirty seconds, until glossy and sauce-coated.",
+      "captions": [
+        "Three: return the pork with the garlic and ginger and toss for fifteen seconds.",
+        "Pour the soy,",
+        "sugar and water mixture around the edge of the hot wok and toss for twenty to thirty",
+        "seconds,",
+        "until glossy and sauce-coated."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        {
+          "text": "Tender pork."
+        },
+        {
+          "text": "Crisp peppers.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🫑",
+        "recipe": "Pepper Pork Stir-Fry",
+        "meta": "20 min · Building up · Contains meat"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "Tender pork, crisp peppers, dinner in twenty. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "Tender pork, crisp peppers, dinner in twenty.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}

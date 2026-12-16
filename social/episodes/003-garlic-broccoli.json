@@ -1,0 +1,174 @@
+{
+  "slug": "garlic-broccoli-bright",
+  "episode": 3,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "Green, not grey: 3 habits for better garlic broccoli",
+  "shortTitle": "Garlic Broccoli",
+  "recipe": "garlic-broccoli",
+  "recipeUrl": "https://youandme.pub/cook/garlic-broccoli",
+  "posts": {
+    "x": "Bright florets, mellow garlic. Three small habits make garlic broccoli taste restaurant-bright. 🥦\n\nFull free recipe + cook-along: https://youandme.pub/cook/garlic-broccoli\n\n#ChineseCooking #HomeCooking #Broccoli",
+    "tiktok": "Green, not grey: 3 small habits for bright, snappy garlic broccoli 🥦 Full free recipe at youandme.pub #ChineseCooking #Broccoli #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "gold",
+      "minDuration": 4.2,
+      "tail": 0.65,
+      "kicker": "GARLIC BROCCOLI",
+      "titleSize": 154,
+      "title": [
+        {
+          "text": "Green,",
+          "em": true
+        },
+        {
+          "text": "not grey."
+        }
+      ],
+      "subtitle": "Three habits. One bright plate of broccoli.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🥦",
+        "emoji2": "🧄",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "Garlic broccoli, without the bitter garlic. Three small habits make it vivid, snappy, and full of aroma.",
+      "captions": [
+        "Garlic broccoli, without the bitter garlic.",
+        "Three small habits make it vivid, snappy, and full of aroma."
+      ]
+    },
+    {
+      "id": "blanch",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "01 / 03 — BLANCH",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Cut even."
+        },
+        {
+          "text": "Boil bright.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥦",
+        "metric": "60–90s",
+        "metricSize": 116,
+        "metricLabel": "UNTIL VIVID GREEN",
+        "metricNote": "crisp-tender, not soft"
+      },
+      "narration": "One: cut the broccoli into even florets. Blanch them in salted boiling water for sixty to ninety seconds, until vivid green and still crisp.",
+      "captions": [
+        "One: cut the broccoli into even florets.",
+        "Blanch them in salted boiling water for sixty to ninety seconds,",
+        "until vivid green and still crisp."
+      ]
+    },
+    {
+      "id": "garlic",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — BLOOM THE GARLIC",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Gentle garlic."
+        },
+        {
+          "text": "Never brown.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥦",
+        "metric": "10–15s",
+        "metricSize": 120,
+        "metricLabel": "PALE GOLD, FRAGRANT",
+        "metricNote": "medium heat · keep it moving"
+      },
+      "narration": "Two: warm the oil over medium heat. Bloom the minced garlic for ten to fifteen seconds, stirring nonstop, until fragrant and just pale gold.",
+      "captions": [
+        "Two: warm the oil over medium heat.",
+        "Bloom the minced garlic for ten to fifteen seconds, stirring nonstop,",
+        "until fragrant and just pale gold."
+      ]
+    },
+    {
+      "id": "finish",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "03 / 03 — THE GLOSS",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Sauce in."
+        },
+        {
+          "text": "Toss one minute.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥦",
+        "metric": "1 min",
+        "metricSize": 142,
+        "metricLabel": "COAT, THEN SERVE",
+        "metricNote": "soy · splash of water · sesame"
+      },
+      "narration": "Three: turn the heat to high, add the broccoli, then soy sauce, sugar, salt and a splash of water. Toss for about a minute, finish with sesame oil, and serve.",
+      "captions": [
+        "Three: turn the heat to high, add the broccoli, then soy sauce, sugar,",
+        "salt and a splash of water.",
+        "Toss for about a minute, finish with sesame oil, and serve."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        {
+          "text": "Bright."
+        },
+        {
+          "text": "Snappy. Done.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🥦",
+        "recipe": "Garlic Broccoli",
+        "meta": "15 min · Easy start · Vegetarian"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "Bright, snappy, and never bitter. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "Bright, snappy, and never bitter.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}

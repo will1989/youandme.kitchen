@@ -1,0 +1,177 @@
+{
+  "slug": "home-braised-tofu-golden",
+  "episode": 10,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "Golden outside, saucy inside: 3 habits for home-style braised tofu",
+  "shortTitle": "Home-Style Braised Tofu",
+  "recipe": "home-braised-tofu",
+  "recipeUrl": "https://youandme.pub/cook/home-braised-tofu",
+  "posts": {
+    "x": "Golden pan-fried tofu braised with wood ear and green pepper, in a savoury sauce that clings to every piece. Three small habits make it a dinner regular. 🧈\n\nFull free recipe + cook-along: https://youandme.pub/cook/home-braised-tofu\n\n#ChineseCooking #HomeCooking #BraisedTofu",
+    "tiktok": "Golden outside, saucy inside: 3 small habits for home-style braised tofu 🧈 Full free recipe at youandme.pub #ChineseCooking #BraisedTofu #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "jade",
+      "minDuration": 4.2,
+      "tail": 0.65,
+      "kicker": "HOME-STYLE BRAISED TOFU",
+      "titleSize": 148,
+      "title": [
+        {
+          "text": "Golden outside."
+        },
+        {
+          "text": "Saucy inside.",
+          "em": true
+        }
+      ],
+      "subtitle": "Three habits. A home-style braise.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🧈",
+        "emoji2": "🫑",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "Golden tofu, a savoury braise, and vegetables that soak up every drop. Three small habits make home-style tofu a dinner regular.",
+      "captions": [
+        "Golden tofu, a savoury braise, and vegetables that soak up every drop.",
+        "Three small habits make home-style tofu a dinner regular."
+      ]
+    },
+    {
+      "id": "fry",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "01 / 03 — FRY THE TOFU",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Press dry."
+        },
+        {
+          "text": "Fry golden.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🧈",
+        "metric": "3–4 min",
+        "metricSize": 116,
+        "metricLabel": "PER SIDE, CRISP EDGES",
+        "metricNote": "one layer · do not crowd"
+      },
+      "narration": "One: press the tofu between paper towels for ten minutes, then cut it into thick pieces and pat it dry again. Pan-fry in a single layer for three to four minutes per side, until golden with crisp edges.",
+      "captions": [
+        "One: press the tofu between paper towels for ten minutes,",
+        "then cut it into thick pieces and pat it dry again.",
+        "Pan-fry in a single layer for three to four minutes per side,",
+        "until golden with crisp edges."
+      ]
+    },
+    {
+      "id": "base",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — BUILD THE BASE",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Pork, garlic, ginger."
+        },
+        {
+          "text": "Then the vegetables.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🧈",
+        "metric": "1–2 min",
+        "metricSize": 116,
+        "metricLabel": "BUILD THE BASE",
+        "metricNote": "wood ear and green pepper next"
+      },
+      "narration": "Two: in the same pan, stir-fry the pork, if using, for one to two minutes. Add garlic, ginger and scallion whites for fifteen seconds, then add the wood ear and green pepper and toss for one minute.",
+      "captions": [
+        "Two: in the same pan, stir-fry the pork, if using, for one to two minutes.",
+        "Add garlic, ginger and scallion whites for fifteen seconds,",
+        "then add the wood ear and green pepper and toss for one minute."
+      ]
+    },
+    {
+      "id": "braise",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "03 / 03 — THE BRAISE",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Sauce in."
+        },
+        {
+          "text": "Braise, then glaze.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🧈",
+        "metric": "3–4 min",
+        "metricSize": 116,
+        "metricLabel": "GENTLE SIMMER",
+        "metricNote": "thicken · scatter scallion greens"
+      },
+      "narration": "Three: return the tofu, pour in the soy and oyster sauce mixture, and bring to a gentle simmer. Cover and braise for three to four minutes. Stir in a cornstarch slurry for thirty seconds until the sauce coats the tofu. Finish with scallion greens and serve hot.",
+      "captions": [
+        "Three: return the tofu, pour in the soy and oyster sauce mixture,",
+        "and bring to a gentle simmer.",
+        "Cover and braise for three to four minutes.",
+        "Stir in a cornstarch slurry for thirty seconds until the sauce coats the tofu.",
+        "Finish with scallion greens and serve hot."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        {
+          "text": "Golden. Saucy."
+        },
+        {
+          "text": "Comforting.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🧈",
+        "recipe": "Home-Style Braised Tofu",
+        "meta": "25 min · Building up · Contains meat"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "Golden, saucy, comforting. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "Golden, saucy, comforting.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}

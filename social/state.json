@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "timezone": "Asia/Shanghai",
+  "tiktokTime": "10:10",
+  "xTime": "10:15",
+  "lastCompletedRunDate": "2026-12-16",
+  "episodes": {
+    "tomato-egg-3-habits": {
+      "episode": 1,
+      "title": "Silky, not watery: 3 habits for better tomato & egg",
+      "scheduledFor": "2026-12-16",
+      "tiktok": {
+        "status": "scheduled",
+        "date": "2026-12-16",
+        "time": "10:10",
+        "id": "7719714219142171917"
+      },
+      "x": {
+        "status": "scheduled",
+        "date": "2026-12-16",
+        "time": "10:15"
+      }
+    },
+    "egg-fried-rice-3-habits": {
+      "episode": 2,
+      "title": "Dry, hot, not sticky: 3 habits for better egg fried rice",
+      "scheduledFor": "2026-12-17",
+      "tiktok": {
+        "status": "scheduled",
+        "date": "2026-12-17",
+        "time": "10:10"
+      },
+      "x": {
+        "status": "scheduled",
+        "date": "2026-12-17",
+        "time": "10:15"
+      }
+    },
+    "garlic-broccoli-bright": {
+      "episode": 3,
+      "title": "Green, not grey: 3 habits for better garlic broccoli",
+      "scheduledFor": "2026-12-18",
+      "tiktok": {
+        "status": "scheduled",
+        "date": "2026-12-18",
+        "time": "10:10",
+        "confirmation": "2026-12-18"
+      },
+      "x": {
+        "status": "scheduled",
+        "date": "2026-12-18",
+        "time": "10:15",
+        "confirmation": "将于 2026年12月18日周五 上午10:15 发布"
+      },
+      "completedRunDate": "2026-12-16"
+    }
+  }
+}

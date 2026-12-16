@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "timezone": "Asia/Shanghai",
+  "tiktokTime": "10:10",
+  "xTime": "10:15",
+  "episodes": [
+    {
+      "episode": 1,
+      "slug": "tomato-egg-3-habits",
+      "title": "Silky, not watery: 3 habits for better tomato & egg",
+      "file": "social/episodes/001-tomato-egg.json"
+    },
+    {
+      "episode": 2,
+      "slug": "egg-fried-rice-3-habits",
+      "title": "Dry, hot, not sticky: 3 habits for better egg fried rice",
+      "file": "social/episodes/002-egg-fried-rice.json"
+    },
+    {
+      "episode": 3,
+      "slug": "garlic-broccoli-bright",
+      "title": "Green, not grey: 3 habits for better garlic broccoli",
+      "file": "social/episodes/003-garlic-broccoli.json"
+    },
+    {
+      "episode": 4,
+      "slug": "hand-torn-cabbage-charred",
+      "title": "Charred edges, bright vinegar: 3 habits for wok-style cabbage",
+      "file": "social/episodes/004-hand-torn-cabbage.json"
+    },
+    {
+      "episode": 5,
+      "slug": "scallion-oil-noodles-slow",
+      "title": "Slow scallions, fast dinner: 3 habits for scallion oil noodles",
+      "file": "social/episodes/005-scallion-oil-noodles.json"
+    },
+    {
+      "episode": 6,
+      "slug": "tomato-tofu-soup-twenty",
+      "title": "Tangy, gentle, no stock needed: 3 habits for tomato tofu soup",
+      "file": "social/episodes/006-tomato-tofu-soup.json"
+    },
+    {
+      "episode": 7,
+      "slug": "seaweed-egg-drop-ribbons",
+      "title": "Silky ribbons in 10 minutes: 3 habits for seaweed egg-drop soup",
+      "file": "social/episodes/007-seaweed-egg-drop-soup.json"
+    },
+    {
+      "episode": 8,
+      "slug": "cucumber-wood-ear-crisp",
+      "title": "Shatter, salt, dress, done: 3 habits for smashed cucumber salad",
+      "file": "social/episodes/008-cucumber-wood-ear.json"
+    },
+    {
+      "episode": 9,
+      "slug": "mapo-tofu-glossy",
+      "title": "Silky tofu, fiery glossy sauce: 3 habits for better mapo tofu",
+      "file": "social/episodes/009-mapo-tofu.json"
+    },
+    {
+      "episode": 10,
+      "slug": "home-braised-tofu-golden",
+      "title": "Golden outside, saucy inside: 3 habits for home-style braised tofu",
+      "file": "social/episodes/010-home-braised-tofu.json"
+    },
+    {
+      "episode": 11,
+      "slug": "steamed-sea-bass-pure",
+      "title": "Pure steam, exact timing: 3 habits for Cantonese steamed sea bass",
+      "file": "social/episodes/011-steamed-sea-bass.json"
+    },
+    {
+      "episode": 12,
+      "slug": "pepper-pork-stir-fry",
+      "title": "Juicy pork, snappy peppers: 3 habits for your first proper stir-fry",
+      "file": "social/episodes/012-pepper-pork.json"
+    },
+    {
+      "episode": 13,
+      "slug": "shrimp-scrambled-eggs-silky",
+      "title": "Barely set, silky every time: 3 habits for shrimp & eggs",
+      "file": "social/episodes/013-shrimp-scrambled-eggs.json"
+    },
+    {
+      "episode": 14,
+      "slug": "fish-fragrant-eggplant-yuxiang",
+      "title": "No fish, all fragrance: 3 habits for fish-fragrant eggplant",
+      "file": "social/episodes/014-fish-fragrant-eggplant.json"
+    },
+    {
+      "episode": 15,
+      "slug": "red-braised-pork-belly",
+      "title": "Lacquered, spoon-tender: 3 habits for red-braised pork belly",
+      "file": "social/episodes/015-braised-pork-belly.json"
+    },
+    {
+      "episode": 16,
+      "slug": "potato-beef-stew-one-pot",
+      "title": "One pot, worth the wait: 3 habits for potato & beef stew",
+      "file": "social/episodes/016-potato-beef-stew.json"
+    }
+  ]
+}

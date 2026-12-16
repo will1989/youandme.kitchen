@@ -1,0 +1,173 @@
+{
+  "slug": "tomato-tofu-soup-twenty",
+  "episode": 6,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "Tangy, gentle, no stock needed: 3 habits for tomato tofu soup",
+  "shortTitle": "Tomato & Soft Tofu Soup",
+  "recipe": "tomato-tofu-soup",
+  "recipeUrl": "https://youandme.pub/cook/tomato-tofu-soup",
+  "posts": {
+    "x": "A golden tomato broth, built from scratch in twenty minutes, with soft tofu in every spoonful. Three small habits make it taste slow-cooked. 🍲\n\nFull free recipe + cook-along: https://youandme.pub/cook/tomato-tofu-soup\n\n#ChineseCooking #HomeCooking #TofuSoup",
+    "tiktok": "Tangy, gentle, no stock needed: 3 small habits for tomato & soft tofu soup 🍲 Full free recipe at youandme.pub #ChineseCooking #TofuSoup #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "jade",
+      "minDuration": 4.2,
+      "tail": 0.65,
+      "kicker": "TOMATO & SOFT TOFU SOUP",
+      "titleSize": 136,
+      "title": [
+        {
+          "text": "Tangy, gentle,"
+        },
+        {
+          "text": "no stock needed.",
+          "em": true
+        }
+      ],
+      "subtitle": "Three habits. One warming bowl.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🍲",
+        "emoji2": "🍅",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "A gentle, tangy tofu soup, built from ripe tomatoes in just twenty minutes. Three small habits make it taste slow-cooked.",
+      "captions": [
+        "A gentle, tangy tofu soup, built from ripe tomatoes in just twenty minutes.",
+        "Three small habits make it taste slow-cooked."
+      ]
+    },
+    {
+      "id": "tomatoes",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "01 / 03 — THE BROTH",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Collapse the"
+        },
+        {
+          "text": "tomatoes.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍲",
+        "metric": "3–4 min",
+        "metricSize": 116,
+        "metricLabel": "UNTIL JAMMY",
+        "metricNote": "press with a spatula · salt helps"
+      },
+      "narration": "One: cook the tomatoes with the scallion whites and a pinch of salt over medium-high heat for three to four minutes, pressing until they collapse into a thick, jammy sauce.",
+      "captions": [
+        "One:",
+        "cook the tomatoes with the scallion whites and a pinch of salt over medium-high heat",
+        "for three to four minutes,",
+        "pressing until they collapse into a thick, jammy sauce."
+      ]
+    },
+    {
+      "id": "simmer",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — THE SIMMER",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Add water."
+        },
+        {
+          "text": "Keep it gentle.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍲",
+        "metric": "5 min",
+        "metricSize": 132,
+        "metricLabel": "A LAZY SIMMER",
+        "metricNote": "sugar, salt, white pepper"
+      },
+      "narration": "Two: add water, a little sugar, salt and white pepper. Bring to a boil, then lower to a lazy simmer for five minutes, uncovered.",
+      "captions": [
+        "Two: add water, a little sugar, salt and white pepper.",
+        "Bring to a boil, then lower to a lazy simmer for five minutes, uncovered."
+      ]
+    },
+    {
+      "id": "tofu",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "03 / 03 — THE TOFU",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Slide in tofu."
+        },
+        {
+          "text": "Don't stir hard.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍲",
+        "metric": "2–3 min",
+        "metricSize": 116,
+        "metricLabel": "WARMED THROUGH",
+        "metricNote": "finish off the heat · sesame oil"
+      },
+      "narration": "Three: slide in the soft tofu cubes and simmer very gently for two to three minutes. Taste, turn off the heat, add sesame oil and scallion greens, and ladle into bowls.",
+      "captions": [
+        "Three: slide in the soft tofu cubes and simmer very gently for two to three minutes.",
+        "Taste, turn off the heat, add sesame oil and scallion greens, and ladle into bowls."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        {
+          "text": "A warm bowl"
+        },
+        {
+          "text": "in twenty.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🍲",
+        "recipe": "Tomato & Soft Tofu Soup",
+        "meta": "20 min · Easy start · Vegetarian"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "Tangy broth, silky tofu, twenty minutes. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "Tangy broth, silky tofu, twenty minutes.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}

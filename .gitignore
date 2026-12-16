@@ -12,3 +12,7 @@ playwright-report/
 playwright/.cache/
 *.secrets.json
 __pycache__/
+
+# Generated social videos, narration audio and run logs (rebuild with scripts/social)
+social/out/
+social/logs/

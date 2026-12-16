@@ -1,0 +1,180 @@
+{
+  "slug": "potato-beef-stew-one-pot",
+  "episode": 16,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "One pot, worth the wait: 3 habits for potato & beef stew",
+  "shortTitle": "Potato & Beef Stew",
+  "recipe": "potato-beef-stew",
+  "recipeUrl": "https://youandme.pub/cook/potato-beef-stew",
+  "posts": {
+    "x": "One pot, gentle heat, a deeply savoury sauce. Three small habits turn beef and potatoes into a Sunday-hug of a bowl. 🥔\n\nFull free recipe + cook-along: https://youandme.pub/cook/potato-beef-stew\n\n#ChineseCooking #HomeCooking #BeefStew",
+    "tiktok": "One pot, worth the wait: 3 small habits for potato & beef stew 🥔 Full free recipe at youandme.pub #ChineseCooking #BeefStew #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "tomato",
+      "minDuration": 4.2,
+      "tail": 0.65,
+      "kicker": "POTATO & BEEF STEW",
+      "titleSize": 156,
+      "title": [
+        {
+          "text": "One pot."
+        },
+        {
+          "text": "Worth the wait.",
+          "em": true
+        }
+      ],
+      "subtitle": "Three habits. Tender beef, rich sauce.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🥔",
+        "emoji2": "🥩",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "One pot, gentle heat, and a deeply savoury sauce. Three small habits turn beef and potatoes into a Sunday-kind of bowl.",
+      "captions": [
+        "One pot, gentle heat, and a deeply savoury sauce.",
+        "Three small habits turn beef and potatoes into a Sunday-kind of bowl."
+      ]
+    },
+    {
+      "id": "sear",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "01 / 03 — SEAR THE BEEF",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Dry the beef."
+        },
+        {
+          "text": "Sear it deep.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥔",
+        "metric": "2–3 min",
+        "metricSize": 116,
+        "metricLabel": "EACH SIDE, IN BATCHES",
+        "metricNote": "don't crowd the pot"
+      },
+      "narration": "One: pat the beef very dry. Sear it in batches, undisturbed for two to three minutes on each side, until deeply browned. Move it to a plate.",
+      "captions": [
+        "One: pat the beef very dry.",
+        "Sear it in batches, undisturbed for two to three minutes on each side,",
+        "until deeply browned.",
+        "Move it to a plate."
+      ]
+    },
+    {
+      "id": "braise",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — THE BRAISE",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Onion & tomato."
+        },
+        {
+          "text": "Add hot water. Braise.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥔",
+        "metric": "50 min",
+        "metricSize": 126,
+        "metricLabel": "GENTLE, COVERED",
+        "metricNote": "soy, wine, star anise"
+      },
+      "narration": "Two: lower the heat and cook onion, ginger, garlic, scallion whites and star anise for two minutes. Add the tomato and cook until jammy. Return the beef with Shaoxing wine, soy sauce, brown sugar and enough hot water to barely cover. Bring to a boil, then simmer gently, covered, for fifty minutes.",
+      "captions": [
+        "Two: lower the heat and cook onion, ginger, garlic,",
+        "scallion whites and star anise for two minutes.",
+        "Add the tomato and cook until jammy.",
+        "Return the beef with Shaoxing wine, soy sauce,",
+        "brown sugar and enough hot water to barely cover.",
+        "Bring to a boil, then simmer gently, covered, for fifty minutes."
+      ]
+    },
+    {
+      "id": "potatoes",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "03 / 03 — THE POTATOES",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Add potatoes."
+        },
+        {
+          "text": "Simmer until fork-tender.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥔",
+        "metric": "20–25 min",
+        "metricSize": 106,
+        "metricLabel": "COVERED & LAZY",
+        "metricNote": "then reduce, taste, and rest"
+      },
+      "narration": "Three: add the potatoes, cover and cook for twenty to twenty-five minutes more, until both beef and potatoes are fork-tender. Uncover and simmer for about five minutes, until the sauce is glossy and coats a spoon. Taste for salt, and rest for five minutes before serving.",
+      "captions": [
+        "Three: add the potatoes, cover and cook for twenty to twenty-five minutes more,",
+        "until both beef and potatoes are fork-tender.",
+        "Uncover and simmer for about five minutes,",
+        "until the sauce is glossy and coats a spoon.",
+        "Taste for salt, and rest for five minutes before serving."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        {
+          "text": "Tender beef."
+        },
+        {
+          "text": "Rich gravy.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🥔",
+        "recipe": "Potato & Beef Stew",
+        "meta": "90 min · Weekend project · Contains meat"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "Tender beef, rich gravy, one pot. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "Tender beef, rich gravy, one pot.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}

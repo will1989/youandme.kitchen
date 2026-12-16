@@ -1,0 +1,148 @@
+{
+  "slug": "egg-fried-rice-3-habits",
+  "episode": 2,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "Dry, hot, not sticky: 3 habits for better egg fried rice",
+  "shortTitle": "Egg Fried Rice",
+  "recipe": "egg-fried-rice",
+  "recipeUrl": "https://youandme.pub/cook/egg-fried-rice",
+  "posts": {
+    "x": "Dry, hot, separate. Three small habits turn yesterday's rice into tonight's egg fried rice. 🍚🍳\n\nFull free recipe + cook-along: https://youandme.pub/cook/egg-fried-rice\n\n#ChineseCooking #HomeCooking #EggFriedRice",
+    "tiktok": "Dry, hot, separate: 3 small habits for better egg fried rice 🍚🍳 Full free recipe at youandme.pub #ChineseCooking #EggFriedRice #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "warm",
+      "minDuration": 4.2,
+      "tail": 0.65,
+      "kicker": "EGG FRIED RICE",
+      "titleSize": 168,
+      "title": [
+        { "text": "Dry, hot," },
+        { "text": "not sticky.", "em": true }
+      ],
+      "subtitle": "Three small habits. One better fried rice.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🍚",
+        "emoji2": "🍳",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "Three habits turn yesterday's rice into hot, separate egg fried rice.",
+      "captions": [
+        "Three habits turn yesterday's rice into hot, separate egg fried rice."
+      ]
+    },
+    {
+      "id": "rice",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "01 / 03 — THE RICE",
+      "titleSize": 138,
+      "title": [
+        { "text": "Cold rice." },
+        { "text": "Hot wok.", "em": true }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍚",
+        "metric": "2–3 min",
+        "metricSize": 118,
+        "metricLabel": "HOT & SEPARATE",
+        "metricNote": "press, sear, toss"
+      },
+      "narration": "One: start with cold, day-old rice. Break up the clumps, then let it sear in a hot wok for two to three minutes. Listen for a dry sizzle.",
+      "captions": [
+        "One: start with cold, day-old rice.",
+        "Let it sear in a hot wok for two to three minutes.",
+        "Listen for a dry sizzle."
+      ]
+    },
+    {
+      "id": "eggs",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — THE EGGS",
+      "titleSize": 132,
+      "title": [
+        { "text": "Eggs first." },
+        { "text": "Pull them early.", "em": true }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍳",
+        "metric": "20–30s",
+        "metricSize": 132,
+        "metricLabel": "SOFT CURDS",
+        "metricNote": "out while still glossy"
+      },
+      "narration": "Two: scramble the eggs first, for twenty to thirty seconds. Pull them out while they still look slightly underdone.",
+      "captions": [
+        "Two: scramble the eggs first,",
+        "for twenty to thirty seconds.",
+        "Pull them out while they still look slightly underdone."
+      ]
+    },
+    {
+      "id": "soy",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "03 / 03 — THE SOY",
+      "titleSize": 116,
+      "title": [
+        { "text": "Soy on the wok," },
+        { "text": "not on the rice.", "em": true }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍶",
+        "metric": "30s",
+        "metricSize": 132,
+        "metricLabel": "TOSS TO FINISH",
+        "metricNote": "with eggs & scallion greens"
+      },
+      "narration": "Three: pour the soy sauce down the hot side of the wok, not over the rice. Toss with the eggs and scallion greens for thirty seconds.",
+      "captions": [
+        "Three: pour the soy sauce down the hot side of the wok,",
+        "not over the rice.",
+        "Toss with the eggs and scallion greens for thirty seconds."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        { "text": "That's the" },
+        { "text": "whole move.", "em": true }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🍚",
+        "recipe": "Egg Fried Rice",
+        "meta": "15 min · Easy start · Vegetarian"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "Hot, separate, and ready in minutes. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "Hot, separate, and ready in minutes.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}

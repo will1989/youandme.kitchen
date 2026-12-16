@@ -1,0 +1,148 @@
+{
+  "slug": "tomato-egg-3-habits",
+  "episode": 1,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "Silky, not watery: 3 habits for better tomato & egg",
+  "shortTitle": "Tomato & Egg Stir-Fry",
+  "recipe": "tomato-egg",
+  "recipeUrl": "https://youandme.pub/cook/tomato-egg",
+  "posts": {
+    "x": "Silky eggs. Jammy tomatoes. Three small habits make all the difference in this Chinese home classic. 🍅🍳\n\nFull free recipe + cook-along: https://youandme.pub/cook/tomato-egg\n\n#ChineseCooking #HomeCooking #Eggs",
+    "tiktok": "Silky, not watery: 3 small habits for better tomato & egg 🍅🍳 Full free recipe at youandme.pub #ChineseCooking #TomatoEgg #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "warm",
+      "minDuration": 4.1,
+      "tail": 0.65,
+      "kicker": "TOMATO & EGG STIR-FRY",
+      "titleSize": 168,
+      "title": [
+        { "text": "Silky," },
+        { "text": "not watery.", "em": true }
+      ],
+      "subtitle": "Three small habits. One better dinner.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🍅",
+        "emoji2": "🍳",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "Three habits separate silky tomato and egg from a watery plate.",
+      "captions": [
+        "Three habits separate silky tomato and egg from a watery plate."
+      ]
+    },
+    {
+      "id": "eggs",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 7.0,
+      "tail": 0.65,
+      "kicker": "01 / 03 — THE EGGS",
+      "titleSize": 126,
+      "title": [
+        { "text": "Start hot." },
+        { "text": "Pull them early.", "em": true }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍳",
+        "metric": "10s",
+        "metricSize": 144,
+        "metricLabel": "LET THEM SET",
+        "metricNote": "then fold gently"
+      },
+      "narration": "One: season the eggs and cook them in a hot wok. Let them set for ten seconds, then fold gently. Slide them out while they still look glossy.",
+      "captions": [
+        "One: season the eggs and cook them in a hot wok.",
+        "Let them set for ten seconds, then fold gently.",
+        "Slide them out while they still look glossy."
+      ]
+    },
+    {
+      "id": "tomatoes",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — THE TOMATOES",
+      "titleSize": 118,
+      "title": [
+        { "text": "Let the tomatoes" },
+        { "text": "really slump.", "em": true }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍅",
+        "metric": "3–4 min",
+        "metricSize": 110,
+        "metricLabel": "UNTIL JAMMY",
+        "metricNote": "salt + a pinch of sugar"
+      },
+      "narration": "Two: give the tomatoes time. Add a pinch of salt and a little sugar. Cook until they slump and release their juices.",
+      "captions": [
+        "Two: give the tomatoes time.",
+        "Add a pinch of salt and a little sugar.",
+        "Cook until they slump and release their juices."
+      ]
+    },
+    {
+      "id": "finish",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.6,
+      "tail": 0.65,
+      "kicker": "03 / 03 — THE FINISH",
+      "titleSize": 122,
+      "title": [
+        { "text": "Return the eggs" },
+        { "text": "at the end.", "em": true }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥘",
+        "metric": "20–30s",
+        "metricSize": 104,
+        "metricLabel": "FOLD, THEN SERVE",
+        "metricNote": "off the heat · with rice"
+      },
+      "narration": "Three: return the eggs last. Fold once or twice, for twenty to thirty seconds. Then take the wok off the heat.",
+      "captions": [
+        "Three: return the eggs last.",
+        "Fold once or twice, for twenty to thirty seconds.",
+        "Then take the wok off the heat."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        { "text": "That's the" },
+        { "text": "whole move.", "em": true }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🍅",
+        "recipe": "Tomato & Egg Stir-Fry",
+        "meta": "10 min · Easy start · Vegetarian"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "Jammy, soft, and ready for rice. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "Jammy, soft, and ready for rice.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}

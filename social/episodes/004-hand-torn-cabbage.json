@@ -1,0 +1,175 @@
+{
+  "slug": "hand-torn-cabbage-charred",
+  "episode": 4,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "Charred edges, bright vinegar: 3 habits for wok-style cabbage",
+  "shortTitle": "Hand-Torn Cabbage",
+  "recipe": "hand-torn-cabbage",
+  "recipeUrl": "https://youandme.pub/cook/hand-torn-cabbage",
+  "posts": {
+    "x": "Charred edges, a tingle of chili, and a bright black-vinegar finish. Three small habits make cabbage taste like the wok is roaring. 🥬\n\nFull free recipe + cook-along: https://youandme.pub/cook/hand-torn-cabbage\n\n#ChineseCooking #HomeCooking #Cabbage",
+    "tiktok": "Charred edges, bright vinegar: 3 small habits for smoky, snappy cabbage 🥬 Full free recipe at youandme.pub #ChineseCooking #Cabbage #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "tomato",
+      "minDuration": 4.2,
+      "tail": 0.65,
+      "kicker": "HAND-TORN CABBAGE",
+      "titleSize": 142,
+      "title": [
+        {
+          "text": "Charred edges.",
+          "em": true
+        },
+        {
+          "text": "Bright vinegar."
+        }
+      ],
+      "subtitle": "Three habits. Real wok-style cabbage.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🥬",
+        "emoji2": "🌶️",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "Smoky cabbage at home? It starts with dry leaves, a screaming hot wok, and one bold splash of black vinegar.",
+      "captions": [
+        "Smoky cabbage at home?",
+        "It starts with dry leaves, a screaming hot wok, and one bold splash of black vinegar."
+      ]
+    },
+    {
+      "id": "dry",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "01 / 03 — PREP",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Tear by hand."
+        },
+        {
+          "text": "Dry it well.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥬",
+        "metric": "DRY",
+        "metricSize": 152,
+        "metricLabel": "BEFORE THE WOK",
+        "metricNote": "rough edges catch the sauce"
+      },
+      "narration": "One: tear the cabbage into rough, bite-size pieces. Wash it, then spin or pat it bone dry. Wet cabbage steams instead of charring.",
+      "captions": [
+        "One: tear the cabbage into rough, bite-size pieces.",
+        "Wash it, then spin or pat it bone dry.",
+        "Wet cabbage steams instead of charring."
+      ]
+    },
+    {
+      "id": "sear",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — THE SEAR",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Leave it be."
+        },
+        {
+          "text": "Let it char.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥬",
+        "metric": "30s",
+        "metricSize": 146,
+        "metricLabel": "SPREAD. WAIT. TOSS.",
+        "metricNote": "repeat until bright and blistered"
+      },
+      "narration": "Two: get the empty wok very hot. Add oil, garlic and chili for five seconds. Add all the cabbage, toss once, then let it sit for thirty seconds before tossing again.",
+      "captions": [
+        "Two: get the empty wok very hot.",
+        "Add oil, garlic and chili for five seconds.",
+        "Add all the cabbage, toss once,",
+        "then let it sit for thirty seconds before tossing again."
+      ]
+    },
+    {
+      "id": "vinegar",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "03 / 03 — THE VINEGAR",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Vinegar at"
+        },
+        {
+          "text": "the hot rim.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥬",
+        "metric": "30s",
+        "metricSize": 142,
+        "metricLabel": "TOSS & PLATE",
+        "metricNote": "black vinegar, soy, pinch of sugar"
+      },
+      "narration": "Three: pour black vinegar around the hot rim of the wok. Add soy sauce and a pinch of sugar, toss for thirty seconds, taste for salt, and plate immediately.",
+      "captions": [
+        "Three: pour black vinegar around the hot rim of the wok.",
+        "Add soy sauce and a pinch of sugar, toss for thirty seconds, taste for salt,",
+        "and plate immediately."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        {
+          "text": "Charred."
+        },
+        {
+          "text": "Still crunchy.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🥬",
+        "recipe": "Hand-Torn Cabbage",
+        "meta": "15 min · Building up · Vegetarian"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "Charred, tangy, and still crunchy. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "Charred, tangy, and still crunchy.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}

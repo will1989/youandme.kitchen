@@ -1,0 +1,177 @@
+{
+  "slug": "mapo-tofu-glossy",
+  "episode": 9,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "Silky tofu, fiery glossy sauce: 3 habits for better mapo tofu",
+  "shortTitle": "Mapo Tofu",
+  "recipe": "mapo-tofu",
+  "recipeUrl": "https://youandme.pub/cook/mapo-tofu",
+  "posts": {
+    "x": "Silky tofu in a glossy, fiery bean sauce with a tingle of Sichuan pepper. Three small habits build a very big bowl of Sichuan flavour. 🥘\n\nFull free recipe + cook-along: https://youandme.pub/cook/mapo-tofu\n\n#ChineseCooking #HomeCooking #MapoTofu",
+    "tiktok": "Silky tofu, fiery glossy sauce: 3 small habits for better mapo tofu 🥘 Full free recipe at youandme.pub #ChineseCooking #MapoTofu #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "warm",
+      "minDuration": 4.2,
+      "tail": 0.65,
+      "kicker": "MAPO TOFU",
+      "titleSize": 140,
+      "title": [
+        {
+          "text": "Silky tofu."
+        },
+        {
+          "text": "Fiery, glossy sauce."
+        }
+      ],
+      "subtitle": "Three habits. Big Sichuan flavour.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🥘",
+        "emoji2": "🌶️",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "Mapo tofu: silky, spicy, and glossy enough to cling to every grain of rice. Three small habits build the whole dish.",
+      "captions": [
+        "Mapo tofu: silky, spicy, and glossy enough to cling to every grain of rice.",
+        "Three small habits build the whole dish."
+      ]
+    },
+    {
+      "id": "warm",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "01 / 03 — WARM THE TOFU",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Warm gently."
+        },
+        {
+          "text": "Leave it in the water.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥘",
+        "metric": "2 min",
+        "metricSize": 140,
+        "metricLabel": "GENTLE & INTACT",
+        "metricNote": "off the heat, keep it hot"
+      },
+      "narration": "One: bring salted water to a gentle simmer, slide in the tofu cubes, and warm them for two minutes. Turn off the heat and leave the tofu in the water while you make the sauce.",
+      "captions": [
+        "One: bring salted water to a gentle simmer, slide in the tofu cubes,",
+        "and warm them for two minutes.",
+        "Turn off the heat and leave the tofu in the water while you make the sauce."
+      ]
+    },
+    {
+      "id": "paste",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — CRISP & FRY",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Crisp the pork."
+        },
+        {
+          "text": "Fry the red paste.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥘",
+        "metric": "30–45s",
+        "metricSize": 112,
+        "metricLabel": "RED OIL, DEEP AROMA",
+        "metricNote": "crisp pork first · lower the heat"
+      },
+      "narration": "Two: fry the pork mince until crisp in spots, breaking it up for two to three minutes. Push it aside and lower the heat. Add doubanjiang, black beans, garlic, ginger and scallion whites. Fry for thirty to forty-five seconds, until the oil turns red and smells deeply fragrant.",
+      "captions": [
+        "Two: fry the pork mince until crisp in spots, breaking it up for two to three minutes.",
+        "Push it aside and lower the heat.",
+        "Add doubanjiang, black beans, garlic, ginger and scallion whites.",
+        "Fry for thirty to forty-five seconds,",
+        "until the oil turns red and smells deeply fragrant."
+      ]
+    },
+    {
+      "id": "gloss",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "03 / 03 — THE GLOSS",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Slurry in thirds."
+        },
+        {
+          "text": "Glossy, not runny.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥘",
+        "metric": "3–4 min",
+        "metricSize": 112,
+        "metricLabel": "NUDGE, DON’T STIR HARD",
+        "metricNote": "finish with ground Sichuan pepper"
+      },
+      "narration": "Three: pour in the water and seasonings, drain the tofu, and slide the cubes in. Simmer gently for three to four minutes. Mix cornstarch with water, then add it in three additions, nudging the tofu between each, until the sauce turns glossy. Finish with ground Sichuan pepper and scallion greens.",
+      "captions": [
+        "Three: pour in the water and seasonings, drain the tofu, and slide the cubes in.",
+        "Simmer gently for three to four minutes.",
+        "Mix cornstarch with water, then add it in three additions,",
+        "nudging the tofu between each, until the sauce turns glossy.",
+        "Finish with ground Sichuan pepper and scallion greens."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        {
+          "text": "Silky. Fiery."
+        },
+        {
+          "text": "Ready for rice.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🥘",
+        "recipe": "Mapo Tofu",
+        "meta": "25 min · Building up · Contains meat"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "Silky, fiery, glossy. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "Silky, fiery, glossy.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}

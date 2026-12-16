@@ -97,16 +97,34 @@ pnpm run build:pages  # GitHub Pages 静态预渲染 → dist-pages/client/
 - `pnpm run build:pages` 预渲染 37 个路由（首页、learn、cook、pantry、my-kitchen、feedback、6 节课、16 道菜，加上 `/heritage/` 专题页与 8 篇故事），生成品牌化 `404.html` 兜底页和 `.nojekyll`。它把 `WOKWISE_BASE_PATH` 传给 Vite 与 TanStack Router；本地默认 `/youandme.kitchen/`，CI 使用 `actions/configure-pages` 的 `base_path` 输出，因此同一套代码可在项目子路径或自定义域名根路径运行。根路径模式已在本地用 `WOKWISE_BASE_PATH=/` 验证。
 - 这个 GitHub Pages 镜像**未绑定自定义域名**；对外自定义域名由 Vercel 提供。以后若 Pages 也要用自定义域名，可在仓库 **Settings → Pages → Custom domain** 添加域名并按 GitHub 提示配置 DNS，等验证后开启 **Enforce HTTPS**，再重跑 `Deploy to GitHub Pages` workflow；届时 `scripts/build-pages.mjs` 会自动把 base 规范化为 `/`。
 
+### 每日短视频自动化（本地）
+
+短视频季在 [`social/episodes/`](social/episodes/) 与 [`social/queue.json`](social/queue.json)：16 条英文竖屏（1080×1920、30fps）做菜短片，英文大字幕直接烧进视频，配 Windows 本地 SAPI 英文配音，复用 Wokwise 自制插画与配色，结尾引导 <https://youandme.pub>。这套是本地自动化工具，不属于线上网页应用，不会部署到 Vercel 或 Pages。
+
+```sh
+node scripts/social/render-video.mjs social/episodes/003-garlic-broccoli.json
+# 加 --stills 只输出检查用的静帧，不出 MP4
+node scripts/social/daily.mjs --plan       # 查看下一次会处理哪一集，不产生修改
+node scripts/social/daily.mjs              # 必要时先渲染，再过原生界面排期 TikTok 与 X
+node scripts/social/daily.mjs --today=2026-12-16 --plan
+```
+
+- 渲染使用本机 `ffmpeg`、Windows 语音 `Microsoft Zira Desktop` 和 Playwright 的 Chromium；产物在 `social/out/<slug>/final.mp4` 及 `captions.srt`、`meta.json`，大文件和运行日志已 gitignore。实际已经排期到哪一集记录在 [`social/state.json`](social/state.json)。
+- 发布不调用平台发帖 API，也不在仓库保存任何密码/Cookie/API key：通过本机已登录账号的 Edge + `huashu-chrome` 扩展，在 **TikTok Studio** 和 **X** 原生排期界面操作。当前 TikTok Studio 需要美国 VPN，并需安装 `huashu-chrome` 扩展；适配代码见 [`scripts/social/`](scripts/social/)。
+- 每天跑一次：领取下一集未排期（或只排了一半）的短片，预约到北京时间 **10:10（TikTok）/10:15（X）**。每成功一个平台就立即落盘状态；重试会跳过已预约平台，不会重复发。失败写入 `social/logs/YYYY-MM-DD.log`，可安全重跑。平台界面变化时可能需要更新选择器；第 16 集排完后需补充新内容。
+- 本机已注册 Windows 任务计划程序任务 **Wokwise Daily Social Scheduler**：每天本地时间 **10:30**（中国标准时间）、仅在用户 `wzf` 登录会话中运行 `node scripts/social/daily.mjs`。需要电脑开机联网、Edge 两个账号保持登录、VPN 保持在美国。前三集（2026-12-16 至 12-18）已排好；后续每天会往后预约下一集。TikTok 10:10 和 X 10:15 的发布由平台自己的定时器完成，不依赖本机定时任务在那一刻开机。
+
 ```sh
 pnpm run lint         # Biome
 pnpm run typecheck    # 生成路由 + tsc --noEmit
 pnpm run test:app     # 24 个 Node 逻辑测试
+pnpm run test:social  # 4 个短视频队列、文案长度和排期状态检查
 pnpm run test:e2e     # 16 个 Playwright 端到端测试
 pnpm test             # build → typecheck → test:app → test:e2e
 pnpm run build:pages  # GitHub Pages workflow 使用的静态导出
 ```
 
-技术栈：TanStack Start + React 19 + Vite 8 + TypeScript + 原生 CSS（全部自定义属性用 `--a7s-*`）；Vercel 托管生产站，GitHub Pages 为静态镜像。`src/school/` 放领域数据、逻辑、store 与页面组件（含 `heritage.ts`、`heritage` 页面、`feedback.ts` 与 `FeedbackPage.tsx`）；`src/routes/` 是文件路由；`.github/ISSUE_TEMPLATE/` 是引导式反馈表单；`tests/school/` 与 `tests/e2e/` 是测试；`docs/screenshots/` 为当前产品截图（含课程、菜谱、计时、My kitchen、Heritage 专题、反馈页、移动端与暗色）。
+技术栈：TanStack Start + React 19 + Vite 8 + TypeScript + 原生 CSS（全部自定义属性用 `--a7s-*`）；Vercel 托管生产站，GitHub Pages 为静态镜像。`src/school/` 放领域数据、逻辑、store 与页面组件（含 `heritage.ts`、`heritage` 页面、`feedback.ts` 与 `FeedbackPage.tsx`）；`src/routes/` 是文件路由；`.github/ISSUE_TEMPLATE/` 是引导式反馈表单；`tests/school/`、`tests/social/` 与 `tests/e2e/` 是测试；`docs/screenshots/` 为当前产品截图（含课程、菜谱、计时、My kitchen、Heritage 专题、反馈页、移动端与暗色）；`scripts/social/` 与 `social/` 是本地每日短视频的渲染、文案与排期状态。
 
 ## 归属与许可
 

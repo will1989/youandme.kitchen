@@ -1,0 +1,173 @@
+{
+  "slug": "seaweed-egg-drop-ribbons",
+  "episode": 7,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "Silky ribbons in 10 minutes: 3 habits for seaweed egg-drop soup",
+  "shortTitle": "Seaweed & Egg-Drop Soup",
+  "recipe": "seaweed-egg-drop-soup",
+  "recipeUrl": "https://youandme.pub/cook/seaweed-egg-drop-soup",
+  "posts": {
+    "x": "Wispy egg ribbons, toasted seaweed, a drop of sesame oil. Three small habits make the easiest ten-minute soup look fancy. 🥣\n\nFull free recipe + cook-along: https://youandme.pub/cook/seaweed-egg-drop-soup\n\n#ChineseCooking #HomeCooking #EggDropSoup",
+    "tiktok": "Silky ribbons, ten minutes: 3 small habits for seaweed egg-drop soup 🥣 Full free recipe at youandme.pub #ChineseCooking #EggDropSoup #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "gold",
+      "minDuration": 4.2,
+      "tail": 0.65,
+      "kicker": "SEAWEED & EGG-DROP SOUP",
+      "titleSize": 150,
+      "title": [
+        {
+          "text": "Silky ribbons."
+        },
+        {
+          "text": "Ten minutes.",
+          "em": true
+        }
+      ],
+      "subtitle": "Three habits. One cozy soup.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🥣",
+        "emoji2": "🥚",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "Silky egg ribbons in a ten-minute seaweed soup. Three small habits, and one golden rule about stirring.",
+      "captions": [
+        "Silky egg ribbons in a ten-minute seaweed soup.",
+        "Three small habits, and one golden rule about stirring."
+      ]
+    },
+    {
+      "id": "prep",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "01 / 03 — PREP",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Seaweed in bowls."
+        },
+        {
+          "text": "Whisk the eggs.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥣",
+        "metric": "2 min",
+        "metricSize": 132,
+        "metricLabel": "THE WHOLE PREP",
+        "metricNote": "eggs smooth · seaweed divided"
+      },
+      "narration": "One: divide the seaweed between two bowls and whisk the eggs until smooth. That is all the prep. A ten-minute soup should feel easy.",
+      "captions": [
+        "One: divide the seaweed between two bowls and whisk the eggs until smooth.",
+        "That is all the prep.",
+        "A ten-minute soup should feel easy."
+      ]
+    },
+    {
+      "id": "broth",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — THE BROTH",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Season the boil."
+        },
+        {
+          "text": "Drop to a bare simmer.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥣",
+        "metric": "BARE",
+        "metricSize": 150,
+        "metricLabel": "A GENTLE SIMMER",
+        "metricNote": "small bubbles at the edge"
+      },
+      "narration": "Two: bring the water to a boil and season with soy sauce, salt and white pepper. Reduce the heat to a bare simmer, with small bubbles at the edge of the pot.",
+      "captions": [
+        "Two: bring the water to a boil and season with soy sauce, salt and white pepper.",
+        "Reduce the heat to a bare simmer, with small bubbles at the edge of the pot."
+      ]
+    },
+    {
+      "id": "ribbons",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "03 / 03 — THE RIBBONS",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Pour thin."
+        },
+        {
+          "text": "Wait five seconds.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🥣",
+        "metric": "5s",
+        "metricSize": 146,
+        "metricLabel": "BEFORE YOU STIR",
+        "metricNote": "then one gentle push"
+      },
+      "narration": "Three: hold a fork over the pot and pour the egg in a slow, thin stream. Wait five seconds, then push gently once to separate the ribbons. Off the heat, add sesame oil and scallion.",
+      "captions": [
+        "Three: hold a fork over the pot and pour the egg in a slow, thin stream.",
+        "Wait five seconds, then push gently once to separate the ribbons.",
+        "Off the heat, add sesame oil and scallion."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        {
+          "text": "Ten minutes."
+        },
+        {
+          "text": "Silky ribbons.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🥣",
+        "recipe": "Seaweed & Egg-Drop Soup",
+        "meta": "10 min · Easy start · Vegetarian"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "Ten minutes, one pot, lots of silky ribbons. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "Ten minutes, one pot, lots of silky ribbons.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}

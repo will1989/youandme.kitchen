@@ -1,0 +1,176 @@
+{
+  "slug": "shrimp-scrambled-eggs-silky",
+  "episode": 13,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "Barely set, silky every time: 3 habits for shrimp & eggs",
+  "shortTitle": "Silky Shrimp & Eggs",
+  "recipe": "shrimp-scrambled-eggs",
+  "recipeUrl": "https://youandme.pub/cook/shrimp-scrambled-eggs",
+  "posts": {
+    "x": "Soft, custardy eggs cradling sweet, bouncy shrimp. Three small habits—and the courage to stop early—turn everyday eggs into something silky. 🍤\n\nFull free recipe + cook-along: https://youandme.pub/cook/shrimp-scrambled-eggs\n\n#ChineseCooking #HomeCooking #ShrimpEggs",
+    "tiktok": "Barely set, silky every time: 3 small habits for shrimp & silky eggs 🍤 Full free recipe at youandme.pub #ChineseCooking #ShrimpEggs #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "warm",
+      "minDuration": 4.2,
+      "tail": 0.65,
+      "kicker": "SILKY SHRIMP & EGGS",
+      "titleSize": 148,
+      "title": [
+        {
+          "text": "Barely set."
+        },
+        {
+          "text": "Silky every time.",
+          "em": true
+        }
+      ],
+      "subtitle": "Three habits. Gentle heat wins.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🍤",
+        "emoji2": "🥚",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "Barely set eggs cradling sweet, bouncy shrimp. Three small habits turn everyday eggs into something restaurant-silky.",
+      "captions": [
+        "Barely set eggs cradling sweet, bouncy shrimp.",
+        "Three small habits turn everyday eggs into something restaurant-silky."
+      ]
+    },
+    {
+      "id": "prep",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "01 / 03 — PREP",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Toss shrimp."
+        },
+        {
+          "text": "Whisk eggs loose.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍤",
+        "metric": "5 min",
+        "metricSize": 128,
+        "metricLabel": "JUST A QUICK REST",
+        "metricNote": "wine, cornstarch, white pepper"
+      },
+      "narration": "One: toss the shrimp with Shaoxing wine, cornstarch and a pinch of salt. Rest for five minutes. Whisk the eggs with water and salt until just blended—not frothy.",
+      "captions": [
+        "One: toss the shrimp with Shaoxing wine, cornstarch and a pinch of salt.",
+        "Rest for five minutes.",
+        "Whisk the eggs with water and salt until just blended—not frothy."
+      ]
+    },
+    {
+      "id": "shrimp",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — COOK THE SHRIMP",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Shrimp first."
+        },
+        {
+          "text": "Slide them into the egg.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍤",
+        "metric": "1–2 min",
+        "metricSize": 116,
+        "metricLabel": "JUST PINK & OPAQUE",
+        "metricNote": "tip into eggs · add sesame oil"
+      },
+      "narration": "Two: cook the shrimp in oil over medium heat for one to two minutes, turning once, until pink and just opaque. Tip them into the bowl of eggs and stir in the sesame oil.",
+      "captions": [
+        "Two: cook the shrimp in oil over medium heat for one to two minutes, turning once,",
+        "until pink and just opaque.",
+        "Tip them into the bowl of eggs and stir in the sesame oil."
+      ]
+    },
+    {
+      "id": "fold",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "03 / 03 — THE GENTLE FOLD",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Medium-low. Fold slowly."
+        },
+        {
+          "text": "Stop early.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🍤",
+        "metric": "SOFT SET",
+        "metricSize": 118,
+        "metricLabel": "GLOSSY, NO RAW POOLS",
+        "metricNote": "residual heat finishes it"
+      },
+      "narration": "Three: wipe the wok, add the remaining oil, and set it over medium-low heat. Pour in the egg and shrimp mixture. Push the setting edges inward and fold gently until glossy and almost set, with no pools of raw egg. Turn off the heat at once, scatter with scallion, and serve.",
+      "captions": [
+        "Three: wipe the wok, add the remaining oil, and set it over medium-low heat.",
+        "Pour in the egg and shrimp mixture.",
+        "Push the setting edges inward and fold gently until glossy and almost set,",
+        "with no pools of raw egg.",
+        "Turn off the heat at once, scatter with scallion, and serve."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        {
+          "text": "Soft, glossy,"
+        },
+        {
+          "text": "and quick.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🍤",
+        "recipe": "Silky Shrimp & Eggs",
+        "meta": "15 min · Building up · Contains shellfish"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "Soft, glossy, and gone in minutes. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "Soft, glossy, and gone in minutes.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}

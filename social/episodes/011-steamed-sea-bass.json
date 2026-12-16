@@ -1,0 +1,176 @@
+{
+  "slug": "steamed-sea-bass-pure",
+  "episode": 11,
+  "language": "en",
+  "fps": 30,
+  "rate": 1,
+  "title": "Pure steam, exact timing: 3 habits for Cantonese steamed sea bass",
+  "shortTitle": "Cantonese Steamed Sea Bass",
+  "recipe": "steamed-sea-bass",
+  "recipeUrl": "https://youandme.pub/cook/steamed-sea-bass",
+  "posts": {
+    "x": "The purest way to cook a whole fish: steam it briefly, then wake it up with hot oil, ginger and seasoned soy. Three small habits make it restaurant-pure. 🐟\n\nFull free recipe + cook-along: https://youandme.pub/cook/steamed-sea-bass\n\n#ChineseCooking #HomeCooking #SteamedFish",
+    "tiktok": "Pure steam, exact timing: 3 small habits for Cantonese steamed sea bass 🐟 Full free recipe at youandme.pub #ChineseCooking #SteamedFish #HomeCooking #CookingTips"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "accent": "gold",
+      "minDuration": 4.2,
+      "tail": 0.65,
+      "kicker": "CANTONESE STEAMED SEA BASS",
+      "titleSize": 154,
+      "title": [
+        {
+          "text": "Pure steam."
+        },
+        {
+          "text": "Exact timing.",
+          "em": true
+        }
+      ],
+      "subtitle": "Three habits. Restaurant-pure fish.",
+      "stage": {
+        "layout": "hook",
+        "emoji": "🐟",
+        "emoji2": "🫚",
+        "stamp": "3 habits · 1 wok"
+      },
+      "narration": "The purest way to cook a whole fish: brief steam, hot oil, and seasoned soy. Three small habits make it restaurant-worthy.",
+      "captions": [
+        "The purest way to cook a whole fish: brief steam, hot oil, and seasoned soy.",
+        "Three small habits make it restaurant-worthy."
+      ]
+    },
+    {
+      "id": "steam",
+      "kind": "step",
+      "accent": "jade",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "01 / 03 — THE STEAM",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Dry the fish."
+        },
+        {
+          "text": "Lift it on aromatics.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🐟",
+        "metric": "7–8 min",
+        "metricSize": 112,
+        "metricLabel": "HIGH HEAT, COVERED",
+        "metricNote": "for a 600–700 g fish"
+      },
+      "narration": "One: pat the fish very dry, score the thick sides, and rest it on ginger slices and scallion lengths so steam can circulate underneath. Once the steamer is at a full boil, steam over high heat for seven to eight minutes.",
+      "captions": [
+        "One: pat the fish very dry, score the thick sides,",
+        "and rest it on ginger slices and scallion lengths so steam can circulate underneath.",
+        "Once the steamer is at a full boil, steam over high heat for seven to eight minutes."
+      ]
+    },
+    {
+      "id": "rest",
+      "kind": "step",
+      "accent": "gold",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "02 / 03 — THE REST",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Rest two minutes."
+        },
+        {
+          "text": "Dress the aromatics.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🐟",
+        "metric": "2 min",
+        "metricSize": 140,
+        "metricLabel": "KEEP IT COVERED",
+        "metricNote": "then tip off the cloudy liquid"
+      },
+      "narration": "Two: turn off the heat and let the fish rest, covered, for two minutes. Meanwhile, julienne the remaining ginger and scallion greens. Lift the fish out, tip off the cloudy steaming liquid, and scatter the aromatics over the top.",
+      "captions": [
+        "Two: turn off the heat and let the fish rest, covered, for two minutes.",
+        "Meanwhile, julienne the remaining ginger and scallion greens.",
+        "Lift the fish out, tip off the cloudy steaming liquid,",
+        "and scatter the aromatics over the top."
+      ]
+    },
+    {
+      "id": "sizzle",
+      "kind": "step",
+      "accent": "tomato",
+      "minDuration": 6.8,
+      "tail": 0.65,
+      "kicker": "03 / 03 — THE SIZZLE",
+      "titleSize": 124,
+      "title": [
+        {
+          "text": "Hot oil sizzle."
+        },
+        {
+          "text": "Soy around, not on.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "step",
+        "emoji": "🐟",
+        "metric": "10 sec",
+        "metricSize": 116,
+        "metricLabel": "POUR WITH CARE",
+        "metricNote": "seasoned soy around the fish"
+      },
+      "narration": "Three: heat the oil until shimmering and carefully pour it over the aromatics. It will sizzle—keep hands and face back. Mix soy sauce, water and sugar, then pour it around the fish, not over the top, and serve.",
+      "captions": [
+        "Three: heat the oil until shimmering and carefully pour it over the aromatics.",
+        "It will sizzle—keep hands and face back.",
+        "Mix soy sauce, water and sugar, then pour it around the fish, not over the top,",
+        "and serve."
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "accent": "forest",
+      "minDuration": 6.6,
+      "tail": 1.5,
+      "kicker": "THE FULL RECIPE · FREE",
+      "titleSize": 142,
+      "title": [
+        {
+          "text": "Tender. Clean."
+        },
+        {
+          "text": "Quietly grand.",
+          "em": true
+        }
+      ],
+      "stage": {
+        "layout": "recipe",
+        "emoji": "🐟",
+        "recipe": "Cantonese Steamed Sea Bass",
+        "meta": "25 min · Building up · Contains fish"
+      },
+      "url": "youandme.pub",
+      "urlNote": "Free recipe, cook-along & timers. No sign-up.",
+      "narration": "Tender, clean, quietly spectacular. Get the full recipe, free, at youandme dot pub.",
+      "captions": [
+        "Tender, clean, quietly spectacular.",
+        "Get the full recipe, free, at youandme dot pub."
+      ]
+    }
+  ]
+}
