@@ -24,6 +24,7 @@ Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：�
 4. **Pantry**：查看 15 个食材的读音、风味、用途、替代品和过敏原提示；`Starter shelf` 只显示 8 个入门常备项。下方 11 项技法卡片可跳转到对应的练习菜。
 5. **Heritage → Food as care**：8 篇文化小故事，每篇有来历、Reality check、配料、做法、小贴士和安全提示；可在左侧逐项勾选备料，但不会写入学习进度。
 6. **My kitchen**：查看完成课程、做过/收藏的菜、练过的技法及下一步建议。顶部徽章只统计**已完成课程数**（答对一节小测 +1）；做菜、收藏、勾选配料都不会改变它。**Reset my progress** 有两步确认。
+7. **反馈**：页脚 **Feedback & issues** 进入反馈页。有 GitHub 账号可选三种引导式 Issue 表单（网站问题 / 菜谱反馈 / 内容建议）；没有账号可点邮件按钮，在常用邮箱里生成一封给作者 `zfw1989@gmail.com` 的私信草稿。菜谱与 Food as care 页面底部也有带菜名的上下文反馈链接。网站不会自动发送任何内容。
 
 手机端（390px）有折叠菜单；全站支持深色模式、键盘焦点、减少动效。首版内容为英文，界面保留中文菜名与关键术语拼音。
 
@@ -39,7 +40,7 @@ Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：�
 ### 数据与隐私
 
 - 学习进度、已做菜与收藏保存在 `localStorage`，键为 `wokwise:v1`；备料勾选和小测选项只在当前页面会话中，不持久化。
-- 无账号、支付、后端接口或统计脚本。外部链接都是可选的延伸阅读：底部 UNESCO 来源，以及 Food as care 页面上的国家卫健委和香港食物安全中心资料。
+- 无账号、支付、后端接口或统计脚本。可选外部链接包括 UNESCO 来源、国家卫健委和香港食物安全中心资料，以及反馈入口（GitHub Issue 或预填邮箱草稿）；只有你主动发送时才会提交内容。
 
 ### UNESCO 背景与独立声明
 
@@ -85,7 +86,7 @@ pnpm run build:pages  # GitHub Pages 静态预渲染 → dist-pages/client/
 
 - Vercel 项目 **wokwise** 已关联 GitHub 仓库 `will1989/youandme.kitchen`：推送到 `main` 自动触发生产部署，其他分支生成预览部署。
 - 生产地址：<https://youandme.pub/>（备用 <https://wokwise-will1989.vercel.app/> 与 <https://wokwise-flax.vercel.app/>）。Vercel 使用根路径：`vercel.json` 指定 `pnpm run build:vercel`、输出目录 `dist-pages/client`、`trailingSlash: true`；`scripts/build-vercel.mjs` 强制 `WOKWISE_BASE_PATH=/`，不会带入 GitHub Pages 的 `/youandme.kitchen/` 前缀。
-- 36 个路由各自输出预渲染 HTML，另有品牌化 `404.html`；**不使用把所有路径 rewrite 到 `/index.html` 的 SPA 写法**，以免破坏深链刷新和搜索收录。
+- 37 个路由各自输出预渲染 HTML，另有品牌化 `404.html`；**不使用把所有路径 rewrite 到 `/index.html` 的 SPA 写法**，以免破坏深链刷新和搜索收录。
 - **自定义域名：** <https://youandme.pub/> 已在 Vercel 上线并启用 HTTPS，<https://www.youandme.pub/> 以 308 重定向到根域。阿里云解析配置的是 Vercel 推荐的记录：`A @ 216.198.79.1`、`A @ 64.29.17.1`、`CNAME www → abcb33405b7b4622.vercel-dns-017.com`；`www` 也已加入 Vercel 项目并设置为跳转到根域。Vercel 显示根域为 A 记录配置、`www` 为 CNAME 配置（`misconfigured: false`）。新注册域名在完成实名认证前可能处于 `clientHold`；注册局发布 NS 委派后，Vercel 才能验证域名并签发 HTTPS 证书。
 - 本地也可以用 `pnpm run build:vercel` 验证根路径静态构建；GitHub Pages 仍用 `node scripts/build-pages.mjs` 默认的项目路径。
 
@@ -93,19 +94,19 @@ pnpm run build:pages  # GitHub Pages 静态预渲染 → dist-pages/client/
 
 - 项目页：<https://will1989.github.io/youandme.kitchen/>；目前**未绑定自定义域名**。
 - [`.github/workflows/pages.yml`](.github/workflows/pages.yml) 在每次推送到 `main` 或手动触发时构建、上传并部署 `dist-pages/client/`。
-- `pnpm run build:pages` 预渲染 36 个路由（首页、learn、cook、pantry、my-kitchen、6 节课、16 道菜，加上 `/heritage/` 专题页与 8 篇故事），生成品牌化 `404.html` 兜底页和 `.nojekyll`。它把 `WOKWISE_BASE_PATH` 传给 Vite 与 TanStack Router；本地默认 `/youandme.kitchen/`，CI 使用 `actions/configure-pages` 的 `base_path` 输出，因此同一套代码可在项目子路径或自定义域名根路径运行。根路径模式已在本地用 `WOKWISE_BASE_PATH=/` 验证。
-- **以后启用 `youandme.kitchen`：** 申请到域名后，到仓库 **Settings → Pages → Custom domain** 填入域名，按 GitHub 提示配置 DNS（根域名按 GitHub 文档使用 A/ALIAS 记录；`www` 用 CNAME），等待验证后开启 **Enforce HTTPS**，再重跑一次 `Deploy to GitHub Pages` workflow。此时 `configure-pages` 的 `base_path` 为空，`scripts/build-pages.mjs` 会规范化为 `/`，重跑后链接、资源与路由自动切到根路径。
+- `pnpm run build:pages` 预渲染 37 个路由（首页、learn、cook、pantry、my-kitchen、feedback、6 节课、16 道菜，加上 `/heritage/` 专题页与 8 篇故事），生成品牌化 `404.html` 兜底页和 `.nojekyll`。它把 `WOKWISE_BASE_PATH` 传给 Vite 与 TanStack Router；本地默认 `/youandme.kitchen/`，CI 使用 `actions/configure-pages` 的 `base_path` 输出，因此同一套代码可在项目子路径或自定义域名根路径运行。根路径模式已在本地用 `WOKWISE_BASE_PATH=/` 验证。
+- 这个 GitHub Pages 镜像**未绑定自定义域名**；对外自定义域名由 Vercel 提供。以后若 Pages 也要用自定义域名，可在仓库 **Settings → Pages → Custom domain** 添加域名并按 GitHub 提示配置 DNS，等验证后开启 **Enforce HTTPS**，再重跑 `Deploy to GitHub Pages` workflow；届时 `scripts/build-pages.mjs` 会自动把 base 规范化为 `/`。
 
 ```sh
 pnpm run lint         # Biome
 pnpm run typecheck    # 生成路由 + tsc --noEmit
-pnpm run test:app     # 22 个 Node 逻辑测试
-pnpm run test:e2e     # 14 个 Playwright 端到端测试
+pnpm run test:app     # 24 个 Node 逻辑测试
+pnpm run test:e2e     # 16 个 Playwright 端到端测试
 pnpm test             # build → typecheck → test:app → test:e2e
 pnpm run build:pages  # GitHub Pages workflow 使用的静态导出
 ```
 
-技术栈：TanStack Start + React 19 + Vite 8 + TypeScript + 原生 CSS（全部自定义属性用 `--a7s-*`）；GitHub Pages 托管静态导出。`src/school/` 放领域数据、逻辑、store 与页面组件（含 `heritage.ts`、`HeritagePage.tsx`、`HeritageRecipePage.tsx`）；`src/routes/` 是文件路由；`tests/school/` 与 `tests/e2e/` 是测试；`docs/screenshots/` 为当前产品截图（含首页、课程、菜谱、计时、My kitchen、Heritage 专题、移动端与暗色）。
+技术栈：TanStack Start + React 19 + Vite 8 + TypeScript + 原生 CSS（全部自定义属性用 `--a7s-*`）；Vercel 托管生产站，GitHub Pages 为静态镜像。`src/school/` 放领域数据、逻辑、store 与页面组件（含 `heritage.ts`、`heritage` 页面、`feedback.ts` 与 `FeedbackPage.tsx`）；`src/routes/` 是文件路由；`.github/ISSUE_TEMPLATE/` 是引导式反馈表单；`tests/school/` 与 `tests/e2e/` 是测试；`docs/screenshots/` 为当前产品截图（含课程、菜谱、计时、My kitchen、Heritage 专题、反馈页、移动端与暗色）。
 
 ## 归属与许可
 

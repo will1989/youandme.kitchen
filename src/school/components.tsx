@@ -193,6 +193,7 @@ export function SiteFooter() {
           <Link to="/pantry">Pantry &amp; techniques</Link>
           <Link to="/heritage">Food as care</Link>
           <Link to="/my-kitchen">My kitchen</Link>
+          <Link to="/feedback">Feedback &amp; issues</Link>
         </div>
         <div className="footer-col footer-col--source">
           <h2 className="footer-heading">A note on heritage</h2>

@@ -2,7 +2,17 @@ import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { BackLink, PageEyebrow, ProgressBar, SaveButton } from './components'
 import { PANTRY_MAP, RECIPE_MAP, TECHNIQUE_MAP } from './data'
-import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ClockIcon, PlayIcon, SparkIcon, UtensilsIcon } from './icons'
+import { emailFeedbackUrl, recipeIssueUrl } from './feedback'
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  CheckIcon,
+  ClockIcon,
+  PlayIcon,
+  SparkIcon,
+  UtensilsIcon,
+} from './icons'
 import { formatTimer } from './logic'
 import { LEVEL_LABELS } from './recipes'
 import { markRecipeCooked, useProgress } from './store'
@@ -490,6 +500,18 @@ function RecipeContent({ recipe }: { recipe: Recipe }) {
                 Want the why behind each move? Every technique has a short entry in the pantry guide.
               </p>
             </div>
+            <p className="recipe-feedback">
+              <SparkIcon size={15} />
+              <span>Found a mistake or a step that did not work?</span>
+              <a href={recipeIssueUrl(recipe.name)} target="_blank" rel="noreferrer">
+                Report it on GitHub <ArrowUpRightIcon size={13} />
+              </a>
+              <span>or</span>
+              <a href={emailFeedbackUrl({ recipeName: recipe.name, path: `/cook/${recipe.id}/` })}>
+                email a note
+              </a>
+              .
+            </p>
           </div>
         </div>
       </section>

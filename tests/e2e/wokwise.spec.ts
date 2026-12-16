@@ -96,6 +96,64 @@ test('home page introduces Wokwise and links into the first lesson', async ({ pa
   await expect(page.locator('a.path-card').nth(0)).toHaveAttribute('href', '/learn')
   await expect(page.locator('a.path-card').nth(1)).toHaveAttribute('href', '/pantry')
   await expect(page.locator('a.path-card').nth(2)).toHaveAttribute('href', '/cook')
+  await expect(page.locator('.site-footer').getByRole('link', { name: 'Feedback & issues' })).toHaveAttribute(
+    'href',
+    '/feedback',
+  )
+})
+
+test('feedback page offers guided GitHub issues and a no-account email route', async ({ page }) => {
+  await openApp(page, '/feedback')
+  await expect(page).toHaveTitle('Feedback & issues · Wokwise')
+  await expect(page.locator('.feedback-page h1')).toContainText('Tell us what tripped you up.')
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    'content',
+    'https://youandme.pub/feedback/',
+  )
+  await expect(page.locator('.feedback-issue-link')).toHaveCount(3)
+  const issueHrefs = await page
+    .locator('.feedback-issue-link')
+    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')))
+  expect(issueHrefs).toEqual([
+    'https://github.com/will1989/youandme.kitchen/issues/new?template=bug-report.yml',
+    'https://github.com/will1989/youandme.kitchen/issues/new?template=recipe-feedback.yml',
+    'https://github.com/will1989/youandme.kitchen/issues/new?template=content-suggestion.yml',
+  ])
+  await expect(page.locator('.feedback-issue-link').first()).toHaveAttribute('target', '_blank')
+
+  const emailHref = await page.locator('.feedback-email-cta').getAttribute('href')
+  expect(emailHref).toBeTruthy()
+  const emailUrl = new URL(emailHref ?? '')
+  expect(emailUrl.protocol).toBe('mailto:')
+  expect(emailUrl.pathname).toBe('zfw1989@gmail.com')
+  expect(emailUrl.searchParams.get('subject')).toBe('Wokwise feedback')
+  expect(emailUrl.searchParams.get('body')).toContain('Sent from Wokwise')
+  await expect(page.locator('.feedback-email-address').getByRole('link')).toHaveAttribute(
+    'href',
+    'mailto:zfw1989@gmail.com',
+  )
+  await expect(page.locator('.feedback-notes')).toContainText('passwords, payment details')
+})
+
+test('recipe and heritage pages link to contextual feedback', async ({ page }) => {
+  await openApp(page, '/cook/tomato-egg')
+  await expect(page.locator('.recipe-feedback')).toContainText('Found a mistake')
+  await expect(page.locator('.recipe-feedback a')).toHaveCount(2)
+  const recipeIssue = new URL((await page.locator('.recipe-feedback a').first().getAttribute('href')) ?? '')
+  expect(recipeIssue.searchParams.get('template')).toBe('recipe-feedback.yml')
+  expect(recipeIssue.searchParams.get('title')).toBe('[Recipe] Tomato & Egg Stir-Fry')
+  const recipeEmail = new URL((await page.locator('.recipe-feedback a').nth(1).getAttribute('href')) ?? '')
+  expect(recipeEmail.protocol).toBe('mailto:')
+  expect(recipeEmail.searchParams.get('body')).toContain('Recipe: Tomato & Egg Stir-Fry')
+  expect(recipeEmail.searchParams.get('body')).toContain('https://youandme.pub/cook/tomato-egg/')
+
+  await openApp(page, '/heritage/yam-lotus-congee')
+  await expect(page.locator('.recipe-feedback')).toContainText('safety concern')
+  await expect(page.locator('.recipe-feedback a')).toHaveCount(2)
+  const heritageEmail = new URL((await page.locator('.recipe-feedback a').nth(1).getAttribute('href')) ?? '')
+  expect(heritageEmail.searchParams.get('body')).toContain(
+    'https://youandme.pub/heritage/yam-lotus-congee/',
+  )
 })
 
 test('a lesson quiz marks the lesson complete only on the right answer and persists it', async ({ page }) => {
@@ -427,7 +485,7 @@ test.describe('mobile layout', () => {
     await expect(page.locator('.recipe-page h1')).toHaveText('Tomato & Egg Stir-Fry')
     expect(await layoutAudit(page)).toEqual({ width: 390, viewport: 390 })
 
-    for (const path of ['/learn', '/learn/setup', '/pantry', '/my-kitchen', '/heritage', '/heritage/yam-lotus-congee']) {
+    for (const path of ['/learn', '/learn/setup', '/pantry', '/my-kitchen', '/heritage', '/heritage/yam-lotus-congee', '/feedback']) {
       await openApp(page, path)
       expect(await layoutAudit(page)).toEqual({ width: 390, viewport: 390 })
     }

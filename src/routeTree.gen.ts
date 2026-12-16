@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as MyKitchenRouteImport } from './routes/my-kitchen'
 import { Route as PantryRouteImport } from './routes/pantry'
 import { Route as CookIndexRouteImport } from './routes/cook.index'
@@ -22,6 +23,11 @@ import { Route as LearnLessonIdRouteImport } from './routes/learn.$lessonId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeedbackRoute = FeedbackRouteImport.update({
+  id: '/feedback',
+  path: '/feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MyKitchenRoute = MyKitchenRouteImport.update({
@@ -67,6 +73,7 @@ const LearnLessonIdRoute = LearnLessonIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/feedback': typeof FeedbackRoute
   '/my-kitchen': typeof MyKitchenRoute
   '/pantry': typeof PantryRoute
   '/cook/$recipeId': typeof CookRecipeIdRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/feedback': typeof FeedbackRoute
   '/my-kitchen': typeof MyKitchenRoute
   '/pantry': typeof PantryRoute
   '/cook/$recipeId': typeof CookRecipeIdRoute
@@ -90,6 +98,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/feedback': typeof FeedbackRoute
   '/my-kitchen': typeof MyKitchenRoute
   '/pantry': typeof PantryRoute
   '/cook/$recipeId': typeof CookRecipeIdRoute
@@ -103,6 +112,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/feedback'
     | '/my-kitchen'
     | '/pantry'
     | '/cook/$recipeId'
@@ -114,6 +124,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/feedback'
     | '/my-kitchen'
     | '/pantry'
     | '/cook/$recipeId'
@@ -125,6 +136,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/feedback'
     | '/my-kitchen'
     | '/pantry'
     | '/cook/$recipeId'
@@ -137,6 +149,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FeedbackRoute: typeof FeedbackRoute
   MyKitchenRoute: typeof MyKitchenRoute
   PantryRoute: typeof PantryRoute
   CookRecipeIdRoute: typeof CookRecipeIdRoute
@@ -154,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feedback': {
+      id: '/feedback'
+      path: '/feedback'
+      fullPath: '/feedback'
+      preLoaderRoute: typeof FeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/my-kitchen': {
@@ -217,6 +237,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FeedbackRoute: FeedbackRoute,
   MyKitchenRoute: MyKitchenRoute,
   PantryRoute: PantryRoute,
   CookRecipeIdRoute: CookRecipeIdRoute,

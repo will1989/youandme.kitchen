@@ -20,6 +20,7 @@ Local address: <http://127.0.0.1:5174/>
 4. **Explore the Pantry & techniques.** Fifteen ingredients are explained with pronunciation, taste, swaps, and allergen notes. Every technique links back to a dish where you can practise it.
 5. **Visit Heritage → Food as care.** Eight everyday dishes are presented as cultural stories—what people make, why it matters to them, how to cook it, and what tradition does *not* claim. Tick the ingredient list as you go and read the safety notes before you begin.
 6. **Visit My kitchen** to see lessons completed, dishes cooked, dishes saved, and the techniques you have practised. The badge in the header counts completed lessons only—answer a lesson’s quick check to raise it. Resetting progress takes a second confirmation.
+7. **Share feedback** from the footer’s **Feedback & issues** link. With a GitHub account, three short issue forms cover site problems, recipe feedback, and ideas. Without one, the email button prepares a private note to the maker in your usual mail app. Recipe and Food as care pages also link to feedback with the dish already filled in.
 
 Everything is responsive and works in light or dark mode. On a narrow phone screen, open the menu with the button in the header.
 
@@ -31,12 +32,13 @@ Everything is responsive and works in light or dark mode. On a narrow phone scre
 - **15 pantry entries** — eight on the starter shelf and seven worth upgrading to later; with honest substitutions, allergens, and a food-safety note for wood ear mushrooms.
 - **Cook-along mode** — numbered steps, a `The cue` note for each step, kitchen timers, and a completion screen that marks the dish and its techniques.
 - **The Heritage Kitchen: Food as care** — eight standalone food stories (Chinese yam and lotus seed congee, tangerine peel and red bean sweet soup, ginger and jujube tea, snow fungus and pear sweet soup, black sesame paste, millet and pumpkin porridge, Four-Treasure Soup, and mung bean and lily bulb soup). Each has a cultural story, a reality check, ingredients, practical steps, a tip, and its own safety notes. These are deliberately kept outside the 16-dish cookbook and its progress counts.
+- **Feedback & issues** — a dedicated `/feedback` page with guided GitHub issue forms (site problem, recipe feedback, content idea) and a no-account email route to `zfw1989@gmail.com`. The site never sends anything on its own: GitHub opens in a new tab, or your mail app opens a draft you can edit before sending.
 
 ### Data and privacy
 
 - Progress is stored only in `localStorage` under the key `wokwise:v1`: completed lessons, cooked dishes, and saved dishes.
 - The ingredient checklist and quiz answers are in-page session state, not saved between visits.
-- There is no backend, account, payment, analytics, or third-party API. External network access is not needed to use the app. Outbound links are optional reading only: the UNESCO source in the heritage band and footer, and the National Health Commission and Centre for Food Safety sources on the Food as care page.
+- There is no backend, account, payment, analytics, or third-party API. External network access is not needed to use the app. Optional outbound links cover the UNESCO source, the National Health Commission and Centre for Food Safety references, and the feedback routes (GitHub issues or a pre-filled email draft). Nothing is submitted until you choose to send it.
 
 ### A note on UNESCO's recognition
 
@@ -97,7 +99,7 @@ On this Windows machine the `workerd` child process could not create its cache d
 
 - The **wokwise** project in Vercel is linked to `will1989/youandme.kitchen` on GitHub. Pushes to `main` create production deployments; other branches get preview deployments.
 - Production URL: <https://youandme.pub/> (also <https://wokwise-will1989.vercel.app/> and <https://wokwise-flax.vercel.app/>). The build is deliberately served from the root path: [`vercel.json`](vercel.json) uses `pnpm run build:vercel`, `dist-pages/client` as the output directory and `trailingSlash: true`. `scripts/build-vercel.mjs` forces `WOKWISE_BASE_PATH=/`, so the Vercel build does not inherit the `/youandme.kitchen/` prefix used by GitHub Pages.
-- The 36 routes are served as their own pre-rendered HTML files plus the branded `404.html`. There is **no catch-all rewrite** to `/index.html`—that SPA shortcut would break direct links and search indexing for a pre-rendered site.
+- The 37 routes are served as their own pre-rendered HTML files plus the branded `404.html`. There is **no catch-all rewrite** to `/index.html`—that SPA shortcut would break direct links and search indexing for a pre-rendered site.
 - **Custom domain:** <https://youandme.pub/> is live on Vercel with HTTPS, and <https://www.youandme.pub/> redirects to the apex with a 308. Its Aliyun DNS records are `A @ 216.198.79.1`, `A @ 64.29.17.1`, and `CNAME www → abcb33405b7b4622.vercel-dns-017.com` (the values recommended by Vercel); `www` is also attached to the Vercel project as a redirect to the apex. Vercel reports the apex as configured by A records and the `www` host as configured by CNAME (`misconfigured: false`). A newly registered domain at a Chinese registrar may first stay on `clientHold` until real-name verification is completed; once the registry publishes its NS delegation, Vercel can verify the domain and issue the HTTPS certificate.
 - `pnpm run build:vercel` builds the same static export locally with root paths; `node scripts/build-pages.mjs` remains the GitHub Pages default-basename builder.
 
@@ -105,16 +107,16 @@ On this Windows machine the `workerd` child process could not create its cache d
 
 - **Project site:** <https://will1989.github.io/youandme.kitchen/>
 - [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds, uploads, and deploys `dist-pages/client/` on every push to `main` and on manual dispatch.
-- `pnpm run build:pages` pre-renders 36 routes (home, learn, cook, pantry, my-kitchen, six lessons, sixteen recipes, plus the `/heritage/` collection and its eight stories), plus a branded `404.html` fallback and `.nojekyll`. It passes `WOKWISE_BASE_PATH` to Vite and TanStack Router; the local default is `/youandme.kitchen/`. CI supplies the `base_path` output from `actions/configure-pages`, so the same code works at a project path or a custom-domain root. Root-path mode has also been verified locally with `WOKWISE_BASE_PATH=/`.
-- **Custom domain later:** no custom domain is attached yet. After `youandme.kitchen` is registered, add it under **Settings → Pages → Custom domain**, follow GitHub's DNS instructions (ALIAS/A records for an apex domain as documented by GitHub, or a CNAME for `www`), wait for verification, enable **Enforce HTTPS**, and re-run the `Deploy to GitHub Pages` workflow. `configure-pages` will then return an empty `base_path`; `scripts/build-pages.mjs` normalizes that to `/`, and the re-run switches links, assets, and routing to the root automatically.
+- `pnpm run build:pages` pre-renders 37 routes (home, learn, cook, pantry, my-kitchen, feedback, six lessons, sixteen recipes, plus the `/heritage/` collection and its eight stories), plus a branded `404.html` fallback and `.nojekyll`. It passes `WOKWISE_BASE_PATH` to Vite and TanStack Router; the local default is `/youandme.kitchen/`. CI supplies the `base_path` output from `actions/configure-pages`, so the same code works at a project path or a custom-domain root. Root-path mode has also been verified locally with `WOKWISE_BASE_PATH=/`.
+- This GitHub Pages mirror has no custom domain attached; the public custom domain is served by Vercel. To use a custom domain on Pages later, add it under **Settings → Pages → Custom domain**, follow GitHub's DNS instructions, wait for verification, enable **Enforce HTTPS**, and re-run the `Deploy to GitHub Pages` workflow. `configure-pages` will then return an empty `base_path`; `scripts/build-pages.mjs` normalizes that to `/`, and links, assets, and routing switch to the root automatically.
 
 ### Checks
 
 ```sh
 pnpm run lint         # Biome check
 pnpm run typecheck    # generate routes + tsc --noEmit
-pnpm run test:app     # 22 Node logic tests (data, search, filters, progress, timers, heritage content)
-pnpm run test:e2e     # 14 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, heritage, mobile, dark)
+pnpm run test:app     # 24 Node logic tests (data, search, filters, progress, timers, heritage, feedback links)
+pnpm run test:e2e     # 16 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, heritage, feedback, mobile, dark)
 pnpm test             # build → typecheck → test:app → test:e2e
 pnpm run build:pages  # static export used by the GitHub Pages workflow
 ```
@@ -122,19 +124,20 @@ pnpm run build:pages  # static export used by the GitHub Pages workflow
 ### Stack and structure
 
 - **TanStack Start** with **React 19** and **Vite 8**; TypeScript; plain CSS built on the `--a7s-*` token system.
-- **GitHub Pages** hosts the public static export, deployed by GitHub Actions from `main`.
+- **Vercel** hosts production at <https://youandme.pub/>; **GitHub Pages** mirrors the static export, deployed by GitHub Actions from `main`.
 - **Cloudflare Workers** is an optional build target via the official `cf` CLI (`pnpm build`); it is not deployed by these scripts.
 - **Biome** for linting, Node's built-in test runner for logic, and **Playwright** with the installed Chrome channel for browser flows.
 
 ```
 src/
-  routes/          TanStack Start file routes (/, /learn, /cook, /pantry, /my-kitchen, /heritage)
+  routes/          TanStack Start file routes (/, /learn, /cook, /pantry, /my-kitchen, /heritage, /feedback)
   school/
     types.ts       typed domain model: recipes, lessons, techniques, pantry, progress
     recipes.ts     16 complete recipes
     lessons.ts     6 lessons with checks and practice dishes
     guides.ts      11 techniques and 15 pantry entries
     heritage.ts    eight Food as care stories, concepts, principles and sources
+    feedback.ts    GitHub issue-form and privacy-friendly email link helpers
     logic.ts       pure filtering, searching and progress helpers
     store.ts       localStorage-backed progress store
     *.tsx          pages (including HeritagePage and HeritageRecipePage), shared UI, icons and the original wok illustration
@@ -144,6 +147,7 @@ tests/
   e2e/             Playwright product flows
 docs/screenshots/  current product screenshots
 .github/workflows/ CI and GitHub Pages deployment definitions
+.github/ISSUE_TEMPLATE/ guided GitHub issue forms for site, recipe and idea feedback
 scripts/build-pages.mjs  static export, fallback and .nojekyll builder
 ```
 

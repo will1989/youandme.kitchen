@@ -1,0 +1,59 @@
+name: Recipe feedback
+description: Tell us how a Wokwise recipe or lesson dish went in your kitchen.
+title: "[Recipe] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for cooking it for real. This note goes to the Wokwise maker, not a restaurant or a medical service.
+        **Please do not include passwords, payment details, or private medical information.**
+  - type: input
+    id: recipe
+    attributes:
+      label: Which recipe did you cook or read?
+      placeholder: Tomato & Egg Stir-Fry
+    validations:
+      required: true
+  - type: dropdown
+    id: tried
+    attributes:
+      label: How far did you get?
+      options:
+        - I cooked it
+        - I cooked part of it
+        - I read it but have not cooked it yet
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of note is this?
+      options:
+        - It worked — thank you
+        - A step was unclear
+        - An ingredient, quantity, or timing issue
+        - A swap, ingredient, or variation to suggest
+        - A safety concern
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Tell us a little more
+      placeholder: The step I was on, what I noticed, and what would have helped.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Device / browser / stove (optional)
+      placeholder: Any context that might help us understand your experience
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you send
+      options:
+        - label: I have not included passwords, payment details, or private medical information.
+          required: true

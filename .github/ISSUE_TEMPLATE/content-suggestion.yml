@@ -1,0 +1,45 @@
+name: Content idea
+description: Suggest a lesson, technique, recipe, or story for Wokwise.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping shape what gets cooked next. Ideas are welcome—short and specific is plenty.
+  - type: input
+    id: idea
+    attributes:
+      label: The idea in one line
+      placeholder: A lesson on how to choose rice for fried rice
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where would it fit?
+      options:
+        - Learn — a short lesson
+        - Cookbook — a recipe
+        - Pantry — an ingredient or technique
+        - Heritage Kitchen — food as care
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would this help?
+      description: What were you trying to cook or understand when you wished Wokwise covered it?
+  - type: textarea
+    id: sources
+    attributes:
+      label: Helpful sources (optional)
+      description: If you have a link, book, or family kitchen memory to share, add it here.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you send
+      options:
+        - label: I have not included passwords, payment details, or private medical information.
+          required: true

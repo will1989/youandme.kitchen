@@ -32,6 +32,13 @@ import {
   HERITAGE_RECIPES,
   HERITAGE_SOURCES,
 } from '../../src/school/heritage.ts'
+import {
+  emailFeedbackUrl,
+  FEEDBACK_EMAIL,
+  FEEDBACK_TEMPLATES,
+  githubIssueUrl,
+  recipeIssueUrl,
+} from '../../src/school/feedback.ts'
 
 describe('Wokwise data integrity', () => {
   it('ships the promised course and cookbook counts', () => {
@@ -314,5 +321,39 @@ describe('The Heritage Kitchen data', () => {
       assert.ok(source.href.startsWith('https://'))
       assert.ok(source.note.trim().length > 0)
     }
+  })
+})
+
+describe('Feedback routes', () => {
+  it('builds encoded issue-form links for each feedback type', () => {
+    for (const template of Object.values(FEEDBACK_TEMPLATES)) {
+      const url = new URL(githubIssueUrl(template))
+      assert.equal(url.origin, 'https://github.com')
+      assert.equal(url.pathname, '/will1989/youandme.kitchen/issues/new')
+      assert.equal(url.searchParams.get('template'), template)
+      assert.equal(url.searchParams.has('title'), false)
+    }
+
+    const recipeUrl = new URL(recipeIssueUrl('Tomato & Egg Stir-Fry'))
+    assert.equal(recipeUrl.searchParams.get('template'), 'recipe-feedback.yml')
+    assert.equal(recipeUrl.searchParams.get('title'), '[Recipe] Tomato & Egg Stir-Fry')
+  })
+
+  it('prepares a private email with useful recipe and page context', () => {
+    const href = emailFeedbackUrl({ recipeName: 'Tomato & Egg Stir-Fry', path: '/cook/tomato-egg/' })
+    const url = new URL(href)
+    assert.equal(url.protocol, 'mailto:')
+    assert.equal(url.pathname, FEEDBACK_EMAIL)
+    assert.equal(url.searchParams.get('subject'), 'Wokwise recipe note: Tomato & Egg Stir-Fry')
+    const body = url.searchParams.get('body') ?? ''
+    assert.match(body, /Hi Will,/)
+    assert.match(body, /Recipe: Tomato & Egg Stir-Fry/)
+    assert.match(body, /Page: https:\/\/youandme\.pub\/cook\/tomato-egg\//)
+    assert.match(body, /Sent from Wokwise/)
+    assert.doesNotMatch(body, /undefined|null/)
+
+    const generic = new URL(emailFeedbackUrl())
+    assert.equal(generic.searchParams.get('subject'), 'Wokwise feedback')
+    assert.doesNotMatch(generic.searchParams.get('body') ?? '', /Recipe:|Page:/)
   })
 })

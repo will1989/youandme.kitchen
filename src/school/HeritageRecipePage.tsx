@@ -2,10 +2,12 @@ import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { BackLink, PageEyebrow } from './components'
+import { emailFeedbackUrl, recipeIssueUrl } from './feedback'
 import { HERITAGE_MAP, HERITAGE_RECIPES } from './heritage'
 import type { HeritageRecipe } from './heritage'
 import {
   ArrowRightIcon,
+  ArrowUpRightIcon,
   CheckIcon,
   ClockIcon,
   LeafIcon,
@@ -240,6 +242,19 @@ function HeritageRecipeContent({ recipe }: { recipe: HeritageRecipe }) {
                 worsening, seek qualified medical care.
               </p>
             </div>
+
+            <p className="recipe-feedback">
+              <SparkIcon size={15} />
+              <span>Something unclear, or a safety concern?</span>
+              <a href={recipeIssueUrl(recipe.name)} target="_blank" rel="noreferrer">
+                Report it on GitHub <ArrowUpRightIcon size={13} />
+              </a>
+              <span>or</span>
+              <a href={emailFeedbackUrl({ recipeName: recipe.name, path: `/heritage/${recipe.id}/` })}>
+                email a note
+              </a>
+              .
+            </p>
 
             <nav className="care-more" aria-label="More from the Heritage Kitchen">
               <div className="care-more-head">

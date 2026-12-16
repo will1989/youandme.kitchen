@@ -1,0 +1,42 @@
+name: Site problem
+description: Report something broken, confusing, or not working on Wokwise.
+title: "[Site] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping make Wokwise clearer. You do not need to be technical to report a problem.
+        **Please do not include passwords, payment details, or private medical information.**
+  - type: input
+    id: page
+    attributes:
+      label: Which page were you on?
+      placeholder: https://youandme.pub/cook/tomato-egg/
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Tell us what you expected and what happened instead.
+      placeholder: I clicked ... and expected ... but ...
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Device and browser (optional)
+      placeholder: iPhone 15 / Safari, Windows / Edge, Android / Chrome
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: A screenshot can be dragged into this box after you create the issue.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you send
+      options:
+        - label: I have not included passwords, payment details, or private medical information.
+          required: true
