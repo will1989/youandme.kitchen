@@ -7,7 +7,7 @@
 
 - **产品**：Wokwise — 面向外国人的英文优先、本地优先中餐互动课。slogan：**Chinese cooking, finally made clear.**
 - **工作区**：`E:\Font-End-Projects\Github-Projects\will.iam`（Windows）
-- **Git**：分支 `main`，工作区干净，与远端同步；HEAD = `c2e1255326a4164629635cdd945c425ee514aaf9`（`feat: add daily recipe films and native social scheduling`）。上一条 `a36f009` 是反馈入口。
+- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（交接文档提交的父提交/功能基线 = `c2e1255326a4164629635cdd945c425ee514aaf9` `feat: add daily recipe films and native social scheduling`；再往前 `a36f009` 是反馈入口）。
 - **线上**：<https://youandme.pub/>（Vercel，主域）；<https://will1989.github.io/youandme.kitchen/>（GitHub Pages 镜像，带子路径）。
 - **仓库**：<https://github.com/will1989/youandme.kitchen>（public）。`gh` 已登录 `will1989`，有 `repo`、`workflow` 权限。
 - **当前完成的三条线**：
