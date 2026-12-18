@@ -1,9 +1,9 @@
 {
   "version": 1,
   "timezone": "Asia/Shanghai",
-  "tiktokTime": "10:10",
-  "xTime": "10:15",
-  "lastCompletedRunDate": "2026-12-16",
+  "tiktokTime": "08:00",
+  "xTime": "04:00",
+  "lastCompletedRunDate": "2026-12-18",
   "episodes": {
     "tomato-egg-3-habits": {
       "episode": 1,
@@ -53,6 +53,42 @@
         "confirmation": "将于 2026年12月18日周五 上午10:15 发布"
       },
       "completedRunDate": "2026-12-16"
+    },
+    "hand-torn-cabbage-charred": {
+      "episode": 4,
+      "title": "Charred edges, bright vinegar: 3 habits for wok-style cabbage",
+      "scheduledFor": "2026-12-19",
+      "tiktok": {
+        "status": "scheduled",
+        "date": "2026-12-19",
+        "time": "10:10",
+        "confirmation": "2026-12-19"
+      },
+      "x": {
+        "status": "scheduled",
+        "date": "2026-12-19",
+        "time": "10:15",
+        "confirmation": "将于 2026年12月19日周六 上午10:15 发布"
+      },
+      "completedRunDate": "2026-12-17"
+    },
+    "scallion-oil-noodles-slow": {
+      "episode": 5,
+      "title": "Slow scallions, fast dinner: 3 habits for scallion oil noodles",
+      "scheduledFor": "2026-12-20",
+      "tiktok": {
+        "status": "scheduled",
+        "date": "2026-12-20",
+        "time": "08:00",
+        "confirmation": "2026-12-20"
+      },
+      "x": {
+        "status": "scheduled",
+        "date": "2026-12-20",
+        "time": "04:00",
+        "confirmation": "将于 2026年12月20日周日 上午4:00 发布"
+      },
+      "completedRunDate": "2026-12-18"
     }
   }
 }

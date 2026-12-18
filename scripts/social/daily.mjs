@@ -3,8 +3,8 @@
  * Wokwise daily social scheduler.
  *
  * One run claims the next unscheduled episode in the season, renders it when
- * needed, then schedules it one day ahead in TikTok Studio and X. The native
- * schedulers publish at 10:10 / 10:15 Asia/Shanghai. State is committed after
+ * needed, then schedules it one day ahead in TikTok Studio and X using the
+ * per-platform times in queue.json (Asia/Shanghai). State is committed after
  * each platform call, so a retry never duplicates an already scheduled post.
  *
  * Usage:
@@ -76,14 +76,14 @@ if (!queue?.episodes?.length) throw new Error(`Missing or empty ${queuePath}`);
 const state = readJson(statePath, {
   version: 1,
   timezone: TIME_ZONE,
-  tiktokTime: '10:10',
-  xTime: '10:15',
+  tiktokTime: '08:00',
+  xTime: '04:00',
   lastCompletedRunDate: null,
   episodes: {},
 });
 if (!state.episodes) state.episodes = {};
-const tiktokTime = queue.tiktokTime || state.tiktokTime || '10:10';
-const xTime = queue.xTime || state.xTime || '10:15';
+const tiktokTime = queue.tiktokTime || state.tiktokTime || '08:00';
+const xTime = queue.xTime || state.xTime || '04:00';
 
 function platformDone(entry, platform) {
   return Boolean(entry?.[platform] && ['scheduled', 'published'].includes(entry[platform].status));

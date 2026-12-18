@@ -21,6 +21,17 @@ function compact(value) {
   return String(value ?? '').trim().replace(/\s+/g, ' ');
 }
 
+/** TikTok's time picker labels are zero-padded (for example "Hours 08"). */
+export function timeOptionLabel(kind, value) {
+  return `${kind} ${String(value).padStart(2, '0')}`;
+}
+
+/** TikTok's content manager drops the leading zero from the hour (for example "8:00"). */
+export function tiktokClockLabel(time) {
+  const [hour, minute] = time.split(':');
+  return `${Number(hour)}:${minute}`;
+}
+
 /** Schedule one video in TikTok Studio for a date and time in Asia/Shanghai. */
 export async function scheduleTikTok(browser, { videoPath, caption, date, time, log = console.log }) {
   if (!fs.existsSync(videoPath)) throw new Error(`Video not found: ${videoPath}`);
@@ -193,8 +204,8 @@ export async function scheduleTikTok(browser, { videoPath, caption, date, time, 
     if (!pickedDate) throw new Error(`TikTok could not select ${normalizedLabel}`);
     await sleep(650);
 
-    // Open the time picker and set both columns. The hour is already correct
-    // when the task runs around 10:xx, but we never rely on that.
+    // Open the time picker and set both columns explicitly; do not rely on
+    // whatever hour happens to be selected by default.
     const openedTimePicker = await browser.evaluate(
       tabId,
       `(() => {
@@ -208,8 +219,20 @@ export async function scheduleTikTok(browser, { videoPath, caption, date, time, 
     await sleep(500);
     const hour = Number(time.split(':')[0]);
     const minute = Number(time.split(':')[1]);
+    const missingTimeOption = async (label) => {
+      const seen = await browser.evaluate(
+        tabId,
+        `JSON.stringify({
+          labels: [...document.querySelectorAll('[role=option]')].map((el) => el.getAttribute('aria-label')),
+          texts: [...document.querySelectorAll('[role=option]')].map((el) => (el.innerText || '').trim()),
+          trigger: document.querySelector('[aria-label="Select time"]')?.outerHTML.slice(0, 1800),
+          dialogs: [...document.querySelectorAll('[role=dialog]')].map((el) => el.innerText.slice(0, 1200)),
+        })`,
+      );
+      return new Error(`TikTok time option missing: ${label}; DOM ${JSON.stringify(seen).slice(0, 1800)}`);
+    };
     for (const [kind, value] of [['Hours', hour], ['Minutes', minute]]) {
-      const label = `${kind} ${value}`;
+      const label = timeOptionLabel(kind, value);
       const option = await browser.evaluate(
         tabId,
         `(() => {
@@ -242,9 +265,9 @@ export async function scheduleTikTok(browser, { videoPath, caption, date, time, 
               return true;
             })()`,
           );
-          if (!retry) throw new Error(`TikTok time option missing: ${label}`);
+          if (!retry) throw await missingTimeOption(label);
         } else {
-          throw new Error(`TikTok time option missing: ${label}`);
+          throw await missingTimeOption(label);
         }
       }
       await sleep(350);
@@ -286,16 +309,20 @@ export async function scheduleTikTok(browser, { videoPath, caption, date, time, 
       'TikTok scheduled confirmation',
       60_000,
     );
+    const clockLabel = tiktokClockLabel(time);
     await browser.waitUntil(
       tabId,
-      `document.body.innerText.includes(${JSON.stringify(`${month}月${day}日`)}) && document.body.innerText.includes(${JSON.stringify(time)})`,
+      `(() => {
+        const text = document.body.innerText;
+        return text.includes(${JSON.stringify(`${month}月${day}日`)}) && (text.includes(${JSON.stringify(time)}) || text.includes(${JSON.stringify(clockLabel)}));
+      })()`,
       'TikTok scheduled item in the content manager',
       30_000,
     );
     const result = await browser.evaluate(tabId, `document.body.innerText`);
-    // Content manager formats dates in Chinese; this assertion catches an
-    // accidental immediate post instead of silently reporting success.
-    if (!new RegExp(`月${day}日`).test(result) || !result.includes(time)) {
+    // The content manager uses Chinese dates and drops a leading zero from the
+    // hour ("12月20日 8:00"). This assertion still catches immediate posting.
+    if (!new RegExp(`月${day}日`).test(result) || !(result.includes(time) || result.includes(clockLabel))) {
       throw new Error(`TikTok scheduled item was not visible after submit. Expected ${date} ${time}.`);
     }
     log(`[tiktok] scheduled: “${compact(caption).slice(0, 80)}…” for ${date} ${time} GMT+8`);

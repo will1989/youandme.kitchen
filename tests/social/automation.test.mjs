@@ -3,11 +3,14 @@ import fs from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { tiktokClockLabel, timeOptionLabel } from '../../scripts/social/publishers.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'))
 const queue = readJson('social/queue.json')
 const state = readJson('social/state.json')
+// Native bookings made before 2026-12-18 keep their original Shanghai times.
+const legacyTimes = { tiktok: '10:10', x: '10:15' }
 
 test('the daily queue contains one complete, ordered season', () => {
   assert.equal(queue.episodes.length, 16)
@@ -20,6 +23,21 @@ test('the daily queue contains one complete, ordered season', () => {
   assert.equal(queue.timezone, 'Asia/Shanghai')
   assert.match(queue.tiktokTime, /^\d{2}:\d{2}$/)
   assert.match(queue.xTime, /^\d{2}:\d{2}$/)
+  // Shanghai 08:00 / 04:00 = US Eastern 19:00 / 15:00 in standard time.
+  assert.equal(queue.tiktokTime, '08:00')
+  assert.equal(queue.xTime, '04:00')
+  assert.equal(state.tiktokTime, queue.tiktokTime)
+  assert.equal(state.xTime, queue.xTime)
+})
+
+test('TikTok time picker labels are zero-padded', () => {
+  assert.equal(timeOptionLabel('Hours', 8), 'Hours 08')
+  assert.equal(timeOptionLabel('Hours', 10), 'Hours 10')
+  assert.equal(timeOptionLabel('Minutes', 0), 'Minutes 00')
+  assert.equal(timeOptionLabel('Minutes', 5), 'Minutes 05')
+  assert.equal(tiktokClockLabel('08:00'), '8:00')
+  assert.equal(tiktokClockLabel('10:10'), '10:10')
+  assert.equal(tiktokClockLabel('04:05'), '4:05')
 })
 
 test('every episode has five scenes, three habits and platform-sized copy', () => {
@@ -65,7 +83,7 @@ test('only queued episodes appear in scheduler state and dates never collide', (
   }
 })
 
-test('the first three episodes have native schedules recorded for both platforms', () => {
+test('the first three episodes keep their original native schedules on both platforms', () => {
   const firstThree = queue.episodes.slice(0, 3)
   for (const item of firstThree) {
     const entry = state.episodes[item.slug]
@@ -73,7 +91,7 @@ test('the first three episodes have native schedules recorded for both platforms
     for (const platform of ['tiktok', 'x']) {
       assert.equal(entry[platform].status, 'scheduled', `${item.slug}/${platform}`)
       assert.equal(entry[platform].date, entry.scheduledFor)
-      assert.equal(entry[platform].time, platform === 'tiktok' ? queue.tiktokTime : queue.xTime)
+      assert.equal(entry[platform].time, legacyTimes[platform])
       if (entry[platform].confirmation) {
         assert.equal(typeof entry[platform].confirmation, 'string')
       }
@@ -81,5 +99,9 @@ test('the first three episodes have native schedules recorded for both platforms
   }
   assert.equal(state.episodes[firstThree[0].slug].tiktok.id, '7719714219142171917')
   assert.match(state.episodes[firstThree[2].slug].x.confirmation, /2026年12月18日/)
-  assert.equal(state.episodes[firstThree[2].slug].completedRunDate, state.lastCompletedRunDate)
+  assert.equal(state.episodes[firstThree[2].slug].completedRunDate, '2026-12-16')
+  assert.ok(
+    Object.values(state.episodes).some((entry) => entry.completedRunDate === state.lastCompletedRunDate),
+    'the latest completed run belongs to a recorded episode',
+  )
 })
