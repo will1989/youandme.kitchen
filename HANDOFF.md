@@ -1,7 +1,7 @@
 # Wokwise 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-22 14:32（Asia/Shanghai）
+> 最近更新：2026-12-22 14:50（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
@@ -205,10 +205,14 @@
 - **Vercel Web Analytics**：在 Vercel 项目 `will1989/wokwise` → Analytics 选 Hobby（Included in your plan）开启，不是 Pro。Hobby 含 50,000 events/月、30 天历史、无 Custom Events、无 UTM Parameters 报表；超额不收费但会暂停采集。统计是无 Cookie 聚合 page views（通过 request 哈希识别，单日重置），不跨站、不画像。**启用前的 demo 数据（Visitors 13,274 等）绝不能引用**。
   - `@vercel/analytics@2.0.1` 已在 dependencies。`src/routes/__root.tsx` 在 `<Scripts />` 前渲染裸 `<Analytics />`（不传 route prop），让官方脚本自动记初始 pageview 并跟 pushState/popstate 的客户端 route change。dev 模式加载 debug 脚本，只在 console 打 `[view]`、不发请求（localhost 测试不会污染生产）。
   - 只测 page views。课程完成是同一路由里的 localStorage 状态，不会触发 pageview；Hobby 没有 Custom Events，所以目前不能从它得到“首页→课程→完成”的转化漏斗或 UTM 来源归因。UTM 链接留作后续（升级或自建）归因；**不能宣称 Hobby 已有来源/转化报告**。
-- **搜索入口**：新增 `src/school/discovery.ts`（`SITE_PATHS` 40 个 trailing-slash 路径 + `renderDiscoveryFiles` 调 `src/seo.ts` 的 renderRobotsTxt / renderSitemapXml）和 `scripts/generate-discovery.mjs`，生成 committed `public/robots.txt`、`public/sitemap.xml`；`pnpm run generate:discovery` 可重建。dev 与两种 static export 都从 public 自动提供。sitemap 含 40 个 `<loc>`（19 菜 + 6 课 + index + cook + pantry + my-kitchen + heritage index + 8 heritage + feedback）。**尚未在 Google Search Console / Bing Webmaster 提交**。
+- **搜索入口**：新增 `src/school/discovery.ts`（`SITE_PATHS` 40 个 trailing-slash 路径 + `renderDiscoveryFiles` 调 `src/seo.ts` 的 renderRobotsTxt / renderSitemapXml）和 `scripts/generate-discovery.mjs`，生成 committed `public/robots.txt`、`public/sitemap.xml`；`pnpm run generate:discovery` 可重建。dev 与两种 static export 都从 public 自动提供。sitemap 含 40 个 `<loc>`（19 菜 + 6 课 + index + cook + pantry + my-kitchen + heritage index + 8 heritage + feedback）。**Google Search Console 已提交成功（40 个 URL）；Bing Webmaster 登录卡在 Google 两步验证。**
 - **UTM**：`scripts/social/links.mjs` 的 `trackedRecipeUrl(recipe, source)` 产出 `https://youandme.pub/cook/<slug>/?utm_source=x|tiktok`；`xCharacterCount(text)` 按 X 的 t.co 每条链接固定 23 字符计算 280 上限。`scripts/social/author-season.mjs` 已用上述 helper；**16 份本地 episode JSON 的 X/TikTok 链接统一重生成**（canonical recipeUrl 未改）。ep1–9 已在平台预约，平台上的文案仍是旧的无 UTM 链接，state 不改；**首个带 UTM 上线的是 ep10（2026-12-25）**。不要重排 ep1–9。
 - 验证（2026-12-22）：`pnpm run test:app` 27 pass / 0 fail；`pnpm run test:social` 7 pass；`pnpm run test:e2e` 18 pass（约 1.2 分钟，新增 Analytics 挂载 + robots/sitemap 冒烟测试）；`pnpm run typecheck`、`pnpm run lint`、`pnpm run build`、`git diff --check` 均 exit 0（lint 仍是既有 11 warnings / 5 infos）；`build:pages` 和 `build:vercel` 均 Prerendered 40 pages / Exported 41 HTML files，产物含 robots.txt 与 40 个 `<loc>` 的 sitemap。dev 实测 `<Analytics />` 脚本加载，初始和客户端导航各发一次 `[view]` 调试日志。
-- **已上线验证**：`3d6bc29` push 后 GitHub CI / Deploy to GitHub Pages 均 success，Vercel Production 与 GitHub Pages deployment 均 success。Live `https://youandme.pub/robots.txt` 200（151 B）、`/sitemap.xml` 200（3062 B，40 个 `<loc>`）、`/_vercel/insights/script.js` 200。普通 Chrome 里打开首页再点 `/learn` 看到两个 `/_vercel/insights/view` fetch 均 200；随后 Vercel Analytics 显示真实数据（不再是 demo）：Visitors 1、Page Views 2，Pages `/` 1 与 `/learn` 1，United States 100%、Desktop 100%、Windows 100%，Referrers/UTM 无数据。**这是本次验收浏览自己的访问，不能当作自然流量；Google Search Console / Bing Webmaster 仍未提交。**
+- **已上线验证**：`3d6bc29` push 后 GitHub CI / Deploy to GitHub Pages 均 success，Vercel Production 与 GitHub Pages deployment 均 success。Live `https://youandme.pub/robots.txt` 200（151 B）、`/sitemap.xml` 200（3062 B，40 个 `<loc>`）、`/_vercel/insights/script.js` 200。普通 Chrome 里打开首页再点 `/learn` 看到两个 `/_vercel/insights/view` fetch 均 200；随后 Vercel Analytics 显示真实数据（不再是 demo）：Visitors 1、Page Views 2，Pages `/` 1 与 `/learn` 1，United States 100%、Desktop 100%、Windows 100%，Referrers/UTM 无数据。**这是本次验收浏览自己的访问，不能当作自然流量。**
+
+- **Google Search Console（完成）**：2026-12-22 用 HTML file 验证 URL-prefix property `https://youandme.pub/`，验证成功（Ownership verified）。验证文件 `public/google98a3de22e9cbcf3d.html` 含 `google-site-verification: google98a3de22e9cbcf3d.html`（54 B，commit `461963b`；e2e 断言 200 且 trim 后精确匹配）。已提交 `https://youandme.pub/sitemap.xml`：GSC 状态 **成功**，上次读取 2026-12-22，**已发现网页 40**，视频 0。首次提交后列表缓存短暂显示“无法抓取 0”，详情已显示成功、40 网页；用 `navigate action:"reload"` 刷新后列表为成功。Googlebot 与 Bingbot UA 直接请求 robots.txt (151 B) / sitemap.xml (3062 B) 均 200。GSC 概览提示约 1 天后出数据，暂无 performance / 网页索引覆盖；**验证 HTML 文件要保留**。Chrome tab `1902454918` 停在 GSC 站点地图成功页。
+- **IndexNow → Bing URL 通知（2026-12-22）**：`public/76324cc5afb9091ad33f79e18bb25133.txt` 是 32 hex IndexNow key（文件内容与文件名一致，32 B），e2e 断言 200 且内容精确匹配，build:vercel 已确认随站点发布；key 文件不是秘密。上线后向 `POST https://api.indexnow.org/indexnow` 发送 host `youandme.pub`、keyLocation 与线上 sitemap 的 40 个 canonical URL，返回 **HTTP 202 Accepted**（URL received；key validation pending）。**202 只表示已收到，不能写成已收录。**
+- **Bing Webmaster Tools（未完成，等用户手机批准）**：https://www.bing.com/webmasters/about?from=home 未登录。登录选择层是 closed shadow DOM，snapshot/query 读不到标签；屏幕坐标用 CSS px，默认 screenshot 是 60% 缩放，要除以 0.6 或用 eval 看 innerWidth（1912×987）。已点 Google → Chrome 已登录的 `zfw1989@gmail.com` → 进入 Google “验证身份”。当前只剩 “点按手机或平板电脑上的是”：Google 向用户的 `SM-A525F` 发通知，要求点“是”并匹配屏幕数字（2026-12-22 14:50 数字为 49，会变/过期）。**未完成 Bing 登录、未提交 Bing Webmaster、没有 Bing 收录数据**；Chrome tab `1902454927` 停在该验证页，等用户手机批准后再完成。不要绕过两步验证。`huashu-chrome__reload` 是重载共享扩展，不是页面刷新；以后用 `navigate({action:"reload"})`。
 
 ---
 
@@ -228,7 +232,7 @@ Get-Content 'social/logs\<today>.log' -Tail 30 -ErrorAction SilentlyContinue
 
 ## 7. 当前已知未完成项 / 后续可选项
 
-1. **上线后的测量与搜索入口**：部署后确认 Vercel Analytics 开始收到真实 page views（浏览器对 `/_vercel/insights/view` 的请求成功）、生产 `/robots.txt` `/sitemap.xml` `/_vercel/insights/script.js` 均 200。连续看约 7 天（至 2026-12-29 左右）的 Pages / Routes / Referrers / Countries / Devices / OS 后再选一个入口或 CTA 实验；Hobby 无 Custom Events、无 UTM 报表，**不能把 page view 当课程完成或来源归因**。Google Search Console / Bing Webmaster 还未提交，域名验证后提交 `https://youandme.pub/sitemap.xml`。
+1. **上线后的测量与搜索入口**：部署后确认 Vercel Analytics 开始收到真实 page views（浏览器对 `/_vercel/insights/view` 的请求成功）、生产 `/robots.txt` `/sitemap.xml` `/_vercel/insights/script.js` 均 200。连续看约 7 天（至 2026-12-29 左右）的 Pages / Routes / Referrers / Countries / Devices / OS 后再选一个入口或 CTA 实验；Hobby 无 Custom Events、无 UTM 报表，**不能把 page view 当课程完成或来源归因**。Google Search Console 已用 HTML file 验证并成功处理 `https://youandme.pub/sitemap.xml`（40 网页，2026-12-22）；约 1 天后看 GSC 的收录/效果。Bing Webmaster 仍等用户在手机同意 Google 验证身份（Chrome tab `1902454927`）；IndexNow 已 202 收 40 URL，但这不是 Webmaster 收录量。
 2. **每日任务运行监控**：每天确认日志 `DONE episode N…`、state 更新、平台实际发布；处理可能的 TikTok/X UI 变更或 VPN/登录失效。
 3. **ep4–9 成片 QA / 渲染**：ep1–9 已自动渲染并预约，ep4–9 尚未做人眼 QA；ep10–16 尚未出片（每日任务会按天渲染，若要提前审核可先 `--stills`）。
 4. **赛季续期**：16 集排完后需要新增 episode + queue（或用户指示换其他内容/平台）。
