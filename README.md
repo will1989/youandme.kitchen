@@ -133,7 +133,7 @@ node scripts/social/daily.mjs --today=2026-12-16 --plan   # inspect a specific d
 pnpm run lint         # Biome check
 pnpm run typecheck    # generate routes + tsc --noEmit
 pnpm run test:app     # 24 Node logic tests (data, search, filters, progress, timers, heritage, feedback links)
-pnpm run test:social  # 5 automated checks for the social video queue, copy limits and schedule state
+pnpm run test:social  # 6 automated checks for the social video queue, copy limits and schedule state
 pnpm run test:e2e     # 16 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, heritage, feedback, mobile, dark)
 pnpm test             # build → typecheck → test:app → test:e2e
 pnpm run build:pages  # static export used by the GitHub Pages workflow

@@ -3,7 +3,7 @@
   "timezone": "Asia/Shanghai",
   "tiktokTime": "08:00",
   "xTime": "04:00",
-  "lastCompletedRunDate": "2026-12-18",
+  "lastCompletedRunDate": "2026-12-22",
   "episodes": {
     "tomato-egg-3-habits": {
       "episode": 1,
@@ -89,6 +89,78 @@
         "confirmation": "将于 2026年12月20日周日 上午4:00 发布"
       },
       "completedRunDate": "2026-12-18"
+    },
+    "tomato-tofu-soup-twenty": {
+      "episode": 6,
+      "title": "Tangy, gentle, no stock needed: 3 habits for tomato tofu soup",
+      "scheduledFor": "2026-12-21",
+      "tiktok": {
+        "status": "scheduled",
+        "date": "2026-12-21",
+        "time": "08:00",
+        "confirmation": "2026-12-21"
+      },
+      "x": {
+        "status": "scheduled",
+        "date": "2026-12-21",
+        "time": "04:00",
+        "confirmation": "将于 2026年12月21日周一 上午4:00 发布"
+      },
+      "completedRunDate": "2026-12-19"
+    },
+    "seaweed-egg-drop-ribbons": {
+      "episode": 7,
+      "title": "Silky ribbons in 10 minutes: 3 habits for seaweed egg-drop soup",
+      "scheduledFor": "2026-12-22",
+      "tiktok": {
+        "status": "scheduled",
+        "date": "2026-12-22",
+        "time": "08:00",
+        "confirmation": "2026-12-22"
+      },
+      "x": {
+        "status": "scheduled",
+        "date": "2026-12-22",
+        "time": "04:00",
+        "confirmation": "将于 2026年12月22日周二 上午4:00 发布"
+      },
+      "completedRunDate": "2026-12-20"
+    },
+    "cucumber-wood-ear-crisp": {
+      "episode": 8,
+      "title": "Shatter, salt, dress, done: 3 habits for smashed cucumber salad",
+      "scheduledFor": "2026-12-23",
+      "tiktok": {
+        "status": "scheduled",
+        "date": "2026-12-23",
+        "time": "08:00",
+        "confirmation": "2026-12-23"
+      },
+      "x": {
+        "status": "scheduled",
+        "date": "2026-12-23",
+        "time": "04:00",
+        "confirmation": "将于 2026年12月23日周三 4:00 发送"
+      },
+      "completedRunDate": "2026-12-22"
+    },
+    "mapo-tofu-glossy": {
+      "episode": 9,
+      "title": "Silky tofu, fiery glossy sauce: 3 habits for better mapo tofu",
+      "scheduledFor": "2026-12-24",
+      "tiktok": {
+        "status": "scheduled",
+        "date": "2026-12-24",
+        "time": "08:00",
+        "confirmation": "2026-12-24"
+      },
+      "x": {
+        "status": "scheduled",
+        "date": "2026-12-24",
+        "time": "04:00",
+        "confirmation": "将于 2026年12月24日周四 4:00 发送"
+      },
+      "completedRunDate": "2026-12-22"
     }
   }
 }

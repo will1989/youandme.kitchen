@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { tiktokClockLabel, timeOptionLabel } from '../../scripts/social/publishers.mjs'
+import { tiktokClockLabel, timeOptionLabel, xCalendarLabel } from '../../scripts/social/publishers.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'))
@@ -38,6 +38,12 @@ test('TikTok time picker labels are zero-padded', () => {
   assert.equal(tiktokClockLabel('08:00'), '8:00')
   assert.equal(tiktokClockLabel('10:10'), '10:10')
   assert.equal(tiktokClockLabel('04:05'), '4:05')
+})
+
+test('X schedule calendar labels include the Chinese weekday and unpadded date', () => {
+  assert.equal(xCalendarLabel('2026-12-23'), '2026年12月23日星期三')
+  assert.equal(xCalendarLabel('2026-12-24'), '2026年12月24日星期四')
+  assert.equal(xCalendarLabel('2027-01-01'), '2027年1月1日星期五')
 })
 
 test('every episode has five scenes, three habits and platform-sized copy', () => {

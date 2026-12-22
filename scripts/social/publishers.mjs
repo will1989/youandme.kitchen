@@ -32,6 +32,13 @@ export function tiktokClockLabel(time) {
   return `${Number(hour)}:${minute}`;
 }
 
+/** X's new calendar exposes each day as an aria-label such as 2026年12月23日星期三. */
+export function xCalendarLabel(date) {
+  const [year, month, day] = date.split('-').map(Number);
+  const weekday = WEEKDAYS_ZH[new Date(Date.UTC(year, month - 1, day)).getUTCDay()];
+  return `${year}年${month}月${day}日星期${weekday}`;
+}
+
 /** Schedule one video in TikTok Studio for a date and time in Asia/Shanghai. */
 export async function scheduleTikTok(browser, { videoPath, caption, date, time, log = console.log }) {
   if (!fs.existsSync(videoPath)) throw new Error(`Video not found: ${videoPath}`);
@@ -332,6 +339,216 @@ export async function scheduleTikTok(browser, { videoPath, caption, date, time, 
   }
 }
 
+/**
+ * X's current home timeline renders an inline composer ([data-composer="v1"])
+ * with a calendar-button date picker instead of the old dialog and date input.
+ * Keep this separate from the legacy path below so either rollout still works.
+ */
+async function scheduleXInline(browser, { tabId, text, date, time, log }) {
+  const [year, month, day] = date.split('-').map(Number);
+  const dayLabel = `${year}年${month}月${day}日`;
+  const dateLabel = xCalendarLabel(date);
+  const clockLabel = tiktokClockLabel(time);
+  const textJson = JSON.stringify(text);
+
+  const entered = await browser.evaluate(
+    tabId,
+    `(() => {
+      const editor = document.querySelector('[data-composer="v1"] textarea');
+      if (!editor) return false;
+      const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+      setter.call(editor, ${textJson});
+      editor.dispatchEvent(new Event('input', { bubbles: true }));
+      editor.focus();
+      return true;
+    })()`,
+  );
+  if (!entered) throw new Error('X inline composer textarea was not found');
+  await sleep(900);
+  const enteredText = await browser.evaluate(
+    tabId,
+    `document.querySelector('[data-composer="v1"] textarea')?.value || ''`,
+  );
+  if (compact(enteredText) !== compact(text)) {
+    throw new Error(`X composer text verification failed: ${enteredText.slice(0, 200)}`);
+  }
+
+  await browser.waitUntil(
+    tabId,
+    `(() => {
+      const composer = document.querySelector('[data-composer="v1"]');
+      return !!composer && [...composer.querySelectorAll('button')].some((button) => {
+        const label = (button.getAttribute('aria-label') || '') + ' ' + (button.innerText || '');
+        return /预排期帖子|schedule/i.test(label) && !button.disabled;
+      });
+    })()`,
+    'X schedule control',
+    10_000,
+  );
+  const pickerOpened = await browser.evaluate(
+    tabId,
+    `(() => {
+      const composer = document.querySelector('[data-composer="v1"]');
+      const button = composer && [...composer.querySelectorAll('button')].find((candidate) => {
+        const label = (candidate.getAttribute('aria-label') || '') + ' ' + (candidate.innerText || '');
+        return /预排期帖子|schedule/i.test(label);
+      });
+      if (!button || button.disabled) return false;
+      button.click();
+      return true;
+    })()`,
+  );
+  if (!pickerOpened) throw new Error('X schedule option was not found');
+  await browser.waitUntil(
+    tabId,
+    `!!document.querySelector('[role=dialog] input[type=time]')`,
+    'X schedule picker',
+    20_000,
+  );
+
+  let pickedDate = false;
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    const candidate = await browser.evaluate(
+      tabId,
+      `(() => {
+        const dialog = document.querySelector('[role=dialog]');
+        if (!dialog) return { picked: false, error: 'dialog missing' };
+        const hit = [...dialog.querySelectorAll('button')]
+          .find((button) => button.getAttribute('aria-label') === ${JSON.stringify(dateLabel)});
+        if (hit && !hit.disabled) { hit.click(); return { picked: true }; }
+        const next = [...dialog.querySelectorAll('button')].find((button) => {
+          return !button.disabled && /下个月|next month/i.test(button.getAttribute('aria-label') || '');
+        });
+        if (next) { next.click(); return { picked: false, navigated: true }; }
+        return {
+          picked: false,
+          error: 'target day not visible and no next-month button',
+          labels: [...dialog.querySelectorAll('button[aria-label]')].slice(0, 12)
+            .map((button) => button.getAttribute('aria-label')),
+        };
+      })()`,
+    );
+    if (candidate?.picked) { pickedDate = true; break; }
+    if (candidate?.error) throw new Error(`X calendar: ${JSON.stringify(candidate)}`);
+    await sleep(350);
+  }
+  if (!pickedDate) throw new Error(`X calendar could not select ${dateLabel}`);
+  await sleep(500);
+
+  const timeSet = await browser.evaluate(
+    tabId,
+    `(() => {
+      const input = document.querySelector('[role=dialog] input[type=time]');
+      if (!input) return null;
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+      setter.call(input, ${JSON.stringify(time)});
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      return input.value;
+    })()`,
+  );
+  if (timeSet !== time) throw new Error(`X schedule time input rejected ${time}: ${timeSet}`);
+  await sleep(650);
+  const pickerState = await browser.evaluate(
+    tabId,
+    `JSON.stringify({
+      date: [...document.querySelectorAll('[role=dialog] button[aria-label]')]
+        .find((button) => button.className.includes('bg-btn-brand'))?.getAttribute('aria-label') || '',
+      time: document.querySelector('[role=dialog] input[type=time]')?.value || '',
+      selected: document.querySelector('[role=dialog] [role=option][aria-selected=true]')?.innerText || '',
+    })`,
+  );
+  // browser.evaluate already unwraps a JSON-stringified bridge value into an object.
+  const chosen = pickerState;
+  if (
+    !chosen ||
+    typeof chosen !== 'object' ||
+    chosen.date !== dateLabel ||
+    chosen.time !== time ||
+    compact(chosen.selected) !== clockLabel
+  ) {
+    throw new Error(`X schedule controls did not retain ${dateLabel} ${time}: ${JSON.stringify(chosen)}`);
+  }
+
+  const submittedPicker = await browser.evaluate(
+    tabId,
+    `(() => {
+      const dialog = document.querySelector('[role=dialog]');
+      if (!dialog) return '';
+      const button = [...dialog.querySelectorAll('button')].find((candidate) => {
+        return candidate.getAttribute('role') !== 'option' && !candidate.disabled
+          && candidate.className.includes('bg-btn-primary');
+      });
+      if (!button) return '';
+      const label = (button.innerText || '').trim();
+      button.click();
+      return label;
+    })()`,
+  );
+  if (!submittedPicker) throw new Error('X schedule picker submit button was not found');
+  await browser.waitUntil(
+    tabId,
+    `(() => {
+      if (document.querySelector('[role=dialog]')) return false;
+      const composer = document.querySelector('[data-composer="v1"]');
+      const text = composer?.innerText || '';
+      return text.includes(${JSON.stringify(dayLabel)}) && text.includes(${JSON.stringify(clockLabel)})
+        && /发送|scheduled/i.test(text);
+    })()`,
+    'X scheduled-time indicator',
+    20_000,
+  );
+  const indicator = await browser.evaluate(
+    tabId,
+    `(() => {
+      const composer = document.querySelector('[data-composer="v1"]');
+      const lines = (composer?.innerText || '').split(String.fromCharCode(10)).map((line) => line.trim()).filter(Boolean);
+      return lines.find((line) => line.includes(${JSON.stringify(clockLabel)}) && /发送|scheduled/i.test(line)) || '';
+    })()`,
+  );
+  if (!indicator.includes(dayLabel) || !indicator.includes(clockLabel)) {
+    throw new Error(`X scheduled-time indicator did not match the booking: ${indicator}`);
+  }
+  log(`[x] ready: ${indicator}; text ${compact(text).slice(0, 100)}…`);
+
+  const submitted = await browser.evaluate(
+    tabId,
+    `(() => {
+      const composer = document.querySelector('[data-composer="v1"]');
+      if (!composer) return false;
+      const button = [...composer.querySelectorAll('button')].find((candidate) => {
+        return !candidate.disabled && candidate.className.includes('bg-btn-primary');
+      });
+      if (!button) return false;
+      button.click();
+      return true;
+    })()`,
+  );
+  if (!submitted) throw new Error('X Schedule button was not enabled');
+  await browser.waitUntil(
+    tabId,
+    `(() => {
+      const composer = document.querySelector('[data-composer="v1"]');
+      const body = document.body.innerText || '';
+      const cleared = !!composer && !(composer.querySelector('textarea')?.value || '').trim();
+      return cleared && (body.includes('你的帖子将在') || /your post (was|will be) scheduled|post will be sent/i.test(body));
+    })()`,
+    'X scheduled post confirmation',
+    30_000,
+  );
+  await sleep(700);
+  const after = await browser.evaluate(
+    tabId,
+    `JSON.stringify({
+      cleared: !(document.querySelector('[data-composer="v1"] textarea')?.value || '').trim(),
+      confirmation: (document.body.innerText || '').split(String.fromCharCode(10))
+        .find((line) => line.includes('你的帖子将在') || /scheduled|will be sent/i.test(line)) || '',
+    })`,
+  );
+  log(`[x] scheduled: ${indicator} — ${JSON.stringify(after).slice(0, 240)}`);
+  return { tabId, scheduledFor: date, time, indicator };
+}
+
 /** Schedule one text post in X's native scheduler. */
 export async function scheduleX(browser, { text, date, time, log = console.log }) {
   if (text.length > 280) throw new Error(`X post is too long: ${text.length} > 280`);
@@ -345,10 +562,13 @@ export async function scheduleX(browser, { text, date, time, log = console.log }
     log(`[x] tab ${tabId}; waiting for the composer`);
     await browser.waitUntil(
       tabId,
-      `!!document.querySelector('a[data-testid="SideNav_NewTweet_Button"], button[data-testid="SideNav_NewTweet_Button"]') || !!document.querySelector('[role=dialog] [data-testid=tweetTextarea_0]')`,
+      `!!document.querySelector('a[data-testid="SideNav_NewTweet_Button"], button[data-testid="SideNav_NewTweet_Button"]') || !!document.querySelector('[role=dialog] [data-testid=tweetTextarea_0]') || !!document.querySelector('[data-composer="v1"] textarea')`,
       'X home or compose',
       45_000,
     );
+    if (await browser.evaluate(tabId, `!!document.querySelector('[data-composer="v1"] textarea')`)) {
+      return await scheduleXInline(browser, { tabId, text, date, time, log });
+    }
     // A direct cold load of /compose/post can return X's sparse "Try again"
     // shell. Home loads reliably; its native Post button is a client-side
     // transition that opens the composer with the session already hydrated.

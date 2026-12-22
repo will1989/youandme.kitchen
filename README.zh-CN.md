@@ -118,7 +118,7 @@ node scripts/social/daily.mjs --today=2026-12-16 --plan
 pnpm run lint         # Biome
 pnpm run typecheck    # 生成路由 + tsc --noEmit
 pnpm run test:app     # 24 个 Node 逻辑测试
-pnpm run test:social  # 5 个短视频队列、文案长度和排期状态检查
+pnpm run test:social  # 6 个短视频队列、文案长度和排期状态检查
 pnpm run test:e2e     # 16 个 Playwright 端到端测试
 pnpm test             # build → typecheck → test:app → test:e2e
 pnpm run build:pages  # GitHub Pages workflow 使用的静态导出

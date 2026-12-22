@@ -1,7 +1,7 @@
 # Wokwise 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-18 09:15（Asia/Shanghai）
+> 最近更新：2026-12-22 11:28（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
@@ -15,10 +15,10 @@
   1. Wokwise 产品本体：6 节课、16 道菜、11 个技法、15 个食材、8 篇 Heritage 专题、My Kitchen、cook-along 计时。
   2. 反馈入口：<https://youandme.pub/feedback/> 已上线；3 个 GitHub Issue 表单 + 免账号邮件入口；菜谱/Heritage 页有上下文反馈链接。
   3. 每日短视频自动化：16 集英文竖屏短片脚本、渲染器、TikTok/X 原生排期适配器、Windows 计划任务全部已做并提交。
-- **本机任务**：Windows Task Scheduler `Wokwise Daily Social Scheduler` 处于 Ready；2026-12-18 09:12:02 手动触发成功（LastTaskResult=0，已排 ep5）；下次 2026-12-18 10:30（会领取 ep6）。该 10:30 是预约作业的运行时间，不是发帖时间。
+- **本机任务**：Windows Task Scheduler `Wokwise Daily Social Scheduler` 处于 Ready；最近一次自动运行是 2026-12-22 10:30:01，LastTaskResult=1（X 改版导致 ep8 的 X 部分失败），NextRunTime 2026-12-23 10:30:00（会领取 ep10）。已人工补排并修复脚本，下一次成功运行后结果才会刷新为 0。该 10:30 是预约作业的运行时间，不是发帖时间。
 - **项目 Skill**：2026-12-16 安装 `.agents/skills/software-craft-glossary/`（上游 <https://github.com/Learnmore-smart/software-craft-glossary>，commit `c2de6c2`，MIT，435 terms）。`AGENTS.md` 已加入固定流程：用户反馈界面卡顿 / 操作手感怪 / 页面选项太复杂 / 局部报错拖垮全站 / 怀疑测试假通过时，先调用 `software-craft-glossary`，按 `references/wokwise-feedback-playbook.md` 路由选 1–3 个术语，直接改代码并验证，再用大白话说明用了什么做法。
-- **下一轮计划**已用 `node scripts/social/daily.mjs --today=2026-12-18 --plan` 验证：2026-12-18 10:30 会领取 **ep6 `tomato-tofu-soup-twenty` → scheduledFor 2026-12-21，render=true**（TikTok 08:00 / X 04:00 待排）。
-- **当前没有代码改动待提交**。后续最可能的任务是：监控每日排期、审核尚未看过的 ep4–16 视频静帧、补新一季内容、或按用户新需求迭代产品。
+- **下一轮计划**已用 `node scripts/social/daily.mjs --today=2026-12-22 --plan` 验证：2026-12-25 会领取 **ep10 `home-braised-tofu-golden` → scheduledFor 2026-12-25，render=true**（TikTok 08:00 / X 04:00 待排）。
+- **当前没有代码改动待提交**（2026-12-22 已提交 X 新内联排期适配与 ep6–9 账本）。后续最可能的任务是：监控每日排期、审核尚未看过的 ep4–9 视频静帧、补新一季内容、或按用户新需求迭代产品。
 
 ---
 
@@ -47,7 +47,7 @@
   pnpm run lint          # Biome；social runtime 有 warning/info 但 exit 0
   pnpm run typecheck     # 生成路由 + tsc --noEmit
   pnpm run test:app      # 24 个 Node 逻辑测试
-  pnpm run test:social   # 5 个短视频队列/文案/排期状态测试
+  pnpm run test:social   # 6 个短视频队列/文案/排期状态测试
   pnpm run test:e2e      # 16 个 Playwright（Chrome，约 60s）
   pnpm test              # build → typecheck → test:app → test:social → test:e2e
   pnpm run build:pages   # GitHub Pages 静态导出
@@ -55,7 +55,7 @@
 
   - 完整 `pnpm test` 需要几分钟；执行 Playwright 前会等开发服务器，别重复起 dev（端口 5174）。
   - `pnpm run typecheck` 可能改写 `src/routeTree.gen.ts`（移除末尾类型声明）；跑完可 `git checkout -- src/routeTree.gen.ts`。当前工作区已还原干净。
-  - 测试数据在 `tests/school/`（24） + `tests/social/automation.test.mjs`（5） + `tests/e2e/wokwise.spec.ts`（16）。
+  - 测试数据在 `tests/school/`（24） + `tests/social/automation.test.mjs`（6） + `tests/e2e/wokwise.spec.ts`（16）。
 - **Git 推送坑**：普通 `git push` 当前常报 `Recv failure: Connection was reset`；`gh api` 正常。上次 c2e1255 是用 **GitHub Git Data API**（`gh api … git/blobs` → `git/trees` → `git/commits` → `PATCH git/refs/heads/main`）发布的，随后本地重建/对齐对象并把 `refs/remotes/origin/main` 指到远端 commit，所以 `git status -sb` 为 `## main...origin/main` 干净。
   - 以后先尝试：`$env:GIT_CONFIG_GLOBAL='NUL'; $env:GIT_CONFIG_SYSTEM='NUL'; git -c credential.helper= -c "credential.helper=!gh auth git-credential" push origin main`。
   - 若仍网络重置：可重试或走 GitHub API。Git Data 创建 commit 时日期要 RFC3339（如 `+08:00`）；GitHub 会把原始 commit 规范为 UTC 且消息无尾换行，SHA 可能变化；要同步本地需要把 API 返回对象 hash-object -w 后 update-ref，别直接 force push。
@@ -91,8 +91,8 @@
 - OG 分享：`shareMeta({title,description,path?,type?})` 输出完整 og/twitter；og:image `https://youandme.pub/og/wokwise-og.png`；X 预览可用 `?v=2` 破旧缓存。
 
 ### 测试/视觉状态
-- 上次完整 `pnpm test`（2026-12-16 基线）：**24 + 4 + 16 全 pass**，lint 仅 11 warning + 5 info（无 error），typecheck pass。2026-12-18 排期改动后 `pnpm run test:social` **5 pass**，lint 无 error。
-- ep1–5 已有 `social/out/<slug>/final.mp4` 并被平台原生预约（仅 ep1 已人工确认上线）；ep6–16 仍只有 JSON。产品截图和视频截图在临时目录不入库；`social/out/` 与 `social/logs/` 已 gitignore。
+- 上次完整 `pnpm test`（2026-12-16 基线）：**24 + 4 + 16 全 pass**，lint 仅 11 warning + 5 info（无 error），typecheck pass。2026-12-18 排期改动后 `pnpm run test:social` **5 pass**，lint 无 error。2026-12-22 X 新内联排期适配后 `pnpm run test:social` **6 pass**、`pnpm run typecheck` exit 0、`pnpm run lint` exit 0（仍是 11 warnings / 5 infos；typecheck 后又还原 `src/routeTree.gen.ts` 的自动改写）。
+- ep1–9 已有 `social/out/<slug>/final.mp4` 并被平台原生预约（仅 ep1 已人工确认上线）；ep10–16 仍只有 JSON。ep4–9 尚未做人眼逐集静帧 QA。产品截图和视频截图在临时目录不入库；`social/out/` 与 `social/logs/` 已 gitignore。
 - 此前遗留的无害事项：`workerd` 限制仍存在；多语言未做（有意）；save/unsave/reset 无 undo toast；`social/video-runtime.js` 还有 lint warnings 不影响 exit 0。
 
 ---
@@ -133,14 +133,16 @@
 - `scripts/social/publishers.mjs`：
   - **TikTok**：开 `https://www.tiktok.com/tiktokstudio/upload?lang=en` 新后台 tab → 自动丢弃残留草稿（如出现“过往编辑…继续编辑？”点“放弃”）→ `upload` MP4 → 等“已上传”（5MB 慢时可能 1–2 分钟，deadline 360s）→ Draft.js 需真实 Ctrl+A + 合成 `ClipboardEvent` paste 写 caption（bridge `type` 无效）→ 检查 caption 实际保存 → 选“预约发布” → 自定义日历/时间 picker（js click 打开；原生 setter 写隐藏 input 后 dispatch input/change）→ 点发布 → 等 toast → 关闭本 tab。
   - 时间选择坑（2026-12-18）：TikTok 时间选项 aria-label 是补零的（`Hours 08` / `Minutes 00`），但内容管理器中的时间不补零（`8:00`）。`timeOptionLabel` / `tiktokClockLabel` 已处理并有单测；改时间后必须核对平台内容管理器实际行。
-  - **X**：开 `https://x.com/home` → 如果 compose 对话框没自动出现，真实 click `a[data-testid="SideNav_NewTweet_Button"], button[data-testid="SideNav_NewTweet_Button"]` → 确保 `/compose` 下 `[role=dialog] [data-testid=tweetTextarea_0]` → 合成 paste 文本 → click `[data-testid="scheduleOption"]` → 等排期输入 `[data-testid="scheduleDateField"]/[scheduleTimeField]`（原生值 setter）→ click `[data-testid="tweetButton"]` 前先按 Escape 消掉可能挡住的原生/自定义 popover；然后再次真实 click `tweetButton` → 等 toast “你的帖子将在 … 发送” 并验证 dialog 关闭。
+  - **X 旧版流程（保留兼容）**：开 `https://x.com/home` → 如果 compose 对话框没自动出现，真实 click `a[data-testid="SideNav_NewTweet_Button"], button[data-testid="SideNav_NewTweet_Button"]` → 确保 `/compose` 下 `[role=dialog] [data-testid=tweetTextarea_0]` → 合成 paste 文本 → click `[data-testid="scheduleOption"]` → 等排期输入 `[data-testid="scheduleDateField"]/[scheduleTimeField]`（原生值 setter）→ click `[data-testid="tweetButton"]` 前先按 Escape 消掉可能挡住的原生/自定义 popover；然后再次真实 click `tweetButton` → 等 toast “你的帖子将在 … 发送” 并验证 dialog 关闭。
+  - **X 新版内联 composer（2026-12-22 实测）**：`https://x.com/home` 现在直接出现 `[data-composer="v1"] textarea`，不再有 `SideNav_NewTweet_Button` 或旧 dialog。点工具栏 `预排期帖子` 后出现 `[role=dialog]` 日历：日期按钮 `aria-label` 形如 `2026年12月23日星期三`（由 `xCalendarLabel` 生成），时间用 `input[type=time]`；`[role=option][aria-selected=true]` 文本不补零（`4:00`）。`scheduleX` 检测到内联 textarea 后走 `scheduleXInline`：textarea 原生 setter + input → 点预排期/日期、设时间 → 点 dialog 主按钮 `安排表` → 等 composer 指示条 `将于 ... 4:00 发送` → 点 composer 内 enabled 主按钮（class 含 `bg-btn-primary`）→ 等 textarea 清空且 body 出现 `你的帖子将在 ... 发送`。旧 dialog/contenteditable 分支原样保留；两边仍要避开 `verification timeout` 就重排。
+  - **X 清理注意**：失败尝试若已在 textarea 写了草稿，关 tab 会弹 Edge `是否离开网站?`（“你所做的更改可能未保存。”）。先确认只是自己失败尝试的未发草稿（不要点主按钮），清空 textarea（native setter + input）+ 关闭弹层后再 `tabs close`。`browser.closeTabs` 仍吞 close 超时错误。2026-12-22 两次失败遗留的 tab 1902454560 / 1902454562 已清理，Wokwise 无残留标签；X 预排期列表只读确认 ep8/ep9 各一次。
   - 近期修复的坑（保留）：不要直接新开 `/compose/post`，有时空白/“Try again”；开 X 标签多了要关闭旧的。X 排期按钮状态读 `{domDisabled, ariaDisabled, label}`，仅拒绝 `domDisabled===true || ariaDisabled==='true' || !label`。TikTok `button` 文本用中文界面；界面变英文要同步选择器。
 - Windows Task Scheduler：
   - Name `Wokwise Daily Social Scheduler`，State Ready；action `C:\dev\.nodejs\node.exe` arguments `"E:\Font-End-Projects\Github-Projects\will.iam\scripts\social\daily.mjs"`，WorkingDirectory = repo；Trigger Daily 10:30；Principal `wzf` interactive limited；AllowStartIfOnBatteries / DontStopIfGoingOnBatteries / StartWhenAvailable / MultipleInstances IgnoreNew / 30m limit。
-  - 最近 2026-12-18 09:12:02 手动运行 LastTaskResult 0（排完 ep5），NextRunTime 2026-12-18 10:30。10:30 trigger 未改：只负责领取/预约下一集，真正发布时间看 queue/state 的 08:00 / 04:00（2026-12-18 起）。Description 已移除旧时刻。改脚本/状态时无需重新注册任务，只要路径不变。
+  - 最近一次 2026-12-22 10:30:01 自动运行因 X 改版失败（LastTaskResult=1，ep8 X 未排）；人工补齐 ep8 并用新流程补排 ep9 后，NextRunTime 2026-12-23 10:30:00。10:30 trigger 未改：只负责领取/预约下一集，真正发布时间看 queue/state 的 08:00 / 04:00。Description 已移除旧时刻。改脚本/状态时无需重新注册任务，只要路径不变。
   - 前提：电脑开机联网、`wzf` 登录、Edge 登录、**美国 VPN**。若某天 10:30 没跑：当天下一集不会自动排，后续手动 `node scripts/social/daily.mjs` 只往前排**一集**，不会一次补多天。已由平台排好的帖子不受本机关机影响，平台定时发布。
 
-### 5.2 当前状态（截至 2026-12-18 09:15）
+### 5.2 当前状态（截至 2026-12-22 11:28）
 `social/state.json`（已提交）中：
 
 | 集 | slug | scheduledFor | TikTok | X |
@@ -150,19 +152,23 @@
 | 03 | `garlic-broccoli-bright` | 2026-12-18 | scheduled 10:10，confirmation `2026-12-18` | scheduled 10:15，confirmation `将于 2026年12月18日周五 上午10:15 发布` |
 | 04 | `hand-torn-cabbage-charred` | 2026-12-19 | scheduled 10:10，confirmation `2026-12-19` | scheduled 10:15，confirmation `将于 2026年12月19日周六 上午10:15 发布` |
 | 05 | `scallion-oil-noodles-slow` | 2026-12-20 | scheduled 08:00，confirmation `2026-12-20` | scheduled 04:00，confirmation `将于 2026年12月20日周日 上午4:00 发布` |
+| 06 | `tomato-tofu-soup-twenty` | 2026-12-21 | scheduled 08:00，confirmation `2026-12-21` | scheduled 04:00，confirmation `将于 2026年12月21日周一 上午4:00 发布` |
+| 07 | `seaweed-egg-drop-ribbons` | 2026-12-22 | scheduled 08:00，confirmation `2026-12-22` | scheduled 04:00，confirmation `将于 2026年12月22日周二 上午4:00 发布` |
+| 08 | `cucumber-wood-ear-crisp` | 2026-12-23 | scheduled 08:00，confirmation `2026-12-23` | scheduled 04:00，confirmation `将于 2026年12月23日周三 4:00 发送`（人工补排） |
+| 09 | `mapo-tofu-glossy` | 2026-12-24 | scheduled 08:00，confirmation `2026-12-24` | scheduled 04:00，confirmation `将于 2026年12月24日周四 4:00 发送` |
 
-- `lastCompletedRunDate: "2026-12-18"`；ep5 `completedRunDate: "2026-12-18"`；ep4 `completedRunDate: "2026-12-17"`；ep3 为 `2026-12-16`。ep1/2 没有 `completedRunDate`。
+- `lastCompletedRunDate: "2026-12-22"`；`completedRunDate`：ep3 12-16、ep4 12-17、ep5 12-18、ep6 12-19、ep7 12-20、ep8/ep9 12-22。ep1/2 没有 `completedRunDate`。ep8 TikTok 由 12-21 10:30 自动排；ep8 X 因旧选择器失败，12-22 人工用 X 新 UI 补排成功并校准 state 后才记 completed。
 - **2026-12-18 发布时段调整**：从 ep5 起 TikTok 北京时间 08:00、X 04:00（queue/state 顶层 `tiktokTime` / `xTime`），ep1–4 已原生预约的历史时间不改。换算和理由见 §5.4。
-- 脚本不会把平台实际发布状态回写（仍是 `scheduled`）。12-16 约 10:52 **已人工打开公开主页确认 ep1 在 TikTok 和 X 都真实可见**；ep2–5 到时间由平台发。若用户问“发了吗”，请打开 `https://www.tiktok.com/@will_iam_51`（需登录的 Edge 才能看到预约遮罩）与 `https://x.com/will_i_am_51` 实际核对；不要只读 state 断言已发布。
+- 脚本不会把平台实际发布状态回写（仍是 `scheduled`）。12-16 约 10:52 曾人工打开公开主页确认 ep1 在 TikTok 和 X 都真实可见；此后未逐条复核 ep2–9。若用户问“发了吗”，请打开 `https://www.tiktok.com/@will_iam_51`（需登录的 Edge 才能看到预约遮罩）与 `https://x.com/will_i_am_51` 实际核对；不要只读 state 断言已发布。
 - 2026-12-18 09:11 从 TikTok Studio 内容管理页只读看到 ep5 行 `12月20日 8:00 (GMT+8) Shanghai`；X 排期确认 toast 为 `将于 2026年12月20日周日 上午4:00 发布`。TikTok 脚本曾因 UI 时间字符串不补零先记 failed，人工核实真实已排后校准 state 并只补 X；**以后遇 verification timeout 先人工核实，不能直接重跑 TikTok 预约**。详见 §5.4。
-- `social/out/<slug>/final.mp4` 现有 ep1–5；ep6–16 只有 JSON，未渲染、未做人眼逐集静帧视觉 QA。`--plan`（2026-12-18 09:13）确认下一集是 ep6、scheduledFor 2026-12-21、render=true。`social/out` 与 `social/logs` 被 gitignore。
-- 如果每天 10:30 都正常运行：ep6=2026-12-21，…，**ep16=2026-12-31**。之后需要扩展队列/内容。剩余队列顺序（ep6 起）：
-  6 `tomato-tofu-soup-twenty` → 7 `seaweed-egg-drop-ribbons` → 8 `cucumber-wood-ear-crisp` → 9 `mapo-tofu-glossy` → 10 `home-braised-tofu-golden` → 11 `steamed-sea-bass-pure` → 12 `pepper-pork-stir-fry` → 13 `shrimp-scrambled-eggs-silky` → 14 `fish-fragrant-eggplant-yuxiang` → 15 `red-braised-pork-belly` → 16 `potato-beef-stew-one-pot`。
+- `social/out/<slug>/final.mp4` 现有 ep1–9；ep10–16 只有 JSON，未渲染、未做人眼逐集静帧视觉 QA。`--plan`（2026-12-22 11:28）确认下一集是 ep10、scheduledFor 2026-12-25、render=true。`social/out` 与 `social/logs` 被 gitignore。
+- 如果每天 10:30 都正常运行：ep10=2026-12-25，…，**ep16=2026-12-31**。之后需要扩展队列/内容。剩余队列顺序（ep10 起）：
+  10 `home-braised-tofu-golden` → 11 `steamed-sea-bass-pure` → 12 `pepper-pork-stir-fry` → 13 `shrimp-scrambled-eggs-silky` → 14 `fish-fragrant-eggplant-yuxiang` → 15 `red-braised-pork-belly` → 16 `potato-beef-stew-one-pot`。
 
 ### 5.3 接手后建议做/不要做
 - 先只读检查：`git status`、`node scripts/social/daily.mjs --plan`、`Get-ScheduledTaskInfo -TaskName 'Wokwise Daily Social Scheduler'`、看 `social/logs/<date>.log`。
 - **不要为了“测试”跑无 `--plan` 的 daily**：今天已完成后会幂等跳过，但未来日期/清理 state 可能提前消耗队列或造成重复风险。只在确实要排下一集或排错需重试时运行 daily。
-- 建议继续为 ep4–16 抽检静帧（特别 ep4/ep6/ep14 等长标题或长步骤文案）：`node scripts/social/render-video.mjs social/episodes/004-hand-torn-cabbage.json --stills`，看 `social/out/hand-torn-cabbage-charred/stills/*.jpg` 是否有换行溢出/截断。目前 ep1–5 已出片并预约（ep4、ep5 由每日任务自动渲染，尚未做人眼静帧 QA）；ep1 TikTok 首次上传的 caption 校验后来改为正规（之前 `type` 写入失败，已修，后续 ep2/3 成功）。如发现版式问题，修 `social/video.css`/JSON 后重新 `--stills`，并注意**已排期的不要重发**。
+- 建议继续为 ep4–9 抽检静帧（特别 ep4/ep6/ep14 等长标题或长步骤文案）：`node scripts/social/render-video.mjs social/episodes/004-hand-torn-cabbage.json --stills`，看 `social/out/hand-torn-cabbage-charred/stills/*.jpg` 是否有换行溢出/截断。目前 ep1–9 已出片并预约（ep4–9 由每日任务自动渲染，尚未做人眼静帧 QA）；ep1 TikTok 首次上传的 caption 校验后来改为正规（之前 `type` 写入失败，已修，后续 ep2/3 成功）。如发现版式问题，修 `social/video.css`/JSON 后重新 `--stills`，并注意**已排期的不要重发**。
 - 若要延长赛季：新增 episode JSON（必须 `slug`、5 scenes、`posts.tiktok/x` 长度限制、`narration`、`captions`），把 `{episode,slug,title,file}` 加到 `social/queue.json`；`pnpm run test:social` 会检查有序、唯一日期、长度、state 引用等；`state.json` 不要手动伪造 scheduled。可直接复制下一集改，或参考 `scripts/social/author-season.mjs`（生成 003–016 的脚本）。
 - 2026-12-18 例外：TikTok 已真实预约但 waitUntil 超时后 state 记 failed；先到平台内容管理页确认 ep5 实际存在，才把该平台 state 校正为 scheduled 并只重跑 X。绝不可凭空伪造 scheduled。
 - 若某天任务失败：先查 `social/logs/YYYY-MM-DD.log` + `social/state.json` 的 `failed`/`error`。修复后重跑 `node scripts/social/daily.mjs`（同一天会优先 partial；如 lastCompletedRunDate 已是今天且无 partial 才幂等跳过）。若 state 已有某平台 `scheduled` 而实际平台没排上，需人工去平台核实/清理后再改 state，避免错漏。
@@ -179,6 +185,15 @@
 - Windows 任务每日 10:30 的 trigger 未改；它只是领取下一集并渲染/预约的作业时间，预约成功后平台自主定时发布。本次仅更新 task Description（原描述还写 10:10/10:15），用 Schedule.Service COM 注册（Set-ScheduledTask -Description 参数不存在）。XML 备份/改后在 ignored `social/logs/scheduled-task-backup-2026-12-18.xml`、`scheduled-task-after-2026-12-18.xml`。
 - 实跑（手动 `Start-ScheduledTask`）：ep5 两次撞 UI 格式后成功。TikTok 时间选项 aria-label 用补零（`Hours 08` / `Minutes 00`），原代码直接插小时只对 10 等两位数有效；用 `timeOptionLabel` 修。提交后内容管理器显示不补零（`12月20日 8:00 (GMT+8) Shanghai`），waitUntil 等的 `08:00` 超时导致 state.failed；去内容页只读确认已排后按实际改 state.tiktok 为 scheduled，再重跑只排 X。用 `tiktokClockLabel` 兼容不补零显示。最终日志：`DONE episode 5: TikTok 2026-12-20 08:00 GMT+8 · X 2026-12-20 04:00 GMT+8`，task LastTaskResult 0，lastCompletedRunDate=2026-12-18。
 - `node scripts/social/daily.mjs --today=2026-12-18 --plan` 输出 next ep6 `tomato-tofu-soup-twenty` → 2026-12-21，TikTok 08:00 / X 04:00 pending，render=true。
+
+### 5.5 X 主页改版与内联排期适配（2026-12-22）
+
+- 12-21 与 12-22 的 10:30 自动任务连续失败，日志报 `Timed out waiting for X home or compose`：TikTok 已排 ep8、X 未排。旧代码等 `SideNav_NewTweet_Button` / dialog `tweetTextarea_0`，X 已改为主页内联 `[data-composer="v1"] textarea` + `预排期帖子` 日历弹层；不是登录或网络失效。
+- 12-22 人工在 X 新 UI 补排 ep8（2026-12-23 04:00，confirmation `将于 2026年12月23日周三 4:00 发送`），把 state 的 ep8.x 从 failed 校准为 scheduled，并补 `completedRunDate`/`lastCompletedRunDate` = 2026-12-22；再用 `node scripts/social/daily.mjs --today=2026-12-22` 走新代码补排 ep9（TikTok 2026-12-24 08:00、X 2026-12-24 04:00）。日志 `DONE episode 9: TikTok 2026-12-24 08:00 GMT+8 · X 2026-12-24 04:00 GMT+8`。
+- 从 X 预约列表只读核对：仅 ep8、ep9 两条且各一次，无重复预约。
+- 代码：`scripts/social/publishers.mjs` 新增 `xCalendarLabel(date)` 与 async `scheduleXInline(browser, { tabId, text, date, time, log })`；`scheduleX` 的 readiness 加入内联 textarea，有则走新流程，否则保留旧路径。新流程用原生 textarea setter + input，选日期、设时间并验证选中槽不补零，等 `将于 ... 发送` 指示条，提交后等 textarea 清空及 toast `你的帖子将在 ... 发送`。`tests/social/automation.test.mjs` 新增日历 label 单测（共 6 tests）。`pnpm run test:social` 6 pass；`node --check scripts/social/publishers.mjs`、`pnpm run typecheck`、`pnpm run lint` 均 exit 0（lint 仍 11 warnings / 5 infos）。
+- 失败尝试的残留：两次失败在 X tab 1902454560、1902454562 留下未发草稿；关标签时 Edge 弹 `是否离开网站?`，`tabs close` 超时 32s（`browser.closeTabs` 吞错）。已确认不是已有预约后，清空草稿并关闭这两个 tab；Wokwise 无残留标签。尚未加自动清空草稿的防泄漏逻辑，后续可考虑。
+- `LastTaskResult` 仍是 1（记录 10:30 那次自动运行失败）；下一次自动运行 2026-12-23 10:30（`--plan` 显示 ep10 → 2026-12-25）。
 
 ---
 
@@ -198,8 +213,8 @@ Get-Content 'social/logs\<today>.log' -Tail 30 -ErrorAction SilentlyContinue
 
 ## 7. 当前已知未完成项 / 后续可选项
 
-1. **每日任务运行监控**：12/17 10:30 起每天确认日志 `DONE episode N…`、state 更新、平台实际发布；处理可能的 TikTok/X UI 变更或 VPN/登录失效。
-2. **ep4–16 成片 QA / 渲染**：ep4、ep5 已自动渲染并预约但尚未做人眼 QA；ep6–16 尚未出片。每日任务会临时渲染，若要提前审核可先 `--stills`。
+1. **每日任务运行监控**：每天确认日志 `DONE episode N…`、state 更新、平台实际发布；处理可能的 TikTok/X UI 变更或 VPN/登录失效。
+2. **ep4–9 成片 QA / 渲染**：ep1–9 已自动渲染并预约，ep4–9 尚未做人眼 QA；ep10–16 尚未出片（每日任务会按天渲染，若要提前审核可先 `--stills`）。
 3. **赛季续期**：16 集排完后需要新增 episode + queue（或用户指示换其他内容/平台）。
 4. **非紧急 backlog**：save/unsave undo、reset undo、更多多语言、更多反馈数据/邮件列表等均未要求，先与用户确认再做。
 5. **Skill 上游更新**：改 `.agents/skills/software-craft-glossary/` 前先看本地 overlay / playbook；重拉上游会覆盖 `SKILL.md` 的中文 description 与 Wokwise overlay，需重新合入。
