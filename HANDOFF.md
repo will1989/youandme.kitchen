@@ -1,7 +1,7 @@
 # Wokwise 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-22 15:12（Asia/Shanghai）
+> 最近更新：2026-12-22 15:18（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
@@ -214,6 +214,18 @@
 - **IndexNow → Bing URL 通知（2026-12-22）**：`public/76324cc5afb9091ad33f79e18bb25133.txt` 是 32 hex IndexNow key（文件内容与文件名一致，32 B），e2e 断言 200 且内容精确匹配，build:vercel 已确认随站点发布；key 文件不是秘密。上线后向 `POST https://api.indexnow.org/indexnow` 发送 host `youandme.pub`、keyLocation 与线上 sitemap 的 40 个 canonical URL，返回 **HTTP 202 Accepted**（URL received；key validation pending）。**202 只表示已收到，不能写成已收录。**
 - **Bing Webmaster Tools（完成，2026-12-22 15:05）**：用户完成 Google 手机验证授权后重开 tab `1902454932`，成功登录 Bing Webmaster。登录选择层是 closed shadow DOM（snapshot 读不到内部项）：viewport 1912×987，截图 1147×592 是 0.6 倍，要按截图坐标 × 1/0.6 点 CSS 坐标（登录后选择 Google 的坐标 x=933,y=532）。从 Google Search Console 导入：页面列出 2 个已验证网站（global-resource-express 与 youandme.pub），只保留 youandme.pub 的勾选（用 eval 取消 `#row127-0-checkbox`），再点弹层最下方“导入”。POST `/webmasters/api/site/AddGSCSites?offsetHour=-6` 返回 `{"VerifiedSites":["https://youandme.pub/"],"UnverifiedSites":[]}`；usersites 确认 `youandme.pub` Owner、`IsVerified:true`、`VerificationMethod:18`、GSCEmail `zfw1989@gmail.com`、First/LastSuccessfullyVerified `2026-12-22T07:05:00.3060406Z`。Bing 网站地图显示：已知网站地图 1、错误 0、警告 0、已发现总 URL 40；`https://youandme.pub/sitemap.xml` 状态 **成功**，上次提交/爬网 2026-12-22。搜索性能页要求 48 小时（约 12/24 15:05 后）再看，暂无收录/展示数据。URL 检查 `https://youandme.pub/` 显示 **已发现但未爬网 / 该 URL 无法在必应上显示**（发现时间 2026-12-15）；“实时 URL”测试 15:08 显示“我们可以获取此 URL 的内容，但无法处理”，HTTP 200、text/html、Vercel、br，HTML 标签页空白；独立 fetch 也未见 noindex/robots（但 head 当前无 `<link rel="canonical">`）。已点“请求编制索引”并成功提交（今日剩余配额 100 URL）：**这只是请求，不等于已收录**；此警告原因未定，48h 后复查 Search Performance / URL Inspection，必要时提交 Bing Webmaster Support。`huashu-chrome__reload` 是重载共享扩展，不是页面刷新；以后用 `navigate({action:"reload"})`。
 
+### 5.7 已设的后续复查提醒（2026-12-22）
+
+用户说“你自己安排好，别误事儿就行”后，已用 DSH `schedule_create` 建了 5 条 active 提醒（`schedule_list` 已核对，target 均为 this_session）：
+
+- 每日 10:45（12/23–12/31，共 9 次）社媒排期与收录监控：`schedule-4b9f7b29-967c-4fdc-945f-94cf66f02563`。确认当天 10:30 Windows 任务是否成功、state/log 和两平台状态；失败只补失败平台，禁止重排已 scheduled 的帖子。
+- 12/23 18:00 GSC 收录复查：`schedule-d4e20d0f-3124-4ddd-8ca8-a0e2ae51e636`。
+- 12/24 15:10 Bing 索引异常复查：`schedule-c622f122-1e15-4729-9e27-1cd80ecac7df`。
+- 12/29 12:00 一周数据复盘与实验选择：`schedule-24b42e09-c6be-48dc-8ae7-81451db2a142`。
+- 2027-01-01 11:00 赛季收尾与续季评估：`schedule-e7010165-3af4-462e-928d-cd36bb446b57`。
+
+这些 DSH 提醒只在 Host 运行时投递；若停机，只补最近一次。真正的每日预约仍由 Windows 任务 `Wokwise Daily Social Scheduler`（每天 10:30）独立执行，DSH 提醒只负责复查/修复；不要把它们当发布器。
+
 ---
 
 ## 6. 交接检查清单（新会话开场可直接执行）
@@ -232,7 +244,7 @@ Get-Content 'social/logs\<today>.log' -Tail 30 -ErrorAction SilentlyContinue
 
 ## 7. 当前已知未完成项 / 后续可选项
 
-1. **上线后的测量与搜索入口**：部署后确认 Vercel Analytics 开始收到真实 page views（浏览器对 `/_vercel/insights/view` 的请求成功）、生产 `/robots.txt` `/sitemap.xml` `/_vercel/insights/script.js` 均 200。连续看约 7 天（至 2026-12-29 左右）的 Pages / Routes / Referrers / Countries / Devices / OS 后再选一个入口或 CTA 实验；Hobby 无 Custom Events、无 UTM 报表，**不能把 page view 当课程完成或来源归因**。Google Search Console 已用 HTML file 验证并成功处理 `https://youandme.pub/sitemap.xml`（40 网页，2026-12-22）；约 1 天后看 GSC 的收录/效果。Bing Webmaster 已通过 GSC 导入验证（Owner），sitemap 成功且已发现 40 URL；但 URL 检查显示“已发现但未爬网 / 该 URL 无法在必应上显示”，实时 URL 测试“能获取内容但无法处理”，已请求编制索引。约 12/24 15:05 后复查 Search Performance / URL Inspection，必要时补 canonical 或提交 Bing Webmaster Support；IndexNow 202 不等于已收录。
+1. **上线后的测量与搜索入口**：部署后确认 Vercel Analytics 开始收到真实 page views（浏览器对 `/_vercel/insights/view` 的请求成功）、生产 `/robots.txt` `/sitemap.xml` `/_vercel/insights/script.js` 均 200。连续看约 7 天（至 2026-12-29 左右）的 Pages / Routes / Referrers / Countries / Devices / OS 后再选一个入口或 CTA 实验；Hobby 无 Custom Events、无 UTM 报表，**不能把 page view 当课程完成或来源归因**。Google Search Console 已用 HTML file 验证并成功处理 `https://youandme.pub/sitemap.xml`（40 网页，2026-12-22）；约 1 天后看 GSC 的收录/效果。Bing Webmaster 已通过 GSC 导入验证（Owner），sitemap 成功且已发现 40 URL；但 URL 检查显示“已发现但未爬网 / 该 URL 无法在必应上显示”，实时 URL 测试“能获取内容但无法处理”，已请求编制索引。约 12/24 15:05 后复查 Search Performance / URL Inspection，必要时补 canonical 或提交 Bing Webmaster Support；IndexNow 202 不等于已收录。**已设 DSH Schedule 提醒（§5.7）：12/23 GSC、12/24 Bing、12/29 数据复盘、12/23–31 每日 10:45 排期核对、2027-01-01 收尾。**
 2. **每日任务运行监控**：每天确认日志 `DONE episode N…`、state 更新、平台实际发布；处理可能的 TikTok/X UI 变更或 VPN/登录失效。
 3. **ep4–9 成片 QA / 渲染**：ep1–9 已自动渲染并预约，ep4–9 尚未做人眼 QA；ep10–16 尚未出片（每日任务会按天渲染，若要提前审核可先 `--stills`）。
 4. **赛季续期**：16 集排完后需要新增 episode + queue（或用户指示换其他内容/平台）。
