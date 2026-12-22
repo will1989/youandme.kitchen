@@ -1,7 +1,7 @@
 # Wokwise 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-22 14:25（Asia/Shanghai）
+> 最近更新：2026-12-22 14:32（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
@@ -19,7 +19,7 @@
 - **本机任务**：Windows Task Scheduler `Wokwise Daily Social Scheduler` 处于 Ready；最近一次自动运行是 2026-12-22 10:30:01，LastTaskResult=1（X 改版导致 ep8 的 X 部分失败），NextRunTime 2026-12-23 10:30:00（会领取 ep10）。已人工补排并修复脚本，下一次成功运行后结果才会刷新为 0。该 10:30 是预约作业的运行时间，不是发帖时间。
 - **项目 Skill**：2026-12-16 安装 `.agents/skills/software-craft-glossary/`（上游 <https://github.com/Learnmore-smart/software-craft-glossary>，commit `c2de6c2`，MIT，435 terms）。`AGENTS.md` 已加入固定流程：用户反馈界面卡顿 / 操作手感怪 / 页面选项太复杂 / 局部报错拖垮全站 / 怀疑测试假通过时，先调用 `software-craft-glossary`，按 `references/wokwise-feedback-playbook.md` 路由选 1–3 个术语，直接改代码并验证，再用大白话说明用了什么做法。
 - **下一轮计划**已用 `node scripts/social/daily.mjs --today=2026-12-22 --plan` 验证：2026-12-25 会领取 **ep10 `home-braised-tofu-golden` → scheduledFor 2026-12-25，render=true**（TikTok 08:00 / X 04:00 待排）。
-- **2026-12-22 增长基础已落地**：Vercel Web Analytics 已启用并接入 `<Analytics />`；`public/robots.txt` 与 40 条 canonical URL 的 `public/sitemap.xml` 已生成；ep10 起社媒文案带 `utm_source`（ep1–9 已预约的线上文案不改）。当前没有代码改动待提交。后续最可能的任务是：连续 7 天看 Vercel Web Analytics，等数据选一个入口/CTA 实验，监控每日排期、审核 ep4–9 视频静帧、补新一季内容。
+- **2026-12-22 增长基础已落地**：Vercel Web Analytics 已启用并接入 `<Analytics />`；`public/robots.txt` 与 40 条 canonical URL 的 `public/sitemap.xml` 已生成；ep10 起社媒文案带 `utm_source`（ep1–9 已预约的线上文案不改）。上线 commit `3d6bc29`，当前没有代码改动待提交。后续最可能的任务是：连续 7 天看 Vercel Web Analytics，等数据选一个入口/CTA 实验，监控每日排期、审核 ep4–9 视频静帧、补新一季内容。
 
 ---
 
@@ -208,6 +208,7 @@
 - **搜索入口**：新增 `src/school/discovery.ts`（`SITE_PATHS` 40 个 trailing-slash 路径 + `renderDiscoveryFiles` 调 `src/seo.ts` 的 renderRobotsTxt / renderSitemapXml）和 `scripts/generate-discovery.mjs`，生成 committed `public/robots.txt`、`public/sitemap.xml`；`pnpm run generate:discovery` 可重建。dev 与两种 static export 都从 public 自动提供。sitemap 含 40 个 `<loc>`（19 菜 + 6 课 + index + cook + pantry + my-kitchen + heritage index + 8 heritage + feedback）。**尚未在 Google Search Console / Bing Webmaster 提交**。
 - **UTM**：`scripts/social/links.mjs` 的 `trackedRecipeUrl(recipe, source)` 产出 `https://youandme.pub/cook/<slug>/?utm_source=x|tiktok`；`xCharacterCount(text)` 按 X 的 t.co 每条链接固定 23 字符计算 280 上限。`scripts/social/author-season.mjs` 已用上述 helper；**16 份本地 episode JSON 的 X/TikTok 链接统一重生成**（canonical recipeUrl 未改）。ep1–9 已在平台预约，平台上的文案仍是旧的无 UTM 链接，state 不改；**首个带 UTM 上线的是 ep10（2026-12-25）**。不要重排 ep1–9。
 - 验证（2026-12-22）：`pnpm run test:app` 27 pass / 0 fail；`pnpm run test:social` 7 pass；`pnpm run test:e2e` 18 pass（约 1.2 分钟，新增 Analytics 挂载 + robots/sitemap 冒烟测试）；`pnpm run typecheck`、`pnpm run lint`、`pnpm run build`、`git diff --check` 均 exit 0（lint 仍是既有 11 warnings / 5 infos）；`build:pages` 和 `build:vercel` 均 Prerendered 40 pages / Exported 41 HTML files，产物含 robots.txt 与 40 个 `<loc>` 的 sitemap。dev 实测 `<Analytics />` 脚本加载，初始和客户端导航各发一次 `[view]` 调试日志。
+- **已上线验证**：`3d6bc29` push 后 GitHub CI / Deploy to GitHub Pages 均 success，Vercel Production 与 GitHub Pages deployment 均 success。Live `https://youandme.pub/robots.txt` 200（151 B）、`/sitemap.xml` 200（3062 B，40 个 `<loc>`）、`/_vercel/insights/script.js` 200。普通 Chrome 里打开首页再点 `/learn` 看到两个 `/_vercel/insights/view` fetch 均 200；随后 Vercel Analytics 显示真实数据（不再是 demo）：Visitors 1、Page Views 2，Pages `/` 1 与 `/learn` 1，United States 100%、Desktop 100%、Windows 100%，Referrers/UTM 无数据。**这是本次验收浏览自己的访问，不能当作自然流量；Google Search Console / Bing Webmaster 仍未提交。**
 
 ---
 
