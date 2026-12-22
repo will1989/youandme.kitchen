@@ -42,7 +42,7 @@ import {
 
 describe('Wokwise data integrity', () => {
   it('ships the promised course and cookbook counts', () => {
-    assert.equal(RECIPES.length, 16)
+    assert.equal(RECIPES.length, 19)
     assert.equal(LESSONS.length, 6)
     assert.equal(TECHNIQUES.length, 11)
     assert.equal(PANTRY.length, 15)
@@ -52,6 +52,22 @@ describe('Wokwise data integrity', () => {
     assert.equal(PANTRY.filter((item) => item.starter).length, 8)
   })
 
+  it('adds the three requested regional classics to the cookbook', () => {
+    const additions = [
+      ['fish-fragrant-pork', '鱼香肉丝', 2],
+      ['kung-pao-chicken', '宫保鸡丁', 2],
+      ['sweet-sour-pork-tenderloin', '糖醋里脊', 3],
+    ] as const
+    for (const [id, chinese, level] of additions) {
+      const recipe = RECIPE_MAP.get(id)
+      assert.ok(recipe, `missing recipe ${id}`)
+      assert.equal(recipe.chinese, chinese)
+      assert.equal(recipe.level, level)
+      assert.equal(recipe.starter, false)
+      assert.equal(recipe.vegetarian, false)
+      assert.ok(recipe.techniques.includes('velvet'))
+    }
+  })
   it('keeps every id unique and reachable through its lookup map', () => {
     for (const [items, map] of [
       [RECIPES, RECIPE_MAP],
@@ -171,7 +187,13 @@ describe('recipe search', () => {
     assert.ok(searchRecipes(RECIPES, 'SICHUAN').some((recipe) => recipe.id === 'mapo-tofu'))
     assert.deepEqual(
       searchRecipes(RECIPES, 'velvet').map((recipe) => recipe.id),
-      ['pepper-pork', 'shrimp-scrambled-eggs'],
+      [
+        'pepper-pork',
+        'shrimp-scrambled-eggs',
+        'fish-fragrant-pork',
+        'kung-pao-chicken',
+        'sweet-sour-pork-tenderloin',
+      ],
     )
   })
 
@@ -190,9 +212,9 @@ describe('cookbook filters and counts', () => {
   })
 
   it('counts all, starter, quick, vegetarian and saved recipes', () => {
-    assert.deepEqual(countRecipes(RECIPES, new Set()), { all: 16, start: 6, quick: 10, vegetarian: 8, saved: 0 })
+    assert.deepEqual(countRecipes(RECIPES, new Set()), { all: 19, start: 6, quick: 10, vegetarian: 8, saved: 0 })
     assert.deepEqual(countRecipes(RECIPES, new Set(['tomato-egg', 'not-a-recipe'])), {
-      all: 16,
+      all: 19,
       start: 6,
       quick: 10,
       vegetarian: 8,
@@ -203,7 +225,7 @@ describe('cookbook filters and counts', () => {
   it('filters by each individual rule', () => {
     const saved = new Set(['mapo-tofu'])
     const options = { query: '', savedIds: saved }
-    assert.equal(listRecipes(RECIPES, { ...options, filter: 'all' }).length, 16)
+    assert.equal(listRecipes(RECIPES, { ...options, filter: 'all' }).length, 19)
     assert.equal(listRecipes(RECIPES, { ...options, filter: 'start' }).length, 6)
     assert.equal(listRecipes(RECIPES, { ...options, filter: 'quick' }).length, 10)
     assert.equal(listRecipes(RECIPES, { ...options, filter: 'vegetarian' }).length, 8)

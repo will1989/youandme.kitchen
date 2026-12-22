@@ -2,7 +2,7 @@
 
 **Chinese cooking, finally made clear.** — 教海外初学者真正理解中餐家常做法，而不只是把菜谱翻译成英文。
 
-Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：先用 6 节短课讲清备料、火候、爆香、酱油、翻炒节奏和味道平衡，再用 16 道家常菜、11 项技法和 15 个食材词条，把“为什么这样做”变成能上手的一餐。另有 **Food as care · The Heritage Kitchen** 文化小专题：8 道日常食养故事，讲食物的来历、做法与餐桌上的人情，不包装成疗法。无账号、无广告、无外部 API，学习进度只存在当前浏览器。
+Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：先用 6 节短课讲清备料、火候、爆香、酱油、翻炒节奏和味道平衡，再用 19 道家常菜、11 项技法和 15 个食材词条，把“为什么这样做”变成能上手的一餐。另有 **Food as care · The Heritage Kitchen** 文化小专题：8 道日常食养故事，讲食物的来历、做法与餐桌上的人情，不包装成疗法。无账号、无广告、无外部 API，学习进度只存在当前浏览器。
 
 完整英文文档见主 [README.md](README.md)。
 
@@ -31,11 +31,11 @@ Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：�
 ## 首版内容
 
 - **6 节课**：Setup / Heat / Aromatics / Soy / Rhythm / Balance，每节约 4–5 分钟，含短测与一道练习菜。
-- **16 道菜谱**：6 道 `Start here`、10 道 ≤20 分钟、8 道素食；每道有英文做法、why it matters、设备、配料、带 cue 的步骤与计时。
+- **19 道菜谱**：6 道 `Start here`、10 道 ≤20 分钟、8 道素食；含鱼香肉丝、宫保鸡丁、糖醋里脊，每道有英文做法、why it matters、设备、配料、带 cue 的步骤与计时。
 - **11 项技法**：mise、heat、aromatics、blanch、velvet、steam、braise、slurry、cold-toss、wok-hei、balance。
 - **15 个食材词条**：8 个入门款 + 7 个进阶款，含替代、过敏原和木耳食品安全说明。
 - 所有图标和首页炒锅插画为本地 SVG；不加载外部字体或图片。
-- **The Heritage Kitchen · Food as care**：8 道独立专题食谱——山药莲子粥、陈皮红豆沙、姜枣茶、银耳雪梨羹、黑芝麻糊、小米南瓜粥、四神汤、绿豆百合汤；每道包含文化故事、Reality check、步骤、提示与厨房安全说明。专题不改变 cookbook 的 16 道计数，也不写入课程或做菜进度。
+- **The Heritage Kitchen · Food as care**：8 道独立专题食谱——山药莲子粥、陈皮红豆沙、姜枣茶、银耳雪梨羹、黑芝麻糊、小米南瓜粥、四神汤、绿豆百合汤；每道包含文化故事、Reality check、步骤、提示与厨房安全说明。专题不改变 cookbook 的 19 道计数，也不写入课程或做菜进度。
 
 ### 数据与隐私
 
@@ -86,7 +86,7 @@ pnpm run build:pages  # GitHub Pages 静态预渲染 → dist-pages/client/
 
 - Vercel 项目 **wokwise** 已关联 GitHub 仓库 `will1989/youandme.kitchen`：推送到 `main` 自动触发生产部署，其他分支生成预览部署。
 - 生产地址：<https://youandme.pub/>（备用 <https://wokwise-will1989.vercel.app/> 与 <https://wokwise-flax.vercel.app/>）。Vercel 使用根路径：`vercel.json` 指定 `pnpm run build:vercel`、输出目录 `dist-pages/client`、`trailingSlash: true`；`scripts/build-vercel.mjs` 强制 `WOKWISE_BASE_PATH=/`，不会带入 GitHub Pages 的 `/youandme.kitchen/` 前缀。
-- 37 个路由各自输出预渲染 HTML，另有品牌化 `404.html`；**不使用把所有路径 rewrite 到 `/index.html` 的 SPA 写法**，以免破坏深链刷新和搜索收录。
+- 40 个路由各自输出预渲染 HTML，另有品牌化 `404.html`；**不使用把所有路径 rewrite 到 `/index.html` 的 SPA 写法**，以免破坏深链刷新和搜索收录。
 - **自定义域名：** <https://youandme.pub/> 已在 Vercel 上线并启用 HTTPS，<https://www.youandme.pub/> 以 308 重定向到根域。阿里云解析配置的是 Vercel 推荐的记录：`A @ 216.198.79.1`、`A @ 64.29.17.1`、`CNAME www → abcb33405b7b4622.vercel-dns-017.com`；`www` 也已加入 Vercel 项目并设置为跳转到根域。Vercel 显示根域为 A 记录配置、`www` 为 CNAME 配置（`misconfigured: false`）。新注册域名在完成实名认证前可能处于 `clientHold`；注册局发布 NS 委派后，Vercel 才能验证域名并签发 HTTPS 证书。
 - 本地也可以用 `pnpm run build:vercel` 验证根路径静态构建；GitHub Pages 仍用 `node scripts/build-pages.mjs` 默认的项目路径。
 
@@ -94,7 +94,7 @@ pnpm run build:pages  # GitHub Pages 静态预渲染 → dist-pages/client/
 
 - 项目页：<https://will1989.github.io/youandme.kitchen/>；目前**未绑定自定义域名**。
 - [`.github/workflows/pages.yml`](.github/workflows/pages.yml) 在每次推送到 `main` 或手动触发时构建、上传并部署 `dist-pages/client/`。
-- `pnpm run build:pages` 预渲染 37 个路由（首页、learn、cook、pantry、my-kitchen、feedback、6 节课、16 道菜，加上 `/heritage/` 专题页与 8 篇故事），生成品牌化 `404.html` 兜底页和 `.nojekyll`。它把 `WOKWISE_BASE_PATH` 传给 Vite 与 TanStack Router；本地默认 `/youandme.kitchen/`，CI 使用 `actions/configure-pages` 的 `base_path` 输出，因此同一套代码可在项目子路径或自定义域名根路径运行。根路径模式已在本地用 `WOKWISE_BASE_PATH=/` 验证。
+- `pnpm run build:pages` 预渲染 40 个路由（首页、learn、cook、pantry、my-kitchen、feedback、6 节课、19 道菜，加上 `/heritage/` 专题页与 8 篇故事），生成品牌化 `404.html` 兜底页和 `.nojekyll`。它把 `WOKWISE_BASE_PATH` 传给 Vite 与 TanStack Router；本地默认 `/youandme.kitchen/`，CI 使用 `actions/configure-pages` 的 `base_path` 输出，因此同一套代码可在项目子路径或自定义域名根路径运行。根路径模式已在本地用 `WOKWISE_BASE_PATH=/` 验证。
 - 这个 GitHub Pages 镜像**未绑定自定义域名**；对外自定义域名由 Vercel 提供。以后若 Pages 也要用自定义域名，可在仓库 **Settings → Pages → Custom domain** 添加域名并按 GitHub 提示配置 DNS，等验证后开启 **Enforce HTTPS**，再重跑 `Deploy to GitHub Pages` workflow；届时 `scripts/build-pages.mjs` 会自动把 base 规范化为 `/`。
 
 ### 每日短视频自动化（本地）
@@ -117,9 +117,9 @@ node scripts/social/daily.mjs --today=2026-12-16 --plan
 ```sh
 pnpm run lint         # Biome
 pnpm run typecheck    # 生成路由 + tsc --noEmit
-pnpm run test:app     # 24 个 Node 逻辑测试
+pnpm run test:app     # 25 个 Node 逻辑测试
 pnpm run test:social  # 6 个短视频队列、文案长度和排期状态检查
-pnpm run test:e2e     # 16 个 Playwright 端到端测试
+pnpm run test:e2e     # 17 个 Playwright 端到端测试
 pnpm test             # build → typecheck → test:app → test:e2e
 pnpm run build:pages  # GitHub Pages workflow 使用的静态导出
 ```

@@ -1,24 +1,25 @@
 # Wokwise 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-22 11:28（Asia/Shanghai）
+> 最近更新：2026-12-22 13:45（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
 
 - **产品**：Wokwise — 面向外国人的英文优先、本地优先中餐互动课。slogan：**Chinese cooking, finally made clear.**
 - **工作区**：`E:\Font-End-Projects\Github-Projects\will.iam`（Windows）
-- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（交接文档提交的父提交/功能基线 = `c2e1255326a4164629635cdd945c425ee514aaf9` `feat: add daily recipe films and native social scheduling`；再往前 `a36f009` 是反馈入口）。
+- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（本轮增菜交接文档提交的父提交 = `86d41f89f707d635c4f783422bd14ca1e426990e` `fix: adapt X scheduling to inline composer`；更早的功能基线 `c2e1255326a4164629635cdd945c425ee514aaf9` `feat: add daily recipe films and native social scheduling`）。
 - **线上**：<https://youandme.pub/>（Vercel，主域）；<https://will1989.github.io/youandme.kitchen/>（GitHub Pages 镜像，带子路径）。
 - **仓库**：<https://github.com/will1989/youandme.kitchen>（public）。`gh` 已登录 `will1989`，有 `repo`、`workflow` 权限。
 - **当前完成的三条线**：
-  1. Wokwise 产品本体：6 节课、16 道菜、11 个技法、15 个食材、8 篇 Heritage 专题、My Kitchen、cook-along 计时。
+  1. Wokwise 产品本体：6 节课、19 道菜、11 个技法、15 个食材、8 篇 Heritage 专题、My Kitchen、cook-along 计时。
   2. 反馈入口：<https://youandme.pub/feedback/> 已上线；3 个 GitHub Issue 表单 + 免账号邮件入口；菜谱/Heritage 页有上下文反馈链接。
   3. 每日短视频自动化：16 集英文竖屏短片脚本、渲染器、TikTok/X 原生排期适配器、Windows 计划任务全部已做并提交。
+- **2026-12-22 增菜**：在 `src/school/recipes.ts` 的 fish-fragrant-eggplant 后、braised-pork-belly 前新增 `fish-fragrant-pork`（鱼香肉丝，L2，30 min）、`kung-pao-chicken`（宫保鸡丁，L2，25 min）、`sweet-sour-pork-tenderloin`（糖醋里脊，L3，50 min，Weekend fry）。三道均非 starter、非素食，复用既有 11 技法/15 食材，没有新增技法或食材 ID；cookbook 从 16 增至 19，逻辑测试 25 个。
 - **本机任务**：Windows Task Scheduler `Wokwise Daily Social Scheduler` 处于 Ready；最近一次自动运行是 2026-12-22 10:30:01，LastTaskResult=1（X 改版导致 ep8 的 X 部分失败），NextRunTime 2026-12-23 10:30:00（会领取 ep10）。已人工补排并修复脚本，下一次成功运行后结果才会刷新为 0。该 10:30 是预约作业的运行时间，不是发帖时间。
 - **项目 Skill**：2026-12-16 安装 `.agents/skills/software-craft-glossary/`（上游 <https://github.com/Learnmore-smart/software-craft-glossary>，commit `c2de6c2`，MIT，435 terms）。`AGENTS.md` 已加入固定流程：用户反馈界面卡顿 / 操作手感怪 / 页面选项太复杂 / 局部报错拖垮全站 / 怀疑测试假通过时，先调用 `software-craft-glossary`，按 `references/wokwise-feedback-playbook.md` 路由选 1–3 个术语，直接改代码并验证，再用大白话说明用了什么做法。
 - **下一轮计划**已用 `node scripts/social/daily.mjs --today=2026-12-22 --plan` 验证：2026-12-25 会领取 **ep10 `home-braised-tofu-golden` → scheduledFor 2026-12-25，render=true**（TikTok 08:00 / X 04:00 待排）。
-- **当前没有代码改动待提交**（2026-12-22 已提交 X 新内联排期适配与 ep6–9 账本）。后续最可能的任务是：监控每日排期、审核尚未看过的 ep4–9 视频静帧、补新一季内容、或按用户新需求迭代产品。
+- **当前没有代码改动待提交**（2026-12-22 已提交 X 新内联排期适配与 ep6–9 账本，以及新增的鱼香肉丝、宫保鸡丁、糖醋里脊）。后续最可能的任务是：监控每日排期、审核尚未看过的 ep4–9 视频静帧、补新一季内容、或按用户新需求迭代产品。
 
 ---
 
@@ -46,16 +47,16 @@
   ```sh
   pnpm run lint          # Biome；social runtime 有 warning/info 但 exit 0
   pnpm run typecheck     # 生成路由 + tsc --noEmit
-  pnpm run test:app      # 24 个 Node 逻辑测试
+  pnpm run test:app      # 25 个 Node 逻辑测试
   pnpm run test:social   # 6 个短视频队列/文案/排期状态测试
-  pnpm run test:e2e      # 16 个 Playwright（Chrome，约 60s）
+  pnpm run test:e2e      # 17 个 Playwright（Chrome，约 60s）
   pnpm test              # build → typecheck → test:app → test:social → test:e2e
   pnpm run build:pages   # GitHub Pages 静态导出
   ```
 
   - 完整 `pnpm test` 需要几分钟；执行 Playwright 前会等开发服务器，别重复起 dev（端口 5174）。
   - `pnpm run typecheck` 可能改写 `src/routeTree.gen.ts`（移除末尾类型声明）；跑完可 `git checkout -- src/routeTree.gen.ts`。当前工作区已还原干净。
-  - 测试数据在 `tests/school/`（24） + `tests/social/automation.test.mjs`（6） + `tests/e2e/wokwise.spec.ts`（16）。
+  - 测试数据在 `tests/school/`（25） + `tests/social/automation.test.mjs`（6） + `tests/e2e/wokwise.spec.ts`（17）。
 - **Git 推送坑**：普通 `git push` 当前常报 `Recv failure: Connection was reset`；`gh api` 正常。上次 c2e1255 是用 **GitHub Git Data API**（`gh api … git/blobs` → `git/trees` → `git/commits` → `PATCH git/refs/heads/main`）发布的，随后本地重建/对齐对象并把 `refs/remotes/origin/main` 指到远端 commit，所以 `git status -sb` 为 `## main...origin/main` 干净。
   - 以后先尝试：`$env:GIT_CONFIG_GLOBAL='NUL'; $env:GIT_CONFIG_SYSTEM='NUL'; git -c credential.helper= -c "credential.helper=!gh auth git-credential" push origin main`。
   - 若仍网络重置：可重试或走 GitHub API。Git Data 创建 commit 时日期要 RFC3339（如 `+08:00`）；GitHub 会把原始 commit 规范为 UTC 且消息无尾换行，SHA 可能变化；要同步本地需要把 API 返回对象 hash-object -w 后 update-ref，别直接 force push。
@@ -65,12 +66,12 @@
 
 ## 3. 产品结构、关键文件、已完成功能
 
-### 路由（生产 37 个预渲染页面，无 SPA catch-all）
-`/`、`/learn`、`/learn/$lessonId`（6 节）、`/cook`、`/cook/$recipeId`（16 道）、`/pantry`、`/my-kitchen`、`/heritage`、`/heritage/$heritageId`（8 篇）、`/feedback`。另有品牌化 404。`src/routeTree.gen.ts` 自动生成。
+### 路由（生产 40 个预渲染页面，无 SPA catch-all）
+`/`、`/learn`、`/learn/$lessonId`（6 节）、`/cook`、`/cook/$recipeId`（19 道）、`/pantry`、`/my-kitchen`、`/heritage`、`/heritage/$heritageId`（8 篇）、`/feedback`。另有品牌化 404。`src/routeTree.gen.ts` 自动生成。
 
 ### 目录/职责
 - `src/school/`：
-  - 数据/逻辑：`types.ts`, `recipes.ts`(16), `lessons.ts`(6), `guides.ts`(11 技法/15 食材), `heritage.ts`(8), `logic.ts`, `store.ts`, `feedback.ts`, `share.ts`。
+  - 数据/逻辑：`types.ts`, `recipes.ts`(19), `lessons.ts`(6), `guides.ts`(11 技法/15 食材), `heritage.ts`(8), `logic.ts`, `store.ts`, `feedback.ts`, `share.ts`。
   - 页面组件：`HomePage.tsx`, `LearnPage.tsx`, `LessonPage.tsx`, `CookPage.tsx`, `RecipePage.tsx`, `PantryPage.tsx`, `MyKitchenPage.tsx`, `HeritagePage.tsx`, `HeritageRecipePage.tsx`, `FeedbackPage.tsx`, `components.tsx`, `icons.tsx`, `illustrations.tsx`。
 - `src/routes/`：TanStack Start 文件路由；`__root.tsx` 管 SSR head、hydrate progress、`html[data-hydrated=true]`、页脚。
 - `src/style.css`：唯一大样式文件（各页面、暗色、移动、动效、feedback、social 独立 CSS 不在这里）。
@@ -92,6 +93,7 @@
 
 ### 测试/视觉状态
 - 上次完整 `pnpm test`（2026-12-16 基线）：**24 + 4 + 16 全 pass**，lint 仅 11 warning + 5 info（无 error），typecheck pass。2026-12-18 排期改动后 `pnpm run test:social` **5 pass**，lint 无 error。2026-12-22 X 新内联排期适配后 `pnpm run test:social` **6 pass**、`pnpm run typecheck` exit 0、`pnpm run lint` exit 0（仍是 11 warnings / 5 infos；typecheck 后又还原 `src/routeTree.gen.ts` 的自动改写）。
+- 2026-12-22 增菜验证：`pnpm run test:app` **25 pass / 0 fail**；`pnpm run test:e2e` **17 pass**（约 1.5 分钟，新增三菜搜索→打开→完整步骤的 E2E，其余既有测试也通过）；`pnpm run build:pages` **Prerendered 40 pages / Exported 41 HTML files**（含 404），三条新菜路由均已生成；`pnpm run typecheck`、`pnpm run lint`、`git diff --check` 均 exit 0（lint 仍是既有 11 warnings / 5 infos）。typecheck 后已还原 `src/routeTree.gen.ts` 的自动改写。
 - ep1–9 已有 `social/out/<slug>/final.mp4` 并被平台原生预约（仅 ep1 已人工确认上线）；ep10–16 仍只有 JSON。ep4–9 尚未做人眼逐集静帧 QA。产品截图和视频截图在临时目录不入库；`social/out/` 与 `social/logs/` 已 gitignore。
 - 此前遗留的无害事项：`workerd` 限制仍存在；多语言未做（有意）；save/unsave/reset 无 undo toast；`social/video-runtime.js` 还有 lint warnings 不影响 exit 0。
 
