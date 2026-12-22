@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
+import { SITE_PATHS, renderDiscoveryFiles } from '../../src/school/discovery.ts'
 import {
   LESSONS,
   LESSON_MAP,
@@ -377,5 +379,29 @@ describe('Feedback routes', () => {
     const generic = new URL(emailFeedbackUrl())
     assert.equal(generic.searchParams.get('subject'), 'Wokwise feedback')
     assert.doesNotMatch(generic.searchParams.get('body') ?? '', /Recipe:|Page:/)
+  })
+})
+
+describe('Search discovery files', () => {
+  it('lists every canonical page once and matches the committed sitemap', () => {
+    const sitemap = renderDiscoveryFiles()['sitemap.xml']
+    assert.equal(SITE_PATHS.length, 40)
+    assert.equal(new Set(SITE_PATHS).size, SITE_PATHS.length)
+    for (const path of SITE_PATHS) {
+      assert.ok(path.startsWith('/') && path.endsWith('/'), path)
+      assert.ok(sitemap.includes(`<loc>https://youandme.pub${path}</loc>`), path)
+    }
+    assert.equal((sitemap.match(/<url>/g) ?? []).length, SITE_PATHS.length)
+    assert.match(sitemap, /<loc>https:\/\/youandme\.pub\/cook\/fish-fragrant-pork\/<\/loc>/)
+    assert.equal(readFileSync(new URL('../../public/sitemap.xml', import.meta.url), 'utf8'), sitemap)
+  })
+
+  it('allows crawlers and points at the canonical sitemap', () => {
+    const robots = renderDiscoveryFiles()['robots.txt']
+    assert.match(robots, /^User-agent: \*$/m)
+    assert.match(robots, /^Allow: \/$/m)
+    assert.doesNotMatch(robots, /^Disallow: \/$/m)
+    assert.match(robots, /^Sitemap: https:\/\/youandme\.pub\/sitemap\.xml$/m)
+    assert.equal(readFileSync(new URL('../../public/robots.txt', import.meta.url), 'utf8'), robots)
   })
 })

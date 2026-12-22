@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /starter-owner
+Disallow: /owner/directory
+
+Sitemap: https://youandme.pub/sitemap.xml

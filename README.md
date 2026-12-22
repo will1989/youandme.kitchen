@@ -4,7 +4,7 @@
 
 Wokwise is a calm, local-first introduction to Chinese home cooking, written for curious cooks abroad. It teaches the moves behind the meal first, then turns those moves into dinner: six short lessons, nineteen everyday dishes, eleven repeatable techniques, and a practical pantry you can actually shop for. A separate **Food as care** collection adds eight stories from the Chinese kitchen about everyday food traditions and the ways people care for one another around the table.
 
-No account, no ads, no external APIs. Progress stays in this browser.
+No account, no ads, no cookies. Progress stays in this browser; production uses cookieless, aggregate page views to improve Wokwise.
 
 **Live on Vercel:** <https://youandme.pub/> (also <https://wokwise-will1989.vercel.app/>) · **GitHub Pages mirror:** <https://will1989.github.io/youandme.kitchen/>
 
@@ -38,7 +38,7 @@ Everything is responsive and works in light or dark mode. On a narrow phone scre
 
 - Progress is stored only in `localStorage` under the key `wokwise:v1`: completed lessons, cooked dishes, and saved dishes.
 - The ingredient checklist and quiz answers are in-page session state, not saved between visits.
-- There is no backend, account, payment, analytics, or third-party API. External network access is not needed to use the app. Optional outbound links cover the UNESCO source, the National Health Commission and Centre for Food Safety references, and the feedback routes (GitHub issues or a pre-filled email draft). Nothing is submitted until you choose to send it.
+- There is no account, payment, or product backend API. Lessons and recipes do not depend on an external API. The production site adds **Vercel Web Analytics** for cookieless, aggregate page views only: no cookies, no personal profile, no cross-site tracking, and no advertising pixels. Vercel derives a daily visitor count from the request; it resets daily and is not linked across sites. Local development runs the analytics SDK in debug mode and sends no analytics requests. Optional outbound links cover the UNESCO source, the National Health Commission and Centre for Food Safety references, and the feedback routes (GitHub issues or a pre-filled email draft). Nothing is submitted until you choose to send it.
 
 ### A note on UNESCO's recognition
 
@@ -74,7 +74,7 @@ The product decision for this version is **web first**. The same responsive web 
 
 These are deliberately kept outside the first version so that the learning experience stays focused, local, and trustworthy:
 
-1. **Sharing** — later, optional one-click sharing to TikTok, X, or Instagram, subject to each platform's current sharing APIs and policies. No tracking pixels or auto-posting in v1.
+1. **Sharing** — later, optional one-click sharing to TikTok, X, or Instagram, subject to each platform's current sharing APIs and policies. No in-app third-party SDKs or advertising pixels in v1; the separate local video scheduler is described under Daily social videos.
 2. **Ingredient and cookware discovery** — later, clearly labelled links to shops for ingredients and tools. Affiliate relationships would be disclosed, and links would never change a lesson's recommendation without that label.
 3. **Advertising** — only after there is validated usage. Ads would be clearly marked and would not break the current local-only privacy promise.
 4. **Vertical marketplace** — much later, if the community and the learning experience validate demand. V1 contains no cart, checkout, or payments.
@@ -103,6 +103,12 @@ On this Windows machine the `workerd` child process could not create its cache d
 - **Custom domain:** <https://youandme.pub/> is live on Vercel with HTTPS, and <https://www.youandme.pub/> redirects to the apex with a 308. Its Aliyun DNS records are `A @ 216.198.79.1`, `A @ 64.29.17.1`, and `CNAME www → abcb33405b7b4622.vercel-dns-017.com` (the values recommended by Vercel); `www` is also attached to the Vercel project as a redirect to the apex. Vercel reports the apex as configured by A records and the `www` host as configured by CNAME (`misconfigured: false`). A newly registered domain at a Chinese registrar may first stay on `clientHold` until real-name verification is completed; once the registry publishes its NS delegation, Vercel can verify the domain and issue the HTTPS certificate.
 - `pnpm run build:vercel` builds the same static export locally with root paths; `node scripts/build-pages.mjs` remains the GitHub Pages default-basename builder.
 
+### Measurement and search discovery
+
+- **Vercel Web Analytics** is enabled on the production project. `<Analytics />` in `src/routes/__root.tsx` sends a page view on first load and on client-side route changes. It is cookieless and aggregate; the Hobby plan includes 50,000 events per month and 30 days of history, with no Custom Events and no UTM reporting. Only page views, top pages and referrers, countries, devices, browsers, and OS are available. Lesson completion changes local state without changing the route, so it is **not** a page-view conversion and is not measured by this plan.
+- **Search discovery files**: `pnpm run generate:discovery` rebuilds the committed `public/robots.txt` and `public/sitemap.xml` from the lesson, recipe, and heritage data. The sitemap lists all 40 canonical, trailing-slash URLs; both files are served in development and copied to `dist-pages/client/` on every build. Regenerate them whenever public routes or data change.
+- **Campaign attribution**: the social episode copy (not in-app links) tags recipe links with `utm_source=x` or `utm_source=tiktok`. The tags start with episode 10 scheduled for 2026-12-25; episodes 1–9 were already scheduled before this change, so their platform posts keep their original untagged links (the local episode JSON is regenerated uniformly). `xCharacterCount()` models X's fixed 23-character t.co link weight when checking the 280-character limit. These UTM links are ready for later attribution work, but Hobby's dashboard does not expose UTM reports, so do not claim source attribution from it.
+
 ### GitHub Pages deployment
 
 - **Project site:** <https://will1989.github.io/youandme.kitchen/>
@@ -125,18 +131,19 @@ node scripts/social/daily.mjs --today=2026-12-16 --plan   # inspect a specific d
 - Rendering uses the installed `ffmpeg`, the local Windows `Microsoft Zira Desktop` voice, and Playwright's Chromium. Results go to `social/out/<slug>/final.mp4` with `captions.srt` and `meta.json`; these large generated files and run logs are gitignored. The source of truth for what was already scheduled is [`social/state.json`](social/state.json).
 - Publishing drives **TikTok Studio** and **X** natively through `huashu-chrome` and the signed-in local Edge profile. No platform passwords, cookies or API keys are stored in this repository. The current workflow expects the US VPN for TikTok Studio and the installed `huashu-chrome` browser extension; the helper code is in [`scripts/social/`](scripts/social/).
 - One daily run claims the next unscheduled (or partially scheduled) episode and — from 2026-12-18 — books TikTok at **08:00** and X at **04:00**, Asia/Shanghai time; episodes 1–4 keep their original 10:10/10:15 slots. In winter these new times fall on the previous US day at 19:00 ET / 16:00 PT (TikTok) and 15:00 ET / 12:00 PT (X); after US daylight saving, the same Beijing times are one hour later in US local time. The date in `scheduledFor` is always the Asia/Shanghai date. See [`HANDOFF.md`](HANDOFF.md) §5.4 for the sources behind the choice. After each platform succeeds its state is persisted, so a retry skips what is already booked instead of posting it twice. Failures are logged to `social/logs/YYYY-MM-DD.log` and the same run can be retried safely. Native platform UI changes can require selector updates, and the queue ends after episode 16 until new films are added.
-- On this Windows account the Task Scheduler task **Wokwise Daily Social Scheduler** runs `node scripts/social/daily.mjs` every day at **10:30** local time (China Standard Time) while the user is signed in. It needs the computer awake, online, Edge signed in to both accounts, and the US VPN active. Episodes 1–5 are booked through 20 December 2026; later runs add the following episodes one day ahead in the remaining queue. The 10:30 trigger is only the booking job's run time, not the publication time.
+- On this Windows account the Task Scheduler task **Wokwise Daily Social Scheduler** runs `node scripts/social/daily.mjs` every day at **10:30** local time (China Standard Time) while the user is signed in. It needs the computer awake, online, Edge signed in to both accounts, and the US VPN active. Episodes 1–9 are booked through 24 December 2026; later runs add the following episodes one day ahead in the remaining queue. The 10:30 trigger is only the booking job's run time, not the publication time.
 
 ### Checks
 
 ```sh
 pnpm run lint         # Biome check
 pnpm run typecheck    # generate routes + tsc --noEmit
-pnpm run test:app     # 25 Node logic tests (data, search, filters, progress, timers, heritage, feedback links)
-pnpm run test:social  # 6 automated checks for the social video queue, copy limits and schedule state
-pnpm run test:e2e     # 17 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, heritage, feedback, mobile, dark)
+pnpm run test:app     # 27 Node logic tests (data, search, filters, progress, timers, heritage, discovery, feedback)
+pnpm run test:social  # 7 automated checks for the social video queue, copy limits and schedule state
+pnpm run test:e2e     # 18 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, heritage, analytics, mobile, dark)
 pnpm test             # build → typecheck → test:app → test:e2e
 pnpm run build:pages  # static export used by the GitHub Pages workflow
+pnpm run generate:discovery # regenerate public/robots.txt and public/sitemap.xml from route data
 ```
 
 ### Stack and structure

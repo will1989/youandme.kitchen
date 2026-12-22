@@ -207,7 +207,10 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="wrap footer-base">
-        <p>No account. No tracking. No ads. Your progress stays in this browser.</p>
+        <p>
+          No account. No ads. No cookies. Your progress stays in this browser. We use cookieless,
+          aggregate page views to improve Wokwise.
+        </p>
         <p className="footer-credit">
           An independent learning project · Built on the a7S Builder open source kit
         </p>

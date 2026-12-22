@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { trackedRecipeUrl, xCharacterCount } from './links.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const EPISODE_DIR = path.join(ROOT, 'social', 'episodes');
@@ -65,6 +66,8 @@ function build(plan) {
   const { n, recipe, slug, name, emoji, minutes, level, vegetarian, hook, steps, outro } = plan;
   if (steps.length !== 3) throw new Error(`${slug}: expected exactly three steps`);
   const url = `https://youandme.pub/cook/${recipe}`;
+  const xUrl = trackedRecipeUrl(recipe, 'x');
+  const tiktokUrl = trackedRecipeUrl(recipe, 'tiktok');
   const diet = plan.diet ?? (vegetarian ? 'Vegetarian' : 'Contains meat');
   const accents = ['gold', 'tomato', 'jade'];
   const hookAccent = ['warm', 'jade', 'gold', 'tomato'][(n - 1) % 4];
@@ -113,8 +116,8 @@ function build(plan) {
     recipe,
     recipeUrl: url,
     posts: {
-      x: `${hook.xLead} ${emoji}${plan.xEmoji ?? ''}\n\nFull free recipe + cook-along: ${url}\n\n#ChineseCooking #HomeCooking #${plan.hashtag}`,
-      tiktok: `${hook.tiktokLead} ${emoji} Full free recipe at youandme.pub #ChineseCooking #${plan.hashtag} #HomeCooking #CookingTips`,
+      x: `${hook.xLead} ${emoji}${plan.xEmoji ?? ''}\n\nFull free recipe + cook-along: ${xUrl}\n\n#ChineseCooking #HomeCooking #${plan.hashtag}`,
+      tiktok: `${hook.tiktokLead} ${emoji} Full free recipe: ${tiktokUrl} #ChineseCooking #${plan.hashtag} #HomeCooking #CookingTips`,
     },
     scenes: [
       scene('hook', 'hook', hookAccent, {
@@ -574,7 +577,7 @@ const plans = [
 fs.mkdirSync(EPISODE_DIR, { recursive: true });
 for (const plan of plans) {
   const episode = build(plan);
-  if (episode.posts.x.length > 280) throw new Error(`X post for ${episode.slug} is ${episode.posts.x.length} chars (max 280)`);
+  if (xCharacterCount(episode.posts.x) > 280) throw new Error(`X post for ${episode.slug} is ${xCharacterCount(episode.posts.x)} weighted chars (max 280)`);
   if (episode.posts.tiktok.length > 2200) throw new Error(`TikTok caption for ${episode.slug} is too long`);
   const filename = path.join(EPISODE_DIR, `${String(plan.n).padStart(3, '0')}-${plan.recipe}.json`);
   if (fs.existsSync(filename) && !force) {

@@ -1,4 +1,5 @@
 import { HeadContent, Link, Scripts, createRootRoute } from '@tanstack/react-router'
+import { Analytics } from '@vercel/analytics/react'
 import { type ReactNode, useEffect } from 'react'
 import { SiteFooter, SiteHeader } from '../school/components'
 import { LESSONS, RECIPES, TECHNIQUES } from '../school/data'
@@ -45,6 +46,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         <SiteHeader />
         {children}
         <SiteFooter />
+        <Analytics />
         <Scripts />
       </body>
     </html>

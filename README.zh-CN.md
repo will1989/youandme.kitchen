@@ -2,7 +2,7 @@
 
 **Chinese cooking, finally made clear.** — 教海外初学者真正理解中餐家常做法，而不只是把菜谱翻译成英文。
 
-Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：先用 6 节短课讲清备料、火候、爆香、酱油、翻炒节奏和味道平衡，再用 19 道家常菜、11 项技法和 15 个食材词条，把“为什么这样做”变成能上手的一餐。另有 **Food as care · The Heritage Kitchen** 文化小专题：8 道日常食养故事，讲食物的来历、做法与餐桌上的人情，不包装成疗法。无账号、无广告、无外部 API，学习进度只存在当前浏览器。
+Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：先用 6 节短课讲清备料、火候、爆香、酱油、翻炒节奏和味道平衡，再用 19 道家常菜、11 项技法和 15 个食材词条，把“为什么这样做”变成能上手的一餐。另有 **Food as care · The Heritage Kitchen** 文化小专题：8 道日常食养故事，讲食物的来历、做法与餐桌上的人情，不包装成疗法。无账号、无广告；学习进度只存在当前浏览器。生产站只使用无 Cookie 的聚合页面浏览统计（Vercel Web Analytics）来改进 Wokwise。
 
 完整英文文档见主 [README.md](README.md)。
 
@@ -40,7 +40,7 @@ Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：�
 ### 数据与隐私
 
 - 学习进度、已做菜与收藏保存在 `localStorage`，键为 `wokwise:v1`；备料勾选和小测选项只在当前页面会话中，不持久化。
-- 无账号、支付、后端接口或统计脚本。可选外部链接包括 UNESCO 来源、国家卫健委和香港食物安全中心资料，以及反馈入口（GitHub Issue 或预填邮箱草稿）；只有你主动发送时才会提交内容。
+- 无账号、支付或产品后端接口；课程与菜谱内容不依赖第三方 API。生产站只接入 **Vercel Web Analytics** 做无 Cookie 的聚合页面浏览统计：不写 Cookie、不建个人画像、不跨站追踪、没有广告像素。Vercel 根据请求生成当天有效的访客计数（每日重置，不跨站关联）；本地开发时 SDK 只输出调试日志，不发统计请求。可选外部链接包括 UNESCO 来源、国家卫健委和香港食物安全中心资料，以及反馈入口（GitHub Issue 或预填邮箱草稿）；只有你主动发送时才会提交内容。
 
 ### UNESCO 背景与独立声明
 
@@ -63,7 +63,7 @@ Food as care 讲的是日常饮食传统，不是医疗方案。页面中的气�
 
 ### 路线图（后续想法，不在 v1）
 
-1. **分享**：后续可选分享到 TikTok / X / Instagram，遵守各平台当前分享接口与政策；v1 不接入平台 SDK、不埋点、不自动发帖。
+1. **分享**：后续可选分享到 TikTok / X / Instagram，遵守各平台当前分享接口与政策；v1 应用内不接入平台 SDK，不放广告追踪像素。站外每日短视频排期是单独的本机自动化，见下文。
 2. **食材 / 炊具导购**：后续可加清晰标注的购买链接；如有联盟关系会明示，不因佣金改变教学推荐。
 3. **广告**：等有真实使用与验证后再考虑；会明确标识，不破坏本地优先与隐私承诺。
 4. **垂直商城**：更后期、在需求被验证后考虑；v1 没有购物车或支付。
@@ -90,6 +90,12 @@ pnpm run build:pages  # GitHub Pages 静态预渲染 → dist-pages/client/
 - **自定义域名：** <https://youandme.pub/> 已在 Vercel 上线并启用 HTTPS，<https://www.youandme.pub/> 以 308 重定向到根域。阿里云解析配置的是 Vercel 推荐的记录：`A @ 216.198.79.1`、`A @ 64.29.17.1`、`CNAME www → abcb33405b7b4622.vercel-dns-017.com`；`www` 也已加入 Vercel 项目并设置为跳转到根域。Vercel 显示根域为 A 记录配置、`www` 为 CNAME 配置（`misconfigured: false`）。新注册域名在完成实名认证前可能处于 `clientHold`；注册局发布 NS 委派后，Vercel 才能验证域名并签发 HTTPS 证书。
 - 本地也可以用 `pnpm run build:vercel` 验证根路径静态构建；GitHub Pages 仍用 `node scripts/build-pages.mjs` 默认的项目路径。
 
+### 流量统计与搜索发现
+
+- 生产项目已启用 **Vercel Web Analytics**。`src/routes/__root.tsx` 中的 `<Analytics />` 在首屏加载和客户端路由切换时各记一次页面浏览。它是无 Cookie 的聚合统计；Hobby 套餐含每月 50,000 次事件与 30 天历史，**不支持 Custom Events 或 UTM 报表**，看板只有页面浏览、热门页面/来源、国家、设备、浏览器、操作系统等。完成课时只改本地状态、不换路由，所以不能把页面浏览当作课程完成转化。
+- **搜索入口**：`pnpm run generate:discovery` 根据课程、菜谱与 Heritage 数据重写已提交的 `public/robots.txt` 和 `public/sitemap.xml`。sitemap 列出全部 40 个带尾斜线的规范 URL；两个文件在开发服务器可直接访问，也会随静态构建复制到 `dist-pages/client/`。公开路由或数据变动后需重新生成。
+- **来源标记**：社媒文案（不是站内链接）给菜谱链接加 `utm_source=x` 或 `utm_source=tiktok`；从 2026-12-25 的 ep10 起生效；已预约的 ep1–9 平台文案仍保留旧的未标记链接，本地 episode JSON 则统一重生成。`xCharacterCount()` 按 X 对 t.co 链接固定计 23 字符来检查 280 字符限制。这些 UTM 链接为后续来源分析做准备；Hobby 看板不提供 UTM 报表，不能把当前数据当作来源归因。
+
 ### GitHub Pages 部署
 
 - 项目页：<https://will1989.github.io/youandme.kitchen/>；目前**未绑定自定义域名**。
@@ -112,16 +118,17 @@ node scripts/social/daily.mjs --today=2026-12-16 --plan
 - 渲染使用本机 `ffmpeg`、Windows 语音 `Microsoft Zira Desktop` 和 Playwright 的 Chromium；产物在 `social/out/<slug>/final.mp4` 及 `captions.srt`、`meta.json`，大文件和运行日志已 gitignore。实际已经排期到哪一集记录在 [`social/state.json`](social/state.json)。
 - 发布不调用平台发帖 API，也不在仓库保存任何密码/Cookie/API key：通过本机已登录账号的 Edge + `huashu-chrome` 扩展，在 **TikTok Studio** 和 **X** 原生排期界面操作。当前 TikTok Studio 需要美国 VPN，并需安装 `huashu-chrome` 扩展；适配代码见 [`scripts/social/`](scripts/social/)。
 - 每天跑一次：领取下一集未排期（或只排了一半）的短片。从 2026-12-18 起预约到北京时间 **08:00（TikTok）/04:00（X）**；第 1–4 集保留已经排好的 10:10/10:15 不改。冬季这两档是美国前一日的 19:00 ET / 16:00 PT（TikTok）和 15:00 ET / 12:00 PT（X）；美国夏令时后，同样北京时间在美国当地会晚 1 小时。`scheduledFor` 始终是北京时间日期。挑选依据和来源见 [`HANDOFF.md`](HANDOFF.md) §5.4。每成功一个平台就立即落盘状态；重试会跳过已预约平台，不会重复发。失败写入 `social/logs/YYYY-MM-DD.log`，可安全重跑。平台界面变化时可能需要更新选择器；第 16 集排完后需补充新内容。
-- 本机已注册 Windows 任务计划程序任务 **Wokwise Daily Social Scheduler**：每天本地时间 **10:30**（中国标准时间）、仅在用户 `wzf` 登录会话中运行 `node scripts/social/daily.mjs`。需要电脑开机联网、Edge 两个账号保持登录、VPN 保持在美国。前五集（2026-12-16 至 12-20）已排好；后续每天会往后预约下一集。10:30 只是预约作业的运行时间，不是发帖时间。真正发布由平台自己的定时器完成，不依赖本机定时任务在那一刻开机。
+- 本机已注册 Windows 任务计划程序任务 **Wokwise Daily Social Scheduler**：每天本地时间 **10:30**（中国标准时间）、仅在用户 `wzf` 登录会话中运行 `node scripts/social/daily.mjs`。需要电脑开机联网、Edge 两个账号保持登录、VPN 保持在美国。前 9 集（2026-12-16 至 12-24）已排好；后续每天会往后预约下一集。10:30 只是预约作业的运行时间，不是发帖时间。真正发布由平台自己的定时器完成，不依赖本机定时任务在那一刻开机。
 
 ```sh
 pnpm run lint         # Biome
 pnpm run typecheck    # 生成路由 + tsc --noEmit
-pnpm run test:app     # 25 个 Node 逻辑测试
-pnpm run test:social  # 6 个短视频队列、文案长度和排期状态检查
-pnpm run test:e2e     # 17 个 Playwright 端到端测试
+pnpm run test:app     # 27 个 Node 逻辑测试
+pnpm run test:social  # 7 个短视频队列、文案长度和排期状态检查
+pnpm run test:e2e     # 18 个 Playwright 端到端测试
 pnpm test             # build → typecheck → test:app → test:e2e
 pnpm run build:pages  # GitHub Pages workflow 使用的静态导出
+pnpm run generate:discovery # 从路由数据重写 public/robots.txt 与 public/sitemap.xml
 ```
 
 技术栈：TanStack Start + React 19 + Vite 8 + TypeScript + 原生 CSS（全部自定义属性用 `--a7s-*`）；Vercel 托管生产站，GitHub Pages 为静态镜像。`src/school/` 放领域数据、逻辑、store 与页面组件（含 `heritage.ts`、`heritage` 页面、`feedback.ts` 与 `FeedbackPage.tsx`）；`src/routes/` 是文件路由；`.github/ISSUE_TEMPLATE/` 是引导式反馈表单；`tests/school/`、`tests/social/` 与 `tests/e2e/` 是测试；`docs/screenshots/` 为当前产品截图（含课程、菜谱、计时、My kitchen、Heritage 专题、反馈页、移动端与暗色）；`scripts/social/` 与 `social/` 是本地每日短视频的渲染、文案与排期状态。

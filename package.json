@@ -22,6 +22,7 @@
     "build": "cf build",
     "build:pages": "node scripts/build-pages.mjs",
     "build:vercel": "node scripts/build-vercel.mjs",
+    "generate:discovery": "node scripts/generate-discovery.mjs",
     "preview": "vite preview",
     "lint": "biome check .",
     "typecheck": "node scripts/generate-routes.mjs && tsc --noEmit",
@@ -35,6 +36,7 @@
   "dependencies": {
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",
+    "@vercel/analytics": "2.0.1",
     "react": "19.2.7",
     "react-dom": "19.2.7"
   },

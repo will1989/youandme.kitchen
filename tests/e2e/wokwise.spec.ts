@@ -105,6 +105,26 @@ test('home page introduces Wokwise and links into the first lesson', async ({ pa
   )
 })
 
+test('cookieless analytics is mounted and crawlers get robots.txt and the full sitemap', async ({ page, request }) => {
+  await openApp(page, '/')
+  await expect(page.locator('script[data-sdkn="@vercel/analytics/react"]')).toHaveCount(1)
+  expect(await page.evaluate(() => typeof window.va)).toBe('function')
+  await expect(page.locator('.site-footer')).toContainText('No cookies.')
+  await expect(page.locator('.site-footer')).toContainText('cookieless, aggregate page views')
+
+  const robots = await request.get('/robots.txt')
+  expect(robots.status()).toBe(200)
+  expect(robots.headers()['content-type']).toContain('text/plain')
+  expect(await robots.text()).toContain('Sitemap: https://youandme.pub/sitemap.xml')
+
+  const sitemap = await request.get('/sitemap.xml')
+  expect(sitemap.status()).toBe(200)
+  expect(sitemap.headers()['content-type']).toContain('xml')
+  const xml = await sitemap.text()
+  expect(xml.match(/<loc>/g)).toHaveLength(40)
+  expect(xml).toContain('<loc>https://youandme.pub/cook/fish-fragrant-pork/</loc>')
+})
+
 test('feedback page offers guided GitHub issues and a no-account email route', async ({ page }) => {
   await openApp(page, '/feedback')
   await expect(page).toHaveTitle('Feedback & issues · Wokwise')

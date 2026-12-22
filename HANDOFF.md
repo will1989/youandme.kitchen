@@ -1,7 +1,7 @@
 # Wokwise 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-22 14:05（Asia/Shanghai）
+> 最近更新：2026-12-22 14:25（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
@@ -15,11 +15,11 @@
   1. Wokwise 产品本体：6 节课、19 道菜、11 个技法、15 个食材、8 篇 Heritage 专题、My Kitchen、cook-along 计时。
   2. 反馈入口：<https://youandme.pub/feedback/> 已上线；3 个 GitHub Issue 表单 + 免账号邮件入口；菜谱/Heritage 页有上下文反馈链接。
   3. 每日短视频自动化：16 集英文竖屏短片脚本、渲染器、TikTok/X 原生排期适配器、Windows 计划任务全部已做并提交。
-- **2026-12-22 增菜**：在 `src/school/recipes.ts` 的 fish-fragrant-eggplant 后、braised-pork-belly 前新增 `fish-fragrant-pork`（鱼香肉丝，L2，30 min）、`kung-pao-chicken`（宫保鸡丁，L2，25 min）、`sweet-sour-pork-tenderloin`（糖醋里脊，L3，50 min，Weekend fry）。三道均非 starter、非素食，复用既有 11 技法/15 食材，没有新增技法或食材 ID；cookbook 从 16 增至 19，逻辑测试 25 个。 页面文案、meta 描述与 `site.config.json` 的计数均改为 19 / 由 `RECIPES.length` 派生。
+- **2026-12-22 增菜**：在 `src/school/recipes.ts` 的 fish-fragrant-eggplant 后、braised-pork-belly 前新增 `fish-fragrant-pork`（鱼香肉丝，L2，30 min）、`kung-pao-chicken`（宫保鸡丁，L2，25 min）、`sweet-sour-pork-tenderloin`（糖醋里脊，L3，50 min，Weekend fry）。三道均非 starter、非素食，复用既有 11 技法/15 食材，没有新增技法或食材 ID；cookbook 从 16 增至 19（当时逻辑测试 25 个；本轮新增 discovery 检查后为 27 个）。页面文案、meta 描述与 `site.config.json` 的计数均改为 19 / 由 `RECIPES.length` 派生。
 - **本机任务**：Windows Task Scheduler `Wokwise Daily Social Scheduler` 处于 Ready；最近一次自动运行是 2026-12-22 10:30:01，LastTaskResult=1（X 改版导致 ep8 的 X 部分失败），NextRunTime 2026-12-23 10:30:00（会领取 ep10）。已人工补排并修复脚本，下一次成功运行后结果才会刷新为 0。该 10:30 是预约作业的运行时间，不是发帖时间。
 - **项目 Skill**：2026-12-16 安装 `.agents/skills/software-craft-glossary/`（上游 <https://github.com/Learnmore-smart/software-craft-glossary>，commit `c2de6c2`，MIT，435 terms）。`AGENTS.md` 已加入固定流程：用户反馈界面卡顿 / 操作手感怪 / 页面选项太复杂 / 局部报错拖垮全站 / 怀疑测试假通过时，先调用 `software-craft-glossary`，按 `references/wokwise-feedback-playbook.md` 路由选 1–3 个术语，直接改代码并验证，再用大白话说明用了什么做法。
 - **下一轮计划**已用 `node scripts/social/daily.mjs --today=2026-12-22 --plan` 验证：2026-12-25 会领取 **ep10 `home-braised-tofu-golden` → scheduledFor 2026-12-25，render=true**（TikTok 08:00 / X 04:00 待排）。
-- **当前没有代码改动待提交**（2026-12-22 已提交 X 新内联排期适配与 ep6–9 账本，以及新增的鱼香肉丝、宫保鸡丁、糖醋里脊）。后续最可能的任务是：监控每日排期、审核尚未看过的 ep4–9 视频静帧、补新一季内容、或按用户新需求迭代产品。
+- **2026-12-22 增长基础已落地**：Vercel Web Analytics 已启用并接入 `<Analytics />`；`public/robots.txt` 与 40 条 canonical URL 的 `public/sitemap.xml` 已生成；ep10 起社媒文案带 `utm_source`（ep1–9 已预约的线上文案不改）。当前没有代码改动待提交。后续最可能的任务是：连续 7 天看 Vercel Web Analytics，等数据选一个入口/CTA 实验，监控每日排期、审核 ep4–9 视频静帧、补新一季内容。
 
 ---
 
@@ -28,7 +28,7 @@
 - 与用户交流一律用**中文**；**产品界面、视频文案、菜谱内容是英文**（中文名/拼音适量点缀）。
 - 用户最初要“先读 `https://builder.a7s.ai/start.md`，问我想做什么产品，先在本地做一版能跑的”。后来 pivoted 到 Wokwise，再要求 UX/Apple 式动效、上线、反馈入口、每日自动发短视频。
 - 产品原则（不要回退）：
-  - 英文优先、local-first、**无账号、无广告、无追踪、无外部 API**（产品网页本身）。
+  - 英文优先、local-first、**无账号、无广告、无外部业务 API**。用户 2026-12-22 同意的四项建议里包含：生产站只接入 Vercel Web Analytics 的无 Cookie 聚合页面浏览统计；不做个人画像、跨站追踪或广告像素。
   - 进度只存 `localStorage`，key = **`wokwise:v1`**，结构 `completedLessonIds / cookedRecipeIds / savedRecipeIds`；食材勾选、小测选项仅会话内。
   - Heritage（Food as care）是**文化阅读与日常饮食**：不可写治疗/预防疾病/替代药物；保留 “food, not a prescription” 和个体安全提示。
   - 视觉系统全部 `--a7s-*` tokens（暖米纸/朱砂红/墨绿，暗色对应），不硬编码纯黑纯白。手机 390px、暗色、reduced-motion 都需成立。
@@ -47,16 +47,16 @@
   ```sh
   pnpm run lint          # Biome；social runtime 有 warning/info 但 exit 0
   pnpm run typecheck     # 生成路由 + tsc --noEmit
-  pnpm run test:app      # 25 个 Node 逻辑测试
-  pnpm run test:social   # 6 个短视频队列/文案/排期状态测试
-  pnpm run test:e2e      # 17 个 Playwright（Chrome，约 60s）
+  pnpm run test:app      # 27 个 Node 逻辑测试
+  pnpm run test:social   # 7 个短视频队列/文案/排期状态测试
+  pnpm run test:e2e      # 18 个 Playwright（Chrome，约 60s）
   pnpm test              # build → typecheck → test:app → test:social → test:e2e
   pnpm run build:pages   # GitHub Pages 静态导出
   ```
 
   - 完整 `pnpm test` 需要几分钟；执行 Playwright 前会等开发服务器，别重复起 dev（端口 5174）。
   - `pnpm run typecheck` 可能改写 `src/routeTree.gen.ts`（移除末尾类型声明）；跑完可 `git checkout -- src/routeTree.gen.ts`。当前工作区已还原干净。
-  - 测试数据在 `tests/school/`（25） + `tests/social/automation.test.mjs`（6） + `tests/e2e/wokwise.spec.ts`（17）。
+  - 测试数据在 `tests/school/`（27） + `tests/social/automation.test.mjs`（7） + `tests/e2e/wokwise.spec.ts`（18）。
 - **Git 推送坑**：普通 `git push` 当前常报 `Recv failure: Connection was reset`；`gh api` 正常。上次 c2e1255 是用 **GitHub Git Data API**（`gh api … git/blobs` → `git/trees` → `git/commits` → `PATCH git/refs/heads/main`）发布的，随后本地重建/对齐对象并把 `refs/remotes/origin/main` 指到远端 commit，所以 `git status -sb` 为 `## main...origin/main` 干净。
   - 以后先尝试：`$env:GIT_CONFIG_GLOBAL='NUL'; $env:GIT_CONFIG_SYSTEM='NUL'; git -c credential.helper= -c "credential.helper=!gh auth git-credential" push origin main`。
   - 若仍网络重置：可重试或走 GitHub API。Git Data 创建 commit 时日期要 RFC3339（如 `+08:00`）；2026-12-22 实测 GitHub 保留 `+0800` 时区，但会去掉 message 末尾的换行，导致 SHA 与本地 commit 不同；要同步本地需要按 API 返回的 tree/parents/message/metadata 重建 raw commit 并 `git hash-object -w -t commit --stdin`，再用 `git update-ref` 对齐 main / origin/main，别直接 force push。
@@ -71,16 +71,16 @@
 
 ### 目录/职责
 - `src/school/`：
-  - 数据/逻辑：`types.ts`, `recipes.ts`(19), `lessons.ts`(6), `guides.ts`(11 技法/15 食材), `heritage.ts`(8), `logic.ts`, `store.ts`, `feedback.ts`, `share.ts`。
+  - 数据/逻辑：`types.ts`, `recipes.ts`(19), `lessons.ts`(6), `guides.ts`(11 技法/15 食材), `heritage.ts`(8), `logic.ts`, `store.ts`, `feedback.ts`, `share.ts`, `discovery.ts`（站点 40 条 canonical path 与 robots/sitemap 生成）。
   - 页面组件：`HomePage.tsx`, `LearnPage.tsx`, `LessonPage.tsx`, `CookPage.tsx`, `RecipePage.tsx`, `PantryPage.tsx`, `MyKitchenPage.tsx`, `HeritagePage.tsx`, `HeritageRecipePage.tsx`, `FeedbackPage.tsx`, `components.tsx`, `icons.tsx`, `illustrations.tsx`。
-- `src/routes/`：TanStack Start 文件路由；`__root.tsx` 管 SSR head、hydrate progress、`html[data-hydrated=true]`、页脚。
+- `src/routes/`：TanStack Start 文件路由；`__root.tsx` 管 SSR head、hydrate progress、`html[data-hydrated=true]`、页脚；`<Analytics />` 挂在 `<Scripts />` 前。
 - `src/style.css`：唯一大样式文件（各页面、暗色、移动、动效、feedback、social 独立 CSS 不在这里）。
-- `public/og/wokwise-og.png`：1200×630 OG/Twitter 图；`site.config.json`。
+- `public/og/wokwise-og.png`：1200×630 OG/Twitter 图；`site.config.json`；`public/robots.txt`、`public/sitemap.xml` 是 generated discovery files。
 - `.github/ISSUE_TEMPLATE/`：`bug-report.yml`、`recipe-feedback.yml`、`content-suggestion.yml`、`config.yml`。
 - `.agents/skills/software-craft-glossary/`：Software Craft Glossary skill（435 术语，MIT）；本地在 `SKILL.md` 加了中文触发词与 Wokwise overlay，并新增 `references/wokwise-feedback-playbook.md`（五类反馈 → 术语文件路由 + 验证钩子）。
 - `docs/screenshots/`：产品截图（含 `feedback.png`、桌面/移动/暗色等）。
-- `scripts/build-pages.mjs`, `scripts/build-vercel.mjs`：静态导出；`scripts/generate-routes.mjs`, `scripts/test.mjs`。
-- `scripts/social/`、`social/`：本次新增的短视频自动化（见 §5）。
+- `scripts/build-pages.mjs`, `scripts/build-vercel.mjs`：静态导出；`scripts/generate-routes.mjs`, `scripts/generate-discovery.mjs`, `scripts/test.mjs`。
+- `scripts/social/`、`social/`：短视频自动化（见 §5）；`scripts/social/links.mjs` 提供 UTM recipe URL 与 `xCharacterCount`。
 
 ### 已做且必须保留的 UX/行为
 - 菜谱/Heritage **整卡可点**：标题 `.dish-title-link::after` 拉伸层；“See recipe / Read the story”是 `span aria-hidden`，不是第二个可聚焦链接；心形 Save 独立可点不跳转。
@@ -116,7 +116,7 @@
 ## 5. 每日短视频自动化（本次新增的核心后续工作）
 
 ### 5.1 流水线与文件
-- `social/episodes/001-…json` … `016-…json`：16 集脚本/文案。每集 5 scenes（hook、3 个 step、outro）、英文 narration、屏上大字/小字/字幕、TikTok caption（≤2200）、X post（≤280）、hashtags、CTA `youandme.pub`；配色沿用 Wokwise。
+- `social/episodes/001-…json` … `016-…json`：16 集脚本/文案。每集 5 scenes（hook、3 个 step、outro）、英文 narration、屏上大字/小字/字幕、TikTok caption（≤2200）、X post（按 t.co 链接权重 ≤280）、hashtags、CTA `youandme.pub`；自 ep10 起菜谱链接带 `utm_source=x|tiktok`。配色沿用 Wokwise。
 - `social/queue.json`：16 集有序队列（`episode`, `slug`, `title`, `file`），时区 `Asia/Shanghai`，2026-12-18 起 TikTok 08:00 / X 04:00；ep1–4 保留已经原生预约的 10:10 / 10:15。
 - `social/state.json`：**唯一已执行排期账本**。每排完一个平台立即写入；重试依据它跳过已成功平台，防止重复发。
 - `scripts/social/daily.mjs`：每日入口。
@@ -199,6 +199,18 @@
 
 ---
 
+### 5.6 无 Cookie 数据、搜索入口与 UTM（2026-12-22）
+
+- 用户已同意并追问落实 2026-12-22 四项增长建议。**第 1 项（Analytics + UTM）与第 2 项（robots/sitemap）本轮已落地**；第 3 项等约一周真实数据后再选一个 CTA/入口实验；第 4 项保持现有排期到 2026-12-31，不扩第二季。
+- **Vercel Web Analytics**：在 Vercel 项目 `will1989/wokwise` → Analytics 选 Hobby（Included in your plan）开启，不是 Pro。Hobby 含 50,000 events/月、30 天历史、无 Custom Events、无 UTM Parameters 报表；超额不收费但会暂停采集。统计是无 Cookie 聚合 page views（通过 request 哈希识别，单日重置），不跨站、不画像。**启用前的 demo 数据（Visitors 13,274 等）绝不能引用**。
+  - `@vercel/analytics@2.0.1` 已在 dependencies。`src/routes/__root.tsx` 在 `<Scripts />` 前渲染裸 `<Analytics />`（不传 route prop），让官方脚本自动记初始 pageview 并跟 pushState/popstate 的客户端 route change。dev 模式加载 debug 脚本，只在 console 打 `[view]`、不发请求（localhost 测试不会污染生产）。
+  - 只测 page views。课程完成是同一路由里的 localStorage 状态，不会触发 pageview；Hobby 没有 Custom Events，所以目前不能从它得到“首页→课程→完成”的转化漏斗或 UTM 来源归因。UTM 链接留作后续（升级或自建）归因；**不能宣称 Hobby 已有来源/转化报告**。
+- **搜索入口**：新增 `src/school/discovery.ts`（`SITE_PATHS` 40 个 trailing-slash 路径 + `renderDiscoveryFiles` 调 `src/seo.ts` 的 renderRobotsTxt / renderSitemapXml）和 `scripts/generate-discovery.mjs`，生成 committed `public/robots.txt`、`public/sitemap.xml`；`pnpm run generate:discovery` 可重建。dev 与两种 static export 都从 public 自动提供。sitemap 含 40 个 `<loc>`（19 菜 + 6 课 + index + cook + pantry + my-kitchen + heritage index + 8 heritage + feedback）。**尚未在 Google Search Console / Bing Webmaster 提交**。
+- **UTM**：`scripts/social/links.mjs` 的 `trackedRecipeUrl(recipe, source)` 产出 `https://youandme.pub/cook/<slug>/?utm_source=x|tiktok`；`xCharacterCount(text)` 按 X 的 t.co 每条链接固定 23 字符计算 280 上限。`scripts/social/author-season.mjs` 已用上述 helper；**16 份本地 episode JSON 的 X/TikTok 链接统一重生成**（canonical recipeUrl 未改）。ep1–9 已在平台预约，平台上的文案仍是旧的无 UTM 链接，state 不改；**首个带 UTM 上线的是 ep10（2026-12-25）**。不要重排 ep1–9。
+- 验证（2026-12-22）：`pnpm run test:app` 27 pass / 0 fail；`pnpm run test:social` 7 pass；`pnpm run test:e2e` 18 pass（约 1.2 分钟，新增 Analytics 挂载 + robots/sitemap 冒烟测试）；`pnpm run typecheck`、`pnpm run lint`、`pnpm run build`、`git diff --check` 均 exit 0（lint 仍是既有 11 warnings / 5 infos）；`build:pages` 和 `build:vercel` 均 Prerendered 40 pages / Exported 41 HTML files，产物含 robots.txt 与 40 个 `<loc>` 的 sitemap。dev 实测 `<Analytics />` 脚本加载，初始和客户端导航各发一次 `[view]` 调试日志。
+
+---
+
 ## 6. 交接检查清单（新会话开场可直接执行）
 
 ```powershell
@@ -215,8 +227,9 @@ Get-Content 'social/logs\<today>.log' -Tail 30 -ErrorAction SilentlyContinue
 
 ## 7. 当前已知未完成项 / 后续可选项
 
-1. **每日任务运行监控**：每天确认日志 `DONE episode N…`、state 更新、平台实际发布；处理可能的 TikTok/X UI 变更或 VPN/登录失效。
-2. **ep4–9 成片 QA / 渲染**：ep1–9 已自动渲染并预约，ep4–9 尚未做人眼 QA；ep10–16 尚未出片（每日任务会按天渲染，若要提前审核可先 `--stills`）。
-3. **赛季续期**：16 集排完后需要新增 episode + queue（或用户指示换其他内容/平台）。
-4. **非紧急 backlog**：save/unsave undo、reset undo、更多多语言、更多反馈数据/邮件列表等均未要求，先与用户确认再做。
-5. **Skill 上游更新**：改 `.agents/skills/software-craft-glossary/` 前先看本地 overlay / playbook；重拉上游会覆盖 `SKILL.md` 的中文 description 与 Wokwise overlay，需重新合入。
+1. **上线后的测量与搜索入口**：部署后确认 Vercel Analytics 开始收到真实 page views（浏览器对 `/_vercel/insights/view` 的请求成功）、生产 `/robots.txt` `/sitemap.xml` `/_vercel/insights/script.js` 均 200。连续看约 7 天（至 2026-12-29 左右）的 Pages / Routes / Referrers / Countries / Devices / OS 后再选一个入口或 CTA 实验；Hobby 无 Custom Events、无 UTM 报表，**不能把 page view 当课程完成或来源归因**。Google Search Console / Bing Webmaster 还未提交，域名验证后提交 `https://youandme.pub/sitemap.xml`。
+2. **每日任务运行监控**：每天确认日志 `DONE episode N…`、state 更新、平台实际发布；处理可能的 TikTok/X UI 变更或 VPN/登录失效。
+3. **ep4–9 成片 QA / 渲染**：ep1–9 已自动渲染并预约，ep4–9 尚未做人眼 QA；ep10–16 尚未出片（每日任务会按天渲染，若要提前审核可先 `--stills`）。
+4. **赛季续期**：16 集排完后需要新增 episode + queue（或用户指示换其他内容/平台）。
+5. **非紧急 backlog**：save/unsave undo、reset undo、更多多语言、更多反馈数据/邮件列表等均未要求，先与用户确认再做。
+6. **Skill 上游更新**：改 `.agents/skills/software-craft-glossary/` 前先看本地 overlay / playbook；重拉上游会覆盖 `SKILL.md` 的中文 description 与 Wokwise overlay，需重新合入。

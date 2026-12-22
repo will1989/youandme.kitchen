@@ -4,6 +4,7 @@ import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { tiktokClockLabel, timeOptionLabel, xCalendarLabel } from '../../scripts/social/publishers.mjs'
+import { trackedRecipeUrl, xCharacterCount } from '../../scripts/social/links.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'))
@@ -46,6 +47,11 @@ test('X schedule calendar labels include the Chinese weekday and unpadded date',
   assert.equal(xCalendarLabel('2027-01-01'), '2027年1月1日星期五')
 })
 
+test('X length checks mirror the t.co URL weight', () => {
+  assert.equal(xCharacterCount('https://youandme.pub/cook/a-very-long-recipe/?utm_source=x'), 23)
+  assert.equal(xCharacterCount(`${'x'.repeat(257)} https://youandme.pub/cook/long-recipe/?utm_source=x`), 281)
+})
+
 test('every episode has five scenes, three habits and platform-sized copy', () => {
   for (const item of queue.episodes) {
     const episode = readJson(item.file)
@@ -69,9 +75,11 @@ test('every episode has five scenes, three habits and platform-sized copy', () =
     assert.ok(episode.posts.tiktok.length <= 2200, `${item.slug} TikTok caption`)
     assert.match(episode.posts.tiktok, /youandme\.pub/)
     assert.match(episode.posts.tiktok, /#ChineseCooking/)
-    assert.ok(episode.posts.x.length <= 280, `${item.slug} X caption is ${episode.posts.x.length} chars`)
+    assert.ok(xCharacterCount(episode.posts.x) <= 280, `${item.slug} X caption is ${xCharacterCount(episode.posts.x)} weighted chars`)
     assert.match(episode.posts.x, /youandme\.pub\/cook\//)
     assert.match(episode.posts.x, /#ChineseCooking/)
+    assert.ok(episode.posts.x.includes(trackedRecipeUrl(episode.recipe, 'x')), `${item.slug} X link has its source`)
+    assert.ok(episode.posts.tiktok.includes(trackedRecipeUrl(episode.recipe, 'tiktok')), `${item.slug} TikTok link has its source`)
   }
 })
 
