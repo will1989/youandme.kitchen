@@ -127,6 +127,10 @@ test('cookieless analytics is mounted and crawlers get robots.txt and the full s
   const googleVerification = await request.get('/google98a3de22e9cbcf3d.html')
   expect(googleVerification.status()).toBe(200)
   expect((await googleVerification.text()).trim()).toBe('google-site-verification: google98a3de22e9cbcf3d.html')
+
+  const indexNowKey = await request.get('/76324cc5afb9091ad33f79e18bb25133.txt')
+  expect(indexNowKey.status()).toBe(200)
+  expect(await indexNowKey.text()).toBe('76324cc5afb9091ad33f79e18bb25133')
 })
 
 test('feedback page offers guided GitHub issues and a no-account email route', async ({ page }) => {
