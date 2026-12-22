@@ -123,6 +123,10 @@ test('cookieless analytics is mounted and crawlers get robots.txt and the full s
   const xml = await sitemap.text()
   expect(xml.match(/<loc>/g)).toHaveLength(40)
   expect(xml).toContain('<loc>https://youandme.pub/cook/fish-fragrant-pork/</loc>')
+
+  const googleVerification = await request.get('/google98a3de22e9cbcf3d.html')
+  expect(googleVerification.status()).toBe(200)
+  expect((await googleVerification.text()).trim()).toBe('google-site-verification: google98a3de22e9cbcf3d.html')
 })
 
 test('feedback page offers guided GitHub issues and a no-account email route', async ({ page }) => {
