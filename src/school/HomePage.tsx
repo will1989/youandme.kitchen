@@ -29,7 +29,7 @@ const PATH_STEPS = [
     number: '03',
     to: '/cook',
     title: 'Cook it for real',
-    copy: 'Sixteen carefully written recipes with cues, timers and a cook-along mode that keeps the next step in view.',
+    copy: `${RECIPES.length} carefully written recipes with cues, timers and a cook-along mode that keeps the next step in view.`,
     meta: `${RECIPES.length} recipes · from 10 minutes`,
   },
 ] as const
@@ -54,7 +54,7 @@ export function HomePage() {
             </h1>
             <p className="hero-lead">
               A calm, hands-on introduction for curious cooks abroad. Learn the techniques, meet the
-              pantry, then cook sixteen dishes you&apos;ll genuinely make again.
+              pantry, then cook {RECIPES.length} dishes you&apos;ll genuinely make again.
             </p>
             <div className="hero-actions">
               {upNext ? (

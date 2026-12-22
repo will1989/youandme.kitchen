@@ -34,7 +34,7 @@ export function CookPage() {
               Find your <em>next dinner.</em>
             </h1>
             <p>
-              Sixteen dishes from across the Chinese home table—each written for an ordinary stove and
+              {RECIPES.length} dishes from across the Chinese home table—each written for an ordinary stove and
               an ordinary Tuesday. Search by dish, ingredient or technique, or start with something
               simple.
             </p>

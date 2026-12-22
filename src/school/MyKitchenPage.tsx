@@ -152,7 +152,7 @@ export function MyKitchenPage() {
               ) : (
                 <>
                   <h3>You cooked the whole cookbook.</h3>
-                  <p className="kitchen-next-idea">That is sixteen dinners and a very well-used wok.</p>
+                  <p className="kitchen-next-idea">That is {RECIPES.length} dinners and a very well-used wok.</p>
                   <p>Cook one again and make it your own.</p>
                   <Link to="/cook" className="btn btn--primary kitchen-next-link">
                     Browse all dishes <ArrowRightIcon size={17} />

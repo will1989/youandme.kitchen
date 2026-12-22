@@ -1,12 +1,13 @@
 import { HeadContent, Link, Scripts, createRootRoute } from '@tanstack/react-router'
 import { type ReactNode, useEffect } from 'react'
 import { SiteFooter, SiteHeader } from '../school/components'
+import { LESSONS, RECIPES, TECHNIQUES } from '../school/data'
 import { hydrateProgress } from '../school/store'
 import styles from '../style.css?url'
 
 const defaultTitle = 'Wokwise — Chinese cooking, finally made clear.'
 const defaultDescription =
-  'An independent, local-first introduction to Chinese home cooking. Six short lessons, sixteen everyday dishes, eleven kitchen techniques.'
+  `An independent, local-first introduction to Chinese home cooking. ${LESSONS.length} short lessons, ${RECIPES.length} everyday dishes, ${TECHNIQUES.length} kitchen techniques.`
 
 export const Route = createRootRoute({
   head: () => ({

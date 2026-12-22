@@ -73,6 +73,8 @@ test('home page introduces Wokwise and links into the first lesson', async ({ pa
   await expect(page).toHaveTitle('Wokwise — Chinese cooking, finally made clear.')
   await expect(page.locator('h1')).toContainText('Chinese cooking,')
   await expect(page.locator('h1')).toContainText('finally made clear.')
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /19 everyday dishes/)
+  await expect(page.locator('.hero-lead')).toContainText('cook 19 dishes')
   await expect(page.locator('.kitchen-count')).toHaveText('0/6')
   await expect(page.locator('.kitchen-count-unit')).toHaveText('lessons')
   await expect(page.locator('.kitchen-count-unit')).toBeVisible()
@@ -96,6 +98,7 @@ test('home page introduces Wokwise and links into the first lesson', async ({ pa
   await expect(page.locator('a.path-card').nth(0)).toHaveAttribute('href', '/learn')
   await expect(page.locator('a.path-card').nth(1)).toHaveAttribute('href', '/pantry')
   await expect(page.locator('a.path-card').nth(2)).toHaveAttribute('href', '/cook')
+  await expect(page.locator('a.path-card').nth(2)).toContainText('19 carefully written recipes')
   await expect(page.locator('.site-footer').getByRole('link', { name: 'Feedback & issues' })).toHaveAttribute(
     'href',
     '/feedback',
@@ -199,6 +202,8 @@ test('a lesson quiz marks the lesson complete only on the right answer and persi
 test('the cookbook can search by pinyin, filter, and save a dish', async ({ page }) => {
   await openApp(page, '/cook')
   await expect(page).toHaveTitle('The cookbook · Wokwise')
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^19 tested everyday Chinese dishes/)
+  await expect(page.locator('.cookbook-hero-copy')).toContainText('19 dishes from across the Chinese home table')
   await expect(page.locator('.dish-card')).toHaveCount(19)
   await expect(page.locator('a.dish-title-link')).toHaveCount(19)
   await expect(page.locator('a.dish-link')).toHaveCount(0)
