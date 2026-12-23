@@ -7,15 +7,19 @@
  * explicitly clicks a publish button.
  */
 import { createRequire } from 'node:module';
-import os from 'node:os';
+import { realpathSync } from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
+// Resolve the pinned repo dependency, not npm's disposable npx cache: that
+// cache was evicted on 2026-12-23 and made the daily task fail before logging.
 export const HUASHU_HOME =
   process.env.HUASHU_CHROME_HOME ||
-  path.join(os.homedir(), 'AppData', 'Local', 'npm-cache', '_npx', '459c632c3c993076', 'node_modules', 'huashu-chrome');
+  path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'node_modules', 'huashu-chrome');
 
-const requireFromHuashu = createRequire(path.join(HUASHU_HOME, 'package.json'));
+// pnpm exposes huashu-chrome as a junction; Node's createRequire must use its
+// real path to see the sibling @modelcontextprotocol/sdk dependency.
+const requireFromHuashu = createRequire(path.join(realpathSync(HUASHU_HOME), 'package.json'));
 const { Client } = await import(pathToFileURL(requireFromHuashu.resolve('@modelcontextprotocol/sdk/client/index.js')).href);
 const { StdioClientTransport } = await import(
   pathToFileURL(requireFromHuashu.resolve('@modelcontextprotocol/sdk/client/stdio.js')).href

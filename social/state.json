@@ -3,7 +3,7 @@
   "timezone": "Asia/Shanghai",
   "tiktokTime": "08:00",
   "xTime": "04:00",
-  "lastCompletedRunDate": "2026-12-22",
+  "lastCompletedRunDate": "2026-12-23",
   "episodes": {
     "tomato-egg-3-habits": {
       "episode": 1,
@@ -161,6 +161,24 @@
         "confirmation": "将于 2026年12月24日周四 4:00 发送"
       },
       "completedRunDate": "2026-12-22"
+    },
+    "home-braised-tofu-golden": {
+      "episode": 10,
+      "title": "Golden outside, saucy inside: 3 habits for home-style braised tofu",
+      "scheduledFor": "2026-12-25",
+      "tiktok": {
+        "status": "scheduled",
+        "date": "2026-12-25",
+        "time": "08:00",
+        "confirmation": "2026-12-25"
+      },
+      "x": {
+        "status": "scheduled",
+        "date": "2026-12-25",
+        "time": "04:00",
+        "confirmation": "将于 2026年12月25日周五 4:00 发送"
+      },
+      "completedRunDate": "2026-12-23"
     }
   }
 }

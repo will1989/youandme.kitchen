@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { sleep } from './browser.mjs';
+import { xCharacterCount } from './links.mjs';
 
 const WEEKDAYS_ZH = ['日', '一', '二', '三', '四', '五', '六'];
 
@@ -339,6 +340,54 @@ export async function scheduleTikTok(browser, { videoPath, caption, date, time, 
   }
 }
 
+/** Open X's native scheduling picker; the click can be dropped while X is still settling, so retry a few times. */
+export async function ensureXSchedulePickerOpen(browser, tabId, log = () => {}) {
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    const dialog = await browser.evaluate(
+      tabId,
+      `(() => {
+        const dialog = document.querySelector('[role=dialog]');
+        if (!dialog) return null;
+        return {
+          hasTimeInput: !!dialog.querySelector('input[type=time]'),
+          text: (dialog.innerText || '').slice(0, 200),
+        };
+      })()`,
+    );
+    if (dialog?.hasTimeInput) return;
+    if (dialog) {
+      throw new Error(`X schedule dialog opened without a time input: ${dialog.text}`);
+    }
+    const clicked = await browser.evaluate(
+      tabId,
+      `(() => {
+        const composer = document.querySelector('[data-composer="v1"]');
+        const button = composer && [...composer.querySelectorAll('button')].find((candidate) => {
+          const label = (candidate.getAttribute('aria-label') || '') + ' ' + (candidate.innerText || '');
+          return /预排期帖子|schedule/i.test(label);
+        });
+        if (!button || button.disabled) return false;
+        button.click();
+        return true;
+      })()`,
+    );
+    if (!clicked) throw new Error('X schedule option was not found');
+    try {
+      await browser.waitUntil(
+        tabId,
+        `!!document.querySelector('[role=dialog] input[type=time]')`,
+        'X schedule picker',
+        10_000,
+      );
+      return;
+    } catch (error) {
+      if (attempt === 3) throw error;
+      log(`[x] schedule picker did not open on attempt ${attempt}/3; retrying`);
+      await sleep(500);
+    }
+  }
+}
+
 /**
  * X's current home timeline renders an inline composer ([data-composer="v1"])
  * with a calendar-button date picker instead of the old dialog and date input.
@@ -385,26 +434,7 @@ async function scheduleXInline(browser, { tabId, text, date, time, log }) {
     'X schedule control',
     10_000,
   );
-  const pickerOpened = await browser.evaluate(
-    tabId,
-    `(() => {
-      const composer = document.querySelector('[data-composer="v1"]');
-      const button = composer && [...composer.querySelectorAll('button')].find((candidate) => {
-        const label = (candidate.getAttribute('aria-label') || '') + ' ' + (candidate.innerText || '');
-        return /预排期帖子|schedule/i.test(label);
-      });
-      if (!button || button.disabled) return false;
-      button.click();
-      return true;
-    })()`,
-  );
-  if (!pickerOpened) throw new Error('X schedule option was not found');
-  await browser.waitUntil(
-    tabId,
-    `!!document.querySelector('[role=dialog] input[type=time]')`,
-    'X schedule picker',
-    20_000,
-  );
+  await ensureXSchedulePickerOpen(browser, tabId, log);
 
   let pickedDate = false;
   for (let attempt = 0; attempt < 4; attempt += 1) {
@@ -551,7 +581,8 @@ async function scheduleXInline(browser, { tabId, text, date, time, log }) {
 
 /** Schedule one text post in X's native scheduler. */
 export async function scheduleX(browser, { text, date, time, log = console.log }) {
-  if (text.length > 280) throw new Error(`X post is too long: ${text.length} > 280`);
+  const length = xCharacterCount(text);
+  if (length > 280) throw new Error(`X post is too long: ${length} > 280`);
   const created = await browser.call('tabs', {
     action: 'new',
     url: 'https://x.com/home',

@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { tiktokClockLabel, timeOptionLabel, xCalendarLabel } from '../../scripts/social/publishers.mjs'
+import { ensureXSchedulePickerOpen, scheduleX, tiktokClockLabel, timeOptionLabel, xCalendarLabel } from '../../scripts/social/publishers.mjs'
 import { trackedRecipeUrl, xCharacterCount } from '../../scripts/social/links.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -50,6 +50,56 @@ test('X schedule calendar labels include the Chinese weekday and unpadded date',
 test('X length checks mirror the t.co URL weight', () => {
   assert.equal(xCharacterCount('https://youandme.pub/cook/a-very-long-recipe/?utm_source=x'), 23)
   assert.equal(xCharacterCount(`${'x'.repeat(257)} https://youandme.pub/cook/long-recipe/?utm_source=x`), 281)
+})
+
+test('the X publisher enforces the weighted limit instead of rejecting valid URL-heavy copy', async () => {
+  const episode = readJson(queue.episodes.find((item) => item.episode === 10).file)
+  assert.ok(episode.posts.x.length > 280)
+  assert.ok(xCharacterCount(episode.posts.x) <= 280)
+
+  let reachedBrowser = false
+  const browser = {
+    call: async () => {
+      reachedBrowser = true
+      throw new Error('length check passed')
+    },
+  }
+  await assert.rejects(
+    () => scheduleX(browser, { text: episode.posts.x, date: '2026-12-25', time: '04:00' }),
+    /length check passed/,
+  )
+  assert.equal(reachedBrowser, true)
+  await assert.rejects(
+    () => scheduleX(browser, { text: 'x'.repeat(281), date: '2026-12-25', time: '04:00' }),
+    /X post is too long: 281 > 280/,
+  )
+})
+
+test('X schedule picker opening retries a missed click without closing a late dialog', async () => {
+  let clicks = 0
+  let waits = 0
+  let pickerOpen = false
+  const browser = {
+    evaluate: async (_tabId, expression) => {
+      if (expression.includes('hasTimeInput')) {
+        return pickerOpen ? { hasTimeInput: true, text: '' } : null
+      }
+      if (expression.includes('button.click()')) {
+        clicks += 1
+        if (clicks === 2) pickerOpen = true
+        return true
+      }
+      throw new Error(`Unexpected evaluation: ${expression.slice(0, 100)}`)
+    },
+    waitUntil: async () => {
+      waits += 1
+      if (!pickerOpen) throw new Error('Timed out waiting for X schedule picker')
+    },
+  }
+  await ensureXSchedulePickerOpen(browser, 123, () => {})
+  assert.equal(clicks, 2)
+  assert.equal(waits, 2)
+  assert.equal(pickerOpen, true)
 })
 
 test('every episode has five scenes, three habits and platform-sized copy', () => {
