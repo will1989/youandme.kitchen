@@ -40,7 +40,7 @@ Requirements: **Node.js 24+**, **pnpm 10.34.5**, and Google Chrome for local Pla
 pnpm run lint             # Biome check
 pnpm run typecheck        # generate routes + tsc --noEmit
 pnpm run test:app         # 31 Node tests: logic, page metadata, discovery files
-pnpm run test:social       # 9 social automation queue/copy/state checks
+pnpm run test:social       # 19 social automation queue/copy/state/mail-alert checks
 pnpm run test:e2e          # 19 Playwright flows in Chrome
 pnpm run build:pages       # 40 prerendered routes + 404.html
 pnpm run build:vercel      # root-path static export
@@ -61,6 +61,7 @@ pnpm run generate:discovery # rebuild public/robots.txt + public/sitemap.xml
 - The Windows task **Wokwise Daily Social Scheduler** runs daily at 10:30 Asia/Shanghai (booking time, not publish time). It requires the user logged in, online, Edge signed in and US VPN. Current slots are TikTok 08:00 and X 04:00 Asia/Shanghai for episodes from ep5; ep1–4 have legacy 10:10/10:15. `scheduledFor` is always a China date. Do not change an already-booked slot.
 - Browser automation uses the user's signed-in Edge profile through `huashu-chrome`. Only touch tabs you created or clear task-owned leftover tabs; never edit/close unrelated user tabs. If a failed attempt leaves an X draft, clear only that draft (native textarea setter + input) and handle the beforeunload affordance before closing. Never submit a leftover draft.
 - Do not change `social/state.json`, queue dates or the Windows task schedule unless a real scheduling change is required and verifiable. Update `HANDOFF.md` with observed state and date-stamped facts after changes.
+- The Windows task's action is `scripts/social/daily-with-alert.mjs`, a wrapper around `daily.mjs`. Only a real failure (non-zero exit, timeout or startup crash) triggers an email; success and exit code 2 (queue exhausted) stay silent. The Gmail app password is stored outside the repo at `%LOCALAPPDATA%\Wokwise\mail-alert.json`, DPAPI-encrypted for the current Windows user; never ask for it in chat, print it, or commit it. The user configures it in their own terminal with `pnpm run social:setup-alert`, then sends a test with `pnpm run social:test-alert`. If mail delivery fails, keep the original exit code and read the log; the 10:45 DSH review remains the fallback. Do not revert the task action to `daily.mjs`.
 
 ## Workflow and handoff
 

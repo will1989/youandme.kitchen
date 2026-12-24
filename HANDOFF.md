@@ -1,14 +1,14 @@
 # Wokwise 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-24 14:25（Asia/Shanghai）
+> 最近更新：2026-12-24 15:05（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
 
 - **产品**：Wokwise — 面向外国人的英文优先、本地优先中餐互动课。slogan：**Chinese cooking, finally made clear.**
 - **工作区**：`E:\Font-End-Projects\Github-Projects\will.iam`（Windows）
-- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（2026-12-24 下午完成评审修复与模板清理，见 §5.9；上午的每日运行账本更新见 §5.2 / §5.8）。
+- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（2026-12-24 下午完成评审修复与模板清理见 §5.9，随后接入失败邮件告警见 §5.10；上午的每日运行账本更新见 §5.2 / §5.8）。
 - **线上**：<https://youandme.pub/>（Vercel，主域）；<https://will1989.github.io/youandme.kitchen/>（GitHub Pages 镜像，带子路径）。
 - **仓库**：<https://github.com/will1989/youandme.kitchen>（public）。`gh` 已登录 `will1989`，有 `repo`、`workflow` 权限。
 - **当前完成的三条线**：
@@ -16,11 +16,12 @@
   2. 反馈入口：<https://youandme.pub/feedback/> 已上线；3 个 GitHub Issue 表单 + 免账号邮件入口；菜谱/Heritage 页有上下文反馈链接。
   3. 每日短视频自动化：16 集英文竖屏短片脚本、渲染器、TikTok/X 原生排期适配器、Windows 计划任务全部已做并提交。
 - **2026-12-22 增菜**：在 `src/school/recipes.ts` 的 fish-fragrant-eggplant 后、braised-pork-belly 前新增 `fish-fragrant-pork`（鱼香肉丝，L2，30 min）、`kung-pao-chicken`（宫保鸡丁，L2，25 min）、`sweet-sour-pork-tenderloin`（糖醋里脊，L3，50 min，Weekend fry）。三道均非 starter、非素食，复用既有 11 技法/15 食材，没有新增技法或食材 ID；cookbook 从 16 增至 19（当时逻辑测试 25 个；本轮新增 metadata 后 `test:app` 共 31 个，见 §5.9）。页面文案和 meta 描述均改为 19 / 由 `RECIPES.length` 派生（模板 `site.config.json` 已在 §5.9 删除）。
-- **本机任务**：Windows Task Scheduler `Wokwise Daily Social Scheduler` 处于 Ready；2026-12-24 10:30 自动运行成功：LastRunTime 10:30:01、LastTaskResult=0，`NextRunTime=2026-12-25 10:30:00`。ep11 `steamed-sea-bass-pure` 已排 2026-12-26 的 TikTok 08:00 / X 04:00；该 10:30 是预约作业的运行时间，不是发帖时间。2026-12-23 的 npx 缓存事故与修复见 §5.8。
+- **本机任务**：Windows Task Scheduler `Wokwise Daily Social Scheduler` 处于 Ready；2026-12-24 10:30 自动运行成功（LastRunTime 10:30:01、LastTaskResult=0），ep11 `steamed-sea-bass-pure` 已排 2026-12-26 的 TikTok 08:00 / X 04:00。15:01:49 把 action 切到 `daily-with-alert.mjs` 后经任务计划程序手动跑了一次幂等验证（LastTaskResult=0），`NextRunTime=2026-12-25 10:30:00`。10:30 是预约作业的运行时间，不是发帖时间。2026-12-23 的 npx 缓存事故与修复见 §5.8；告警与待办见 §5.10。
 - **项目 Skill**：2026-12-16 安装 `.agents/skills/software-craft-glossary/`（上游 <https://github.com/Learnmore-smart/software-craft-glossary>，commit `c2de6c2`，MIT，435 terms）。`AGENTS.md` 已加入固定流程：用户反馈界面卡顿 / 操作手感怪 / 页面选项太复杂 / 局部报错拖垮全站 / 怀疑测试假通过时，先调用 `software-craft-glossary`，按 `references/wokwise-feedback-playbook.md` 路由选 1–3 个术语，直接改代码并验证，再用大白话说明用了什么做法。
 - **下一轮计划**：ep11 已排 2026-12-26；队列下一集是 ep12 `pepper-pork-stir-fry` → scheduledFor 2026-12-27（TikTok 08:00 / X 04:00 待排，render=true），12-25 10:30 的 Windows 任务会领取它，不要提前重跑。
 - **2026-12-22 增长基础已落地**：Vercel Web Analytics 已启用并接入 `<Analytics />`；`public/robots.txt` 与 40 条 canonical URL 的 `public/sitemap.xml` 已生成；ep10 起社媒文案带 `utm_source`（ep1–9 已预约的线上文案不改）。上线 commit `3d6bc29`；2026-12-23 的排期稳定性修复也已提交（§5.8）。后续任务：连续 7 天看 Vercel Web Analytics，等数据选一个入口/CTA 实验，监控每日排期、审核视频静帧、补新一季内容。
 - **2026-12-24 评审修复已落地**：`src/school/pageMeta.ts` 统一 40 页 title/description/canonical/og:url（详情来自内容记录、unknown id 不给 canonical）；CI 增加 `test:social` 与 `test:e2e`；清掉 a7S 模板死代码并把 `AGENTS.md` 重写为 Wokwise 专属规则；详细数字与验证见 §5.9。没有改社媒账本或既有预约。
+- **2026-12-24 失败邮件告警已接入、待本机配置**：Windows 任务 action 现为 `scripts/social/daily-with-alert.mjs`（内部运行原 daily）；真实失败立即尝试 Gmail SMTP 邮件到默认 `zfw1989@gmail.com`，成功与队列用尽（exit 2）不发信。密码只以 DPAPI 密文存仓库外 `%LOCALAPPDATA%\Wokwise\mail-alert.json`，尚未创建；请用户在自己的终端运行 `pnpm run social:setup-alert`（隐藏输入 Gmail 应用专用密码）再 `pnpm run social:test-alert`。详见 §5.10。
 
 ---
 
@@ -49,7 +50,7 @@
   pnpm run lint          # Biome；social runtime 有 warning/info 但 exit 0
   pnpm run typecheck     # 生成路由 + tsc --noEmit
   pnpm run test:app      # 31 个 Node 测试（逻辑、元数据、discovery）
-  pnpm run test:social   # 9 个短视频队列/文案/排期状态测试
+  pnpm run test:social   # 19 个短视频队列/文案/排期状态/失败告警测试
   pnpm run test:e2e      # 19 个 Playwright（本地 Chrome，约 1.2 分钟；CI 用 Chromium）
   pnpm test              # build → typecheck → test:app → test:social → test:e2e
   pnpm run build:pages   # GitHub Pages 静态导出
@@ -57,7 +58,7 @@
 
   - 完整 `pnpm test` 需要几分钟；执行 Playwright 前会等开发服务器，别重复起 dev（端口 5174）。
   - `pnpm run typecheck` 可能改写 `src/routeTree.gen.ts`（移除末尾类型声明）；跑完可 `git checkout -- src/routeTree.gen.ts`。当前工作区已还原干净。
-  - 测试数据在 `tests/school/`（31，含 `logic.test.ts` 与 `metadata.test.ts`） + `tests/social/automation.test.mjs`（9） + `tests/e2e/wokwise.spec.ts`（19）。
+  - 测试数据在 `tests/school/`（31，含 `logic.test.ts` 与 `metadata.test.ts`） + `tests/social/automation.test.mjs`（9） + `tests/social/mail-alert.test.mjs`（10） + `tests/e2e/wokwise.spec.ts`（19）。
 - **Git 推送坑**：普通 `git push` 当前常报 `Recv failure: Connection was reset`；`gh api` 正常。上次 c2e1255 是用 **GitHub Git Data API**（`gh api … git/blobs` → `git/trees` → `git/commits` → `PATCH git/refs/heads/main`）发布的，随后本地重建/对齐对象并把 `refs/remotes/origin/main` 指到远端 commit，所以 `git status -sb` 为 `## main...origin/main` 干净。
   - 以后先尝试：`$env:GIT_CONFIG_GLOBAL='NUL'; $env:GIT_CONFIG_SYSTEM='NUL'; git -c credential.helper= -c "credential.helper=!gh auth git-credential" push origin main`。
   - 若仍网络重置：可重试或走 GitHub API。Git Data 创建 commit 时日期要 RFC3339（如 `+08:00`）；2026-12-22 实测 GitHub 保留 `+0800` 时区，但会去掉 message 末尾的换行，导致 SHA 与本地 commit 不同；要同步本地需要按 API 返回的 tree/parents/message/metadata 重建 raw commit 并 `git hash-object -w -t commit --stdin`，再用 `git update-ref` 对齐 main / origin/main，别直接 force push。
@@ -81,7 +82,7 @@
 - `.agents/skills/software-craft-glossary/`：Software Craft Glossary skill（435 术语，MIT）；本地在 `SKILL.md` 加了中文触发词与 Wokwise overlay，并新增 `references/wokwise-feedback-playbook.md`（五类反馈 → 术语文件路由 + 验证钩子）。
 - `docs/screenshots/`：产品截图（含 `feedback.png`、桌面/移动/暗色等）。
 - `scripts/build-pages.mjs`, `scripts/build-vercel.mjs`：静态导出；`scripts/generate-routes.mjs`, `scripts/generate-discovery.mjs`, `scripts/test.mjs`。
-- `scripts/social/`、`social/`：短视频自动化（见 §5）；`scripts/social/links.mjs` 提供 UTM recipe URL 与 `xCharacterCount`。
+- `scripts/social/`、`social/`：短视频自动化（见 §5）；`scripts/social/links.mjs` 提供 UTM recipe URL 与 `xCharacterCount`。失败告警在 `scripts/social/daily-with-alert.mjs`、`mail-alert.mjs`、`setup-mail-alert.ps1`（§5.10）。
 
 ### 已做且必须保留的 UX/行为
 - 菜谱/Heritage **整卡可点**：标题 `.dish-title-link::after` 拉伸层；“See recipe / Read the story”是 `span aria-hidden`，不是第二个可聚焦链接；心形 Save 独立可点不跳转。
@@ -128,6 +129,7 @@
   - 参数：`--plan`（不改 state；仍会追加一行日志）、`--today=YYYY-MM-DD`、`--now=<ISO>`、`--force-render`。默认用真实时间。
   - 排完写 `entry.*.status='scheduled'`、`completedRunDate/lastCompletedRunDate`。日志在 `social/logs/YYYY-MM-DD.log`（ignored）。
   - 失败行为：当前平台 `status='failed'` + error 字段并 exit 1；下次同一天/以后重跑优先处理 partial，已成功平台 skip。若 queue 全排完，日志 `QUEUE EXHAUSTED — …Add more episodes…` 并 exit code **2**。
+- `scripts/social/daily-with-alert.mjs`：Windows 任务实际 action（2026-12-24 起）；包住 daily 子进程，25 分钟超时；exit 0 / exit 2 不发信，仅真实失败发邮件。`mail-alert.mjs` 负责脱敏、DPAPI 解密、Gmail SMTP 与 `--test`。详见 §5.10。
 - `scripts/social/render-video.mjs`：
   - `node scripts/social/render-video.mjs social/episodes/004-hand-torn-cabbage.json --stills`（静帧）；不加 `--stills` 渲染完整 MP4。可 `--fps`、`--out`。
   - 纯本地：Windows SAPI Zira（`scripts/social/tts.ps1`）→ ffmpeg 处理音频/视频；Playwright Chromium 逐帧渲染；ffmpeg 在 `C:\Users\wzf\AppData\Local\Microsoft\WinGet\Links\ffmpeg.exe`，可用 `FFMPEG_PATH/FFPROBE_PATH` 覆盖；SAPI 用 `Microsoft Zira Desktop`。
@@ -142,8 +144,8 @@
   - **X 清理注意**：失败尝试若已在 textarea 写了草稿，关 tab 会弹 Edge `是否离开网站?`（“你所做的更改可能未保存。”）。先确认只是自己失败尝试的未发草稿（不要点主按钮），清空 textarea（native setter + input）+ 关闭弹层后再 `tabs close`。`browser.closeTabs` 仍吞 close 超时错误。2026-12-22 两次失败遗留的 tab 1902454560 / 1902454562 已清理，Wokwise 无残留标签；X 预排期列表只读确认 ep8/ep9 各一次。
   - 近期修复的坑（保留）：不要直接新开 `/compose/post`，有时空白/“Try again”；开 X 标签多了要关闭旧的。X 排期按钮状态读 `{domDisabled, ariaDisabled, label}`，仅拒绝 `domDisabled===true || ariaDisabled==='true' || !label`。TikTok `button` 文本用中文界面；界面变英文要同步选择器。
 - Windows Task Scheduler：
-  - Name `Wokwise Daily Social Scheduler`，State Ready；action `C:\dev\.nodejs\node.exe` arguments `"E:\Font-End-Projects\Github-Projects\will.iam\scripts\social\daily.mjs"`，WorkingDirectory = repo；Trigger Daily 10:30；Principal `wzf` interactive limited；AllowStartIfOnBatteries / DontStopIfGoingOnBatteries / StartWhenAvailable / MultipleInstances IgnoreNew / 30m limit。
-- 最近一次：2026-12-23 10:30 自动运行因旧 npx 缓存里的依赖消失而失败（LastTaskResult=1，未生成日志）；10:53 手动补排 ep10 遇到 X 长度守卫误拒与 picker 超时后，11:03:42 的幂等验证成功，`LastTaskResult=0`，`NextRunTime=2026-12-24 10:30:00`。当时 state 到 ep10（历史）；2026-12-24 10:30 自动运行成功，ep11 全平台 scheduled，最新事实见 §5.2 / §5.8。10:30 trigger 未改：只负责领取/预约下一集，真正发布时间看 queue/state 的 08:00 / 04:00。Description 已移除旧时刻。改脚本/状态时无需重新注册任务，只要路径不变。
+  - Name `Wokwise Daily Social Scheduler`，State Ready；action `C:\dev\.nodejs\node.exe` arguments `"E:\Font-End-Projects\Github-Projects\will.iam\scripts\social\daily-with-alert.mjs"`（2026-12-24 15:01 起；之前是 `daily.mjs`），WorkingDirectory = repo；Trigger Daily 10:30；Principal `wzf` interactive limited；AllowStartIfOnBatteries / DontStopIfGoingOnBatteries / StartWhenAvailable / MultipleInstances IgnoreNew / 30m limit。
+- 最近一次：2026-12-23 10:30 自动运行因旧 npx 缓存里的依赖消失而失败（LastTaskResult=1，未生成日志）；10:53 手动补排 ep10 遇到 X 长度守卫误拒与 picker 超时后，11:03:42 的幂等验证成功，`LastTaskResult=0`，`NextRunTime=2026-12-24 10:30:00`。当时 state 到 ep10（历史）；2026-12-24 10:30 自动运行成功，ep11 全平台 scheduled；15:01:49 改用告警 wrapper 后手动幂等验证成功（LastTaskResult=0、NextRunTime=2026-12-25 10:30:00，state 不变），最新事实见 §5.2 / §5.8 / §5.10。10:30 trigger 未改：只负责领取/预约下一集，真正发布时间看 queue/state 的 08:00 / 04:00。Description 已移除旧时刻。改脚本/状态时无需重新注册任务，只要路径不变。
   - 前提：电脑开机联网、`wzf` 登录、Edge 登录、**美国 VPN**。若某天 10:30 没跑：当天下一集不会自动排，后续手动 `node scripts/social/daily.mjs` 只往前排**一集**，不会一次补多天。已由平台排好的帖子不受本机关机影响，平台定时发布。
 
 ### 5.2 当前状态（截至 2026-12-24 10:45）
@@ -251,7 +253,18 @@
 - **CI/文档**：`.github/workflows/ci.yml` 在原有 lint/typecheck/test:app/build/build:pages/build:vercel 之外运行 test:social；随后安装 Playwright Chromium，并以 `PLAYWRIGHT_CHANNEL=chromium` 跑 `test:e2e`。README 两个语言版本改为 31 / 9 / 19 并补 CI 说明，判定已预约集数不再硬编码。GitHub repository description 也从旧的 16 recipes 更新为当前 19。
 - **模板清理**：删除 28 个不再引用的 a7S 模板路径（`src/admin`、`src/media`、`src/studio`、`src/legal`、`src/components`、`src/features`、`migrations/`、`media/`、`site.config.json`、`starter.json`、`.dev.vars.example`、Cloudflare 部署脚本与模板文档等）；`src/seo.ts` 只留 robots/sitemap 需要的函数；`vite.config.ts` 去掉模板 globals；`cloudflare.config.ts` 缩成最小无服务 Worker 配置（可选 `pnpm build` 仍通过）；`src/server.ts` 简化。`AGENTS.md` 整篇重写为 Wokwise 专属规则，保留 feedback→software-craft-glossary 的固定流程、local-first、Analytics 限制、Heritage 边界、设计 tokens、每日排期安全纪律与验证命令。
 - **验证（2026-12-24 14:15）**：`lint` exit 0（既有 11 warnings / 5 infos）、`typecheck` exit 0、`test:app` 31 pass / 0 fail、`test:social` 9 pass / 0 fail、`test:e2e` 19 passed（约 1.2 分钟）、`build:pages` / `build:vercel` / `build` 均 exit 0。静态导出 40 页 + `404.html` + Google 验证 HTML，共 42 个 HTML；`src/routeTree.gen.ts` 的生成 churn 已还原。
-- 仍开放：12/24 15:10 复核 Bing（canonical 现已补齐；若仍“能获取但无法处理”再找支持渠道）、12/24 18:00 复核 GSC 索引、12/29 结合数据选一个 CTA 实验；失败即时告警仍需先让用户选通道。
+- 仍开放：12/24 15:10 复核 Bing（canonical 现已补齐；若仍“能获取但无法处理”再找支持渠道）、12/24 18:00 复核 GSC 索引、12/29 结合数据选一个 CTA 实验；失败即时告警通道已由用户选定 Gmail 并已接入，见 §5.10（待用户本机配置后真实发信）。
+
+### 5.10 每日任务失败邮件告警（2026-12-24）
+
+- 用户选择邮件通道（m03528）；目标：10:30 Windows 任务**真实失败就发**，成功不打扰，10:45 DSH 复查继续兜底。没有改 daily 的排期逻辑，`social/state.json` 未动。
+- Windows 任务 `Wokwise Daily Social Scheduler` 的 action 从 `scripts/social/daily.mjs` 改成 `scripts/social/daily-with-alert.mjs`；Execute 仍为 `C:\dev\.nodejs\node.exe`，WorkingDirectory 仍为仓库，触发时间 / Principal / 设置不变。改前完整 XML 备份在 `C:\Users\wzf\AppData\Local\Wokwise\backups\Wokwise Daily Social Scheduler-2026-12-24-pre-alert.xml`。
+- `scripts/social/daily-with-alert.mjs`: 使用原来的 node 和参数 spawn `scripts/social/daily.mjs`，25 分钟子进程超时（先 terminate，5 秒后 SIGKILL）；stdout 继承并写回 stderr 尾部最多 12000 字符。`classifyOutcome`: exit 0 = `success`；exit 2（队列用尽）= `queue-exhausted`，两者不发信；其他包括 signal / timeout / spawn 异常 = `failure`，写一封包含上海日期、退出码/时长、state 摘要与该日日志尾部（6000 字符）的邮件并尝试发送。发送成功在当日 log 追加 `[mail-alert] failure email sent for ... (messageId: ...)`；发送失败也只追加脱敏错误并 console.error，不改原失败退出码。日志读不到也会发信。
+- `scripts/social/mail-alert.mjs`: 主题前缀 `Wokwise daily scheduling FAILED`；`sanitizeAlertText` 去 ANSI 并脱敏 cookie / authorization / password / token / api key / secret / bearer；`buildDailyFailureEmail` / `buildTestEmail`；配置 `version:1, account, recipient, passwordDpapi`；密码是 CurrentUser DPAPI 密文，解密走 powershell.exe 的 stdin，不落磁盘明文；Nodemailer SMTP 为 `smtp.gmail.com:465` secure。`node scripts/social/mail-alert.mjs --test` 发测试邮件，缺配置则 exit 1。
+- `scripts/social/setup-mail-alert.ps1`: 用 `Read-Host -AsSecureString` 隐藏输入 Google 应用专用密码，去空白并校验 16 位字母数字，DPAPI 加密，无 BOM JSON 写到 `%LOCALAPPDATA%\Wokwise\mail-alert.json`（仓库外）；默认 account/recipient 均 `zfw1989@gmail.com`。需先在 https://myaccount.google.com/apppasswords 创建应用专用密码（要求两步验证）；**绝不能在聊天里发密码或提交该文件**。临时目录 + dummy 密码验证过读写/解密 roundtrip 成功，临时文件已删。**真实配置尚未创建，真实邮件尚未发送**。
+- 新增 `tests/social/mail-alert.test.mjs`（10 tests：日期/分类/脱敏/邮件内容、成功与 queue-exhausted 不发信、失败发信并写 log、投递失败保留退出码 7、spawn 崩溃无 log 仍发、缺配置报错、DPAPI roundtrip、transport factory）；`pnpm run test:social` 跑 automation + mail-alert 共 **19 pass / 0 fail**。`pnpm run lint` exit 0（既有 11 warnings / 5 infos）。`node scripts/social/daily-with-alert.mjs --plan` exit 0 且不发信。
+- 任务切换后 15:01:49 通过 `Start-ScheduledTask` 跑了一次（当天已完成，安全）：幂等日志 `Already completed a daily run for 2026-12-24; nothing to do.`，LastTaskResult=0、NextRunTime=2026-12-25 10:30:00，未新增预约、state 不变。真实失败路径由单测覆盖，尚未向真实 Gmail 发过信。
+- 用户下一步（自己终端）：`pnpm run social:setup-alert` 然后 `pnpm run social:test-alert`。之后测试邮件发送成功才算 Gmail 通道端到端验证；未配置前失败不会收到即时报。
 
 ---
 
@@ -277,3 +290,4 @@ Get-Content 'social/logs\<today>.log' -Tail 30 -ErrorAction SilentlyContinue
 4. **赛季续期**：16 集排完后需要新增 episode + queue（或用户指示换其他内容/平台）。
 5. **非紧急 backlog**：save/unsave undo、reset undo、更多多语言、更多反馈数据/邮件列表等均未要求，先与用户确认再做。
 6. **Skill 上游更新**：改 `.agents/skills/software-craft-glossary/` 前先看本地 overlay / playbook；重拉上游会覆盖 `SKILL.md` 的中文 description 与 Wokwise overlay，需重新合入。
+7. **本机失败邮件告警配置**：运行 `pnpm run social:setup-alert` 输入 Gmail 应用专用密码（隐藏输入，不入聊天/仓库），再 `pnpm run social:test-alert` 验证；见 §5.10。

@@ -28,10 +28,13 @@
     "typecheck": "node scripts/generate-routes.mjs && tsc --noEmit",
     "test": "node scripts/test.mjs",
     "test:app": "node --import ./tests/ts-resolution.mjs --test ./tests/school/logic.test.ts ./tests/school/metadata.test.ts",
-    "test:social": "node --test ./tests/social/automation.test.mjs",
+    "test:social": "node --test ./tests/social/automation.test.mjs ./tests/social/mail-alert.test.mjs",
     "test:e2e": "playwright test",
     "social:render": "node scripts/social/render-video.mjs",
-    "social:daily": "node scripts/social/daily.mjs"
+    "social:daily": "node scripts/social/daily.mjs",
+    "social:daily-with-alert": "node scripts/social/daily-with-alert.mjs",
+    "social:setup-alert": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/social/setup-mail-alert.ps1",
+    "social:test-alert": "node scripts/social/mail-alert.mjs --test"
   },
   "dependencies": {
     "@tanstack/react-router": "1.171.0",
@@ -51,6 +54,7 @@
     "@vitejs/plugin-react": "6.3.1",
     "cf": "1.0.0",
     "huashu-chrome": "1.4.2",
+    "nodemailer": "11.1.0",
     "typescript": "~5.9.0",
     "vite": "8.4.2"
   },
