@@ -3,7 +3,7 @@
   "timezone": "Asia/Shanghai",
   "tiktokTime": "08:00",
   "xTime": "04:00",
-  "lastCompletedRunDate": "2026-12-23",
+  "lastCompletedRunDate": "2026-12-24",
   "episodes": {
     "tomato-egg-3-habits": {
       "episode": 1,
@@ -179,6 +179,24 @@
         "confirmation": "将于 2026年12月25日周五 4:00 发送"
       },
       "completedRunDate": "2026-12-23"
+    },
+    "steamed-sea-bass-pure": {
+      "episode": 11,
+      "title": "Pure steam, exact timing: 3 habits for Cantonese steamed sea bass",
+      "scheduledFor": "2026-12-26",
+      "tiktok": {
+        "status": "scheduled",
+        "date": "2026-12-26",
+        "time": "08:00",
+        "confirmation": "2026-12-26"
+      },
+      "x": {
+        "status": "scheduled",
+        "date": "2026-12-26",
+        "time": "04:00",
+        "confirmation": "将于 2026年12月26日周六 4:00 发送"
+      },
+      "completedRunDate": "2026-12-24"
     }
   }
 }
