@@ -131,20 +131,22 @@ node scripts/social/daily.mjs --today=2026-12-16 --plan   # inspect a specific d
 - Rendering uses the installed `ffmpeg`, the local Windows `Microsoft Zira Desktop` voice, and Playwright's Chromium. Results go to `social/out/<slug>/final.mp4` with `captions.srt` and `meta.json`; these large generated files and run logs are gitignored. The source of truth for what was already scheduled is [`social/state.json`](social/state.json).
 - Publishing drives **TikTok Studio** and **X** natively through `huashu-chrome` and the signed-in local Edge profile. No platform passwords, cookies or API keys are stored in this repository. The current workflow expects the US VPN for TikTok Studio and the installed `huashu-chrome` browser extension; the helper code is in [`scripts/social/`](scripts/social/).
 - One daily run claims the next unscheduled (or partially scheduled) episode and — from 2026-12-18 — books TikTok at **08:00** and X at **04:00**, Asia/Shanghai time; episodes 1–4 keep their original 10:10/10:15 slots. In winter these new times fall on the previous US day at 19:00 ET / 16:00 PT (TikTok) and 15:00 ET / 12:00 PT (X); after US daylight saving, the same Beijing times are one hour later in US local time. The date in `scheduledFor` is always the Asia/Shanghai date. See [`HANDOFF.md`](HANDOFF.md) §5.4 for the sources behind the choice. After each platform succeeds its state is persisted, so a retry skips what is already booked instead of posting it twice. Failures are logged to `social/logs/YYYY-MM-DD.log` and the same run can be retried safely. Native platform UI changes can require selector updates, and the queue ends after episode 16 until new films are added.
-- On this Windows account the Task Scheduler task **Wokwise Daily Social Scheduler** runs `node scripts/social/daily.mjs` every day at **10:30** local time (China Standard Time) while the user is signed in. It needs the computer awake, online, Edge signed in to both accounts, and the US VPN active. Episodes 1–9 are booked through 24 December 2026; later runs add the following episodes one day ahead in the remaining queue. The 10:30 trigger is only the booking job's run time, not the publication time.
+- On this Windows account the Task Scheduler task **Wokwise Daily Social Scheduler** runs `node scripts/social/daily.mjs` every day at **10:30** local time (China Standard Time) while the user is signed in. It needs the computer awake, online, Edge signed in to both accounts, and the US VPN active. `social/state.json` is the authoritative record of which episodes and dates are already booked (see [HANDOFF.md](HANDOFF.md) §5.2 for the current snapshot); later runs add the following episodes one day ahead in the remaining queue. The 10:30 trigger is only the booking job's run time, not the publication time.
 
 ### Checks
 
 ```sh
 pnpm run lint         # Biome check
 pnpm run typecheck    # generate routes + tsc --noEmit
-pnpm run test:app     # 27 Node logic tests (data, search, filters, progress, timers, heritage, discovery, feedback)
-pnpm run test:social  # 7 automated checks for the social video queue, copy limits and schedule state
-pnpm run test:e2e     # 18 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, heritage, analytics, mobile, dark)
-pnpm test             # build → typecheck → test:app → test:e2e
+pnpm run test:app     # 31 Node tests (logic, metadata, discovery)
+pnpm run test:social  # 9 automated checks for the social video queue, copy limits and schedule state
+pnpm run test:e2e     # 19 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, heritage, analytics, metadata, mobile, dark)
+pnpm test             # build → typecheck → test:app → test:social → test:e2e
 pnpm run build:pages  # static export used by the GitHub Pages workflow
 pnpm run generate:discovery # regenerate public/robots.txt and public/sitemap.xml from route data
 ```
+
+CI runs lint, typecheck, `test:app`, `test:social`, both static builds and `test:e2e` in Playwright Chromium (`PLAYWRIGHT_CHANNEL=chromium`). Local `test:e2e` uses installed Google Chrome by default.
 
 ### Stack and structure
 

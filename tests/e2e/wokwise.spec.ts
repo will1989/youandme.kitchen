@@ -568,3 +568,18 @@ test.describe('dark appearance', () => {
     await expect(page.locator('.care-dish-grid .dish-card')).toHaveCount(8)
   })
 })
+
+test('cookbook, lesson, and heritage detail pages carry their own canonical and share metadata', async ({ page }) => {
+  const cases = [
+    { path: '/cook/tomato-egg', title: 'Tomato & Egg Stir-Fry Recipe · Wokwise' },
+    { path: '/learn/heat', title: "Lesson 2: Read your wok's heat · Wokwise" },
+    { path: '/heritage/yam-lotus-congee', title: 'Chinese Yam & Lotus Seed Congee · Food as care · Wokwise' },
+  ]
+  for (const { path, title } of cases) {
+    await openApp(page, path)
+    await expect(page).toHaveTitle(title)
+    const canonical = `https://youandme.pub${path}/`
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical)
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical)
+  }
+})

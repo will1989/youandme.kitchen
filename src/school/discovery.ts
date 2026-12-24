@@ -1,4 +1,4 @@
-import { type RobotsFlags, renderRobotsTxt, renderSitemapXml } from '../seo.ts'
+import { renderRobotsTxt, renderSitemapXml } from '../seo.ts'
 import { LESSONS, RECIPES } from './data.ts'
 import { HERITAGE_RECIPES } from './heritage.ts'
 import { SITE_ORIGIN } from './share.ts'
@@ -17,11 +17,9 @@ export const SITE_PATHS = [
   '/feedback/',
 ] as const
 
-export function renderDiscoveryFiles(
-  flags?: RobotsFlags,
-): Record<'robots.txt' | 'sitemap.xml', string> {
+export function renderDiscoveryFiles(): Record<'robots.txt' | 'sitemap.xml', string> {
   return {
-    'robots.txt': renderRobotsTxt(SITE_ORIGIN, flags),
+    'robots.txt': renderRobotsTxt(SITE_ORIGIN),
     'sitemap.xml': renderSitemapXml(
       SITE_ORIGIN,
       SITE_PATHS.map((path) => ({ path })),

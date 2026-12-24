@@ -1,25 +1,26 @@
 # Wokwise 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-24 10:45（Asia/Shanghai）
+> 最近更新：2026-12-24 14:25（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
 
 - **产品**：Wokwise — 面向外国人的英文优先、本地优先中餐互动课。slogan：**Chinese cooking, finally made clear.**
 - **工作区**：`E:\Font-End-Projects\Github-Projects\will.iam`（Windows）
-- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（2026-12-24 10:45 每日运行后更新账本与交接，ep11 见 §5.2；前一条 `bad6b38` 是 12-23 GSC 曝光记录，代码基线 `22573ba` 见 §5.8）。
+- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（2026-12-24 下午完成评审修复与模板清理，见 §5.9；上午的每日运行账本更新见 §5.2 / §5.8）。
 - **线上**：<https://youandme.pub/>（Vercel，主域）；<https://will1989.github.io/youandme.kitchen/>（GitHub Pages 镜像，带子路径）。
 - **仓库**：<https://github.com/will1989/youandme.kitchen>（public）。`gh` 已登录 `will1989`，有 `repo`、`workflow` 权限。
 - **当前完成的三条线**：
   1. Wokwise 产品本体：6 节课、19 道菜、11 个技法、15 个食材、8 篇 Heritage 专题、My Kitchen、cook-along 计时。
   2. 反馈入口：<https://youandme.pub/feedback/> 已上线；3 个 GitHub Issue 表单 + 免账号邮件入口；菜谱/Heritage 页有上下文反馈链接。
   3. 每日短视频自动化：16 集英文竖屏短片脚本、渲染器、TikTok/X 原生排期适配器、Windows 计划任务全部已做并提交。
-- **2026-12-22 增菜**：在 `src/school/recipes.ts` 的 fish-fragrant-eggplant 后、braised-pork-belly 前新增 `fish-fragrant-pork`（鱼香肉丝，L2，30 min）、`kung-pao-chicken`（宫保鸡丁，L2，25 min）、`sweet-sour-pork-tenderloin`（糖醋里脊，L3，50 min，Weekend fry）。三道均非 starter、非素食，复用既有 11 技法/15 食材，没有新增技法或食材 ID；cookbook 从 16 增至 19（当时逻辑测试 25 个；本轮新增 discovery 检查后为 27 个）。页面文案、meta 描述与 `site.config.json` 的计数均改为 19 / 由 `RECIPES.length` 派生。
+- **2026-12-22 增菜**：在 `src/school/recipes.ts` 的 fish-fragrant-eggplant 后、braised-pork-belly 前新增 `fish-fragrant-pork`（鱼香肉丝，L2，30 min）、`kung-pao-chicken`（宫保鸡丁，L2，25 min）、`sweet-sour-pork-tenderloin`（糖醋里脊，L3，50 min，Weekend fry）。三道均非 starter、非素食，复用既有 11 技法/15 食材，没有新增技法或食材 ID；cookbook 从 16 增至 19（当时逻辑测试 25 个；本轮新增 metadata 后 `test:app` 共 31 个，见 §5.9）。页面文案和 meta 描述均改为 19 / 由 `RECIPES.length` 派生（模板 `site.config.json` 已在 §5.9 删除）。
 - **本机任务**：Windows Task Scheduler `Wokwise Daily Social Scheduler` 处于 Ready；2026-12-24 10:30 自动运行成功：LastRunTime 10:30:01、LastTaskResult=0，`NextRunTime=2026-12-25 10:30:00`。ep11 `steamed-sea-bass-pure` 已排 2026-12-26 的 TikTok 08:00 / X 04:00；该 10:30 是预约作业的运行时间，不是发帖时间。2026-12-23 的 npx 缓存事故与修复见 §5.8。
 - **项目 Skill**：2026-12-16 安装 `.agents/skills/software-craft-glossary/`（上游 <https://github.com/Learnmore-smart/software-craft-glossary>，commit `c2de6c2`，MIT，435 terms）。`AGENTS.md` 已加入固定流程：用户反馈界面卡顿 / 操作手感怪 / 页面选项太复杂 / 局部报错拖垮全站 / 怀疑测试假通过时，先调用 `software-craft-glossary`，按 `references/wokwise-feedback-playbook.md` 路由选 1–3 个术语，直接改代码并验证，再用大白话说明用了什么做法。
 - **下一轮计划**：ep11 已排 2026-12-26；队列下一集是 ep12 `pepper-pork-stir-fry` → scheduledFor 2026-12-27（TikTok 08:00 / X 04:00 待排，render=true），12-25 10:30 的 Windows 任务会领取它，不要提前重跑。
 - **2026-12-22 增长基础已落地**：Vercel Web Analytics 已启用并接入 `<Analytics />`；`public/robots.txt` 与 40 条 canonical URL 的 `public/sitemap.xml` 已生成；ep10 起社媒文案带 `utm_source`（ep1–9 已预约的线上文案不改）。上线 commit `3d6bc29`；2026-12-23 的排期稳定性修复也已提交（§5.8）。后续任务：连续 7 天看 Vercel Web Analytics，等数据选一个入口/CTA 实验，监控每日排期、审核视频静帧、补新一季内容。
+- **2026-12-24 评审修复已落地**：`src/school/pageMeta.ts` 统一 40 页 title/description/canonical/og:url（详情来自内容记录、unknown id 不给 canonical）；CI 增加 `test:social` 与 `test:e2e`；清掉 a7S 模板死代码并把 `AGENTS.md` 重写为 Wokwise 专属规则；详细数字与验证见 §5.9。没有改社媒账本或既有预约。
 
 ---
 
@@ -47,16 +48,16 @@
   ```sh
   pnpm run lint          # Biome；social runtime 有 warning/info 但 exit 0
   pnpm run typecheck     # 生成路由 + tsc --noEmit
-  pnpm run test:app      # 27 个 Node 逻辑测试
+  pnpm run test:app      # 31 个 Node 测试（逻辑、元数据、discovery）
   pnpm run test:social   # 9 个短视频队列/文案/排期状态测试
-  pnpm run test:e2e      # 18 个 Playwright（Chrome，约 60s）
+  pnpm run test:e2e      # 19 个 Playwright（本地 Chrome，约 1.2 分钟；CI 用 Chromium）
   pnpm test              # build → typecheck → test:app → test:social → test:e2e
   pnpm run build:pages   # GitHub Pages 静态导出
   ```
 
   - 完整 `pnpm test` 需要几分钟；执行 Playwright 前会等开发服务器，别重复起 dev（端口 5174）。
   - `pnpm run typecheck` 可能改写 `src/routeTree.gen.ts`（移除末尾类型声明）；跑完可 `git checkout -- src/routeTree.gen.ts`。当前工作区已还原干净。
-  - 测试数据在 `tests/school/`（27） + `tests/social/automation.test.mjs`（9） + `tests/e2e/wokwise.spec.ts`（18）。
+  - 测试数据在 `tests/school/`（31，含 `logic.test.ts` 与 `metadata.test.ts`） + `tests/social/automation.test.mjs`（9） + `tests/e2e/wokwise.spec.ts`（19）。
 - **Git 推送坑**：普通 `git push` 当前常报 `Recv failure: Connection was reset`；`gh api` 正常。上次 c2e1255 是用 **GitHub Git Data API**（`gh api … git/blobs` → `git/trees` → `git/commits` → `PATCH git/refs/heads/main`）发布的，随后本地重建/对齐对象并把 `refs/remotes/origin/main` 指到远端 commit，所以 `git status -sb` 为 `## main...origin/main` 干净。
   - 以后先尝试：`$env:GIT_CONFIG_GLOBAL='NUL'; $env:GIT_CONFIG_SYSTEM='NUL'; git -c credential.helper= -c "credential.helper=!gh auth git-credential" push origin main`。
   - 若仍网络重置：可重试或走 GitHub API。Git Data 创建 commit 时日期要 RFC3339（如 `+08:00`）；2026-12-22 实测 GitHub 保留 `+0800` 时区，但会去掉 message 末尾的换行，导致 SHA 与本地 commit 不同；要同步本地需要按 API 返回的 tree/parents/message/metadata 重建 raw commit 并 `git hash-object -w -t commit --stdin`，再用 `git update-ref` 对齐 main / origin/main，别直接 force push。
@@ -71,11 +72,11 @@
 
 ### 目录/职责
 - `src/school/`：
-  - 数据/逻辑：`types.ts`, `recipes.ts`(19), `lessons.ts`(6), `guides.ts`(11 技法/15 食材), `heritage.ts`(8), `logic.ts`, `store.ts`, `feedback.ts`, `share.ts`, `discovery.ts`（站点 40 条 canonical path 与 robots/sitemap 生成）。
+  - 数据/逻辑：`types.ts`, `recipes.ts`(19), `lessons.ts`(6), `guides.ts`(11 技法/15 食材), `heritage.ts`(8), `logic.ts`, `store.ts`, `feedback.ts`, `share.ts`, `pageMeta.ts`（40 页 head 元数据的唯一数据源）, `discovery.ts`（站点 40 条 canonical path 与 robots/sitemap 生成）。
   - 页面组件：`HomePage.tsx`, `LearnPage.tsx`, `LessonPage.tsx`, `CookPage.tsx`, `RecipePage.tsx`, `PantryPage.tsx`, `MyKitchenPage.tsx`, `HeritagePage.tsx`, `HeritageRecipePage.tsx`, `FeedbackPage.tsx`, `components.tsx`, `icons.tsx`, `illustrations.tsx`。
 - `src/routes/`：TanStack Start 文件路由；`__root.tsx` 管 SSR head、hydrate progress、`html[data-hydrated=true]`、页脚；`<Analytics />` 挂在 `<Scripts />` 前。
 - `src/style.css`：唯一大样式文件（各页面、暗色、移动、动效、feedback、social 独立 CSS 不在这里）。
-- `public/og/wokwise-og.png`：1200×630 OG/Twitter 图；`site.config.json`；`public/robots.txt`、`public/sitemap.xml` 是 generated discovery files。
+- `public/og/wokwise-og.png`：1200×630 OG/Twitter 图；`public/robots.txt`、`public/sitemap.xml` 是 generated discovery files。
 - `.github/ISSUE_TEMPLATE/`：`bug-report.yml`、`recipe-feedback.yml`、`content-suggestion.yml`、`config.yml`。
 - `.agents/skills/software-craft-glossary/`：Software Craft Glossary skill（435 术语，MIT）；本地在 `SKILL.md` 加了中文触发词与 Wokwise overlay，并新增 `references/wokwise-feedback-playbook.md`（五类反馈 → 术语文件路由 + 验证钩子）。
 - `docs/screenshots/`：产品截图（含 `feedback.png`、桌面/移动/暗色等）。
@@ -92,9 +93,10 @@
 - OG 分享：`shareMeta({title,description,path?,type?})` 输出完整 og/twitter；og:image `https://youandme.pub/og/wokwise-og.png`；X 预览可用 `?v=2` 破旧缓存。
 
 ### 测试/视觉状态
-- 上次完整 `pnpm test`（2026-12-16 基线）：**24 + 4 + 16 全 pass**，lint 仅 11 warning + 5 info（无 error），typecheck pass。2026-12-18 排期改动后 `pnpm run test:social` **5 pass**，lint 无 error。2026-12-22 X 新内联排期适配后 `pnpm run test:social` **6 pass**、`pnpm run typecheck` exit 0、`pnpm run lint` exit 0（仍是 11 warnings / 5 infos；typecheck 后又还原 `src/routeTree.gen.ts` 的自动改写）。
+- 2026-12-16 完整 `pnpm test` 基线：**24 + 4 + 16 全 pass**，lint 仅 11 warning + 5 info（无 error），typecheck pass。2026-12-18 排期改动后 `pnpm run test:social` **5 pass**，lint 无 error。2026-12-22 X 新内联排期适配后 `pnpm run test:social` **6 pass**、`pnpm run typecheck` exit 0、`pnpm run lint` exit 0（仍是 11 warnings / 5 infos；typecheck 后又还原 `src/routeTree.gen.ts` 的自动改写）。
 - 2026-12-22 增菜验证：`pnpm run test:app` **25 pass / 0 fail**；`pnpm run test:e2e` **17 pass**（约 1.5 分钟，新增三菜搜索→打开→完整步骤的 E2E，其余既有测试也通过）；`pnpm run build:pages` **Prerendered 40 pages / Exported 41 HTML files**（含 404），三条新菜路由均已生成；`pnpm run typecheck`、`pnpm run lint`、`git diff --check` 均 exit 0（lint 仍是既有 11 warnings / 5 infos）。typecheck 后已还原 `src/routeTree.gen.ts` 的自动改写。 补修首页/菜谱页/My Kitchen、route meta 与 `site.config.json` 剩余的 “sixteen” 文案后，又重跑 `test:app` 25 pass、`test:e2e` 17 pass（新增 19 文案和 description 断言）、`typecheck` exit 0、`lint` exit 0、`build:pages` 41 HTML files 且导出产物无 “sixteen”。
-- ep1–10 已有 `social/out/<slug>/final.mp4` 并被平台原生预约（仅 ep1 已人工确认上线）；ep11–16 仍只有 JSON。ep4–10 尚未做人眼逐集静帧 QA。产品截图和视频截图在临时目录不入库；`social/out/` 与 `social/logs/` 已 gitignore。
+- **2026-12-24 评审修复验证**：`test:app` 31 pass / 0 fail、`test:social` 9 pass / 0 fail、`test:e2e` 19 passed（1.2 分钟）、`typecheck` / `lint` / `build:pages` / `build:vercel` / `build` 均 exit 0；`lint` 仍是相同 baseline 11 warnings / 5 infos，详见 §5.9。
+- ep1–11 已有 `social/out/<slug>/final.mp4` 并被平台原生预约（仅 ep1 已人工确认上线）；ep12–16 仍只有 JSON。ep4–11 尚未做人眼逐集静帧 QA。产品截图和视频截图在临时目录不入库；`social/out/` 与 `social/logs/` 已 gitignore。
 - 此前遗留的无害事项：`workerd` 限制仍存在；多语言未做（有意）；save/unsave/reset 无 undo toast；`social/video-runtime.js` 还有 lint warnings 不影响 exit 0。
 
 ---
@@ -103,7 +105,7 @@
 
 - **Vercel**：team id `team_0cZIAbhKSZfAbL6A2YTep4to`，project `wokwise` id `prj_0puPaKx8XChLL2sy8Osgy8Js3ZLT`；链接 GitHub `will1989/youandme.kitchen` 的 `main`，push 自动部署。`vercel.json`：framework null, buildCommand `pnpm run build:vercel`, outputDirectory `dist-pages/client`, trailingSlash true；`scripts/build-vercel.mjs` 强制 `WOKWISE_BASE_PATH=/`。不要加 SPA catch-all。
 - **域名**：`youandme.pub`（Vercel HTTPS 已 live，www 308→apex）。DNS 在阿里云，`dnsnext.console.aliyun.com`；记录：`A @ 216.198.79.1`、`A @ 64.29.17.1`、`CNAME www → abcb33405b7b4622.vercel-dns-017.com`；注册商 HiChina，到期 2027-12-15。无需动 DNS。
-- **GitHub Pages**：`pages.yml` 每次 main push 触发；`ci.yml` 跑 lint/typecheck/test/build:pages。c2e1255 的 CI `Lint, Typecheck, Unit Tests & Build` 与 Pages 相关 checks 全 success。Pages 镜像未绑定自定义域，只作为镜像。
+- **GitHub Pages**：`pages.yml` 每次 main push 触发；`ci.yml` 跑 lint、typecheck、test:app、test:social、build、build:pages、build:vercel 与 test:e2e（Playwright Chromium）。c2e1255 的 CI `Lint, Typecheck, Unit Tests & Build` 与 Pages 相关 checks 全 success。Pages 镜像未绑定自定义域，只作为镜像。
 - **GitHub 仓库/账号**：`will1989/youandme.kitchen`；账户简介/主页 README（仓库 `will1989/will1989`）此前也更新并展示了 Wokwise 上线；这不属于本仓库当前未完成工作。
 - **社媒**：TikTok `@will_iam_51`（显示名 will），X `@will_i_am_51`（显示名 will · i am）。Edge 里均已登录。TikTok Studio 在**香港出口会 404/不支持**，当前依赖**美国西雅图 VPN**；TikTok 界面为中文，X 界面中文。
 - **已验证的线上内容**：
@@ -241,6 +243,16 @@
 - **留给用户的 X 草稿**：补排过程中留下的 X tab 1902455133 后来出现了用户自己的未发草稿（起头“2026年快要结束了，…”），不是自动化残留。不要清空、关闭或操作这个 tab；其他用户标签同理。
 - **2026-12-24 10:30 自动运行成功**：LastRunTime 10:30:01、LastTaskResult=0，NextRunTime 2026-12-25 10:30:00；`social/logs/2026-12-24.log` 记录 `Next: episode 11 … steamed-sea-bass-pure → 2026-12-26`、Rendered final.mp4 6,881,210 bytes、TikTok `scheduled` 08:00、X `scheduled` 04:00、`DONE episode 11`（02:32:37Z）。state 已写 ep11，lastCompletedRunDate=2026-12-24；这是修复后的第一次无人值守自动成功，未重排任何已预约平台。
 
+### 5.9 评审修复：页级元数据、CI 与模板清理（2026-12-24）
+
+- 动因：当日 OpenCode 评审指出详情页 title/description 写死、全站缺 canonical、CI 少跑 social/e2e、仓库仍带 a7S 模板死代码。用户批准按顺序处理；本轮只改站点与工程配置，没有改社媒账本、既有排期或平台文案。
+- **元数据**：新增 `src/school/pageMeta.ts` 作为 40 个已知页面 head 的唯一数据源。`src/routes/cook.$recipeId.tsx`、`learn.$lessonId.tsx`、`heritage.$heritageId.tsx` 的 route `head` 从各自内容记录取 title 与 description，并输出 canonical、og:url 与 share tags；7 个静态页也使用同一套页面数据。canonical 与 og:url 同为 `https://youandme.pub` 上的绝对、trailing-slash URL。40 页的 title 和 description 各自唯一；未知 recipe / lesson / heritage id 显示 not-found title，且不输出 canonical 或 og:url。
+- **测试**：新增 `tests/school/metadata.test.ts`（40 页 title/description 唯一、canonical 与 og:url 一致、三类详情由内容记录派生、unknown id 不广告 canonical）；`tests/e2e/wokwise.spec.ts` 增加详情页 canonical/og:url 测试，现共 19 条。`test:app` 脚本跑 logic + metadata 共 31 条；`tests/media/ts-resolution.mjs` 移到 `tests/ts-resolution.mjs`。
+- **CI/文档**：`.github/workflows/ci.yml` 在原有 lint/typecheck/test:app/build/build:pages/build:vercel 之外运行 test:social；随后安装 Playwright Chromium，并以 `PLAYWRIGHT_CHANNEL=chromium` 跑 `test:e2e`。README 两个语言版本改为 31 / 9 / 19 并补 CI 说明，判定已预约集数不再硬编码。GitHub repository description 也从旧的 16 recipes 更新为当前 19。
+- **模板清理**：删除 28 个不再引用的 a7S 模板路径（`src/admin`、`src/media`、`src/studio`、`src/legal`、`src/components`、`src/features`、`migrations/`、`media/`、`site.config.json`、`starter.json`、`.dev.vars.example`、Cloudflare 部署脚本与模板文档等）；`src/seo.ts` 只留 robots/sitemap 需要的函数；`vite.config.ts` 去掉模板 globals；`cloudflare.config.ts` 缩成最小无服务 Worker 配置（可选 `pnpm build` 仍通过）；`src/server.ts` 简化。`AGENTS.md` 整篇重写为 Wokwise 专属规则，保留 feedback→software-craft-glossary 的固定流程、local-first、Analytics 限制、Heritage 边界、设计 tokens、每日排期安全纪律与验证命令。
+- **验证（2026-12-24 14:15）**：`lint` exit 0（既有 11 warnings / 5 infos）、`typecheck` exit 0、`test:app` 31 pass / 0 fail、`test:social` 9 pass / 0 fail、`test:e2e` 19 passed（约 1.2 分钟）、`build:pages` / `build:vercel` / `build` 均 exit 0。静态导出 40 页 + `404.html` + Google 验证 HTML，共 42 个 HTML；`src/routeTree.gen.ts` 的生成 churn 已还原。
+- 仍开放：12/24 15:10 复核 Bing（canonical 现已补齐；若仍“能获取但无法处理”再找支持渠道）、12/24 18:00 复核 GSC 索引、12/29 结合数据选一个 CTA 实验；失败即时告警仍需先让用户选通道。
+
 ---
 
 ## 6. 交接检查清单（新会话开场可直接执行）
@@ -259,7 +271,7 @@ Get-Content 'social/logs\<today>.log' -Tail 30 -ErrorAction SilentlyContinue
 
 ## 7. 当前已知未完成项 / 后续可选项
 
-1. **上线后的测量与搜索入口**：部署后确认 Vercel Analytics 开始收到真实 page views（浏览器对 `/_vercel/insights/view` 的请求成功）、生产 `/robots.txt` `/sitemap.xml` `/_vercel/insights/script.js` 均 200。连续看约 7 天（至 2026-12-29 左右）的 Pages / Routes / Referrers / Countries / Devices / OS 后再选一个入口或 CTA 实验；Hobby 无 Custom Events、无 UTM 报表，**不能把 page view 当课程完成或来源归因**。Google Search Console 已用 HTML file 验证并成功处理 `https://youandme.pub/sitemap.xml`（40 网页，2026-12-22）；**12-23 18:03 效果报告已出现首批 5 次展示、0 点击、平均排名 20.8（当前只显示 12/21 一天），但网页索引编制报告仍显示“正在处理数据，请过 1 天左右再来查看”，sitemap 12/23 仍成功、40 URL，尚无已收录数**；12/24 18:00 已设 GSC 索引复查 `schedule-73e5c35d-e75e-4e51-b6e0-88be3d0bcac6`，约 12/29 再结合 Analytics 复盘。Bing Webmaster 已通过 GSC 导入验证（Owner），sitemap 成功且已发现 40 URL；但 URL 检查显示“已发现但未爬网 / 该 URL 无法在必应上显示”，实时 URL 测试“能获取内容但无法处理”，已请求编制索引。约 12/24 15:05 后复查 Search Performance / URL Inspection，必要时补 canonical 或提交 Bing Webmaster Support；IndexNow 202 不等于已收录。**已设 DSH Schedule 提醒（§5.7）：12/24 Bing、12/24 GSC 索引、12/29 数据复盘、12/23–31 每日 10:45 排期核对、2027-01-01 收尾。**
+1. **上线后的测量与搜索入口**：部署后确认 Vercel Analytics 开始收到真实 page views（浏览器对 `/_vercel/insights/view` 的请求成功）、生产 `/robots.txt` `/sitemap.xml` `/_vercel/insights/script.js` 均 200。连续看约 7 天（至 2026-12-29 左右）的 Pages / Routes / Referrers / Countries / Devices / OS 后再选一个入口或 CTA 实验；Hobby 无 Custom Events、无 UTM 报表，**不能把 page view 当课程完成或来源归因**。Google Search Console 已用 HTML file 验证并成功处理 `https://youandme.pub/sitemap.xml`（40 网页，2026-12-22）；**12-23 18:03 效果报告已出现首批 5 次展示、0 点击、平均排名 20.8（当前只显示 12/21 一天），但网页索引编制报告仍显示“正在处理数据，请过 1 天左右再来查看”，sitemap 12/23 仍成功、40 URL，尚无已收录数**；12/24 18:00 已设 GSC 索引复查 `schedule-73e5c35d-e75e-4e51-b6e0-88be3d0bcac6`，约 12/29 再结合 Analytics 复盘。Bing Webmaster 已通过 GSC 导入验证（Owner），sitemap 成功且已发现 40 URL；但 URL 检查显示“已发现但未爬网 / 该 URL 无法在必应上显示”，实时 URL 测试“能获取内容但无法处理”，已请求编制索引。canonical/og:url 已按 40 页补齐（§5.9），约 12/24 15:05 后复查 Search Performance / URL Inspection；若仍报错再提交 Bing Webmaster Support；IndexNow 202 不等于已收录。**已设 DSH Schedule 提醒（§5.7）：12/24 Bing、12/24 GSC 索引、12/29 数据复盘、12/23–31 每日 10:45 排期核对、2027-01-01 收尾。**
 2. **每日任务运行监控**：每天确认日志 `DONE episode N…`、state 更新、平台实际发布；处理可能的 TikTok/X UI 变更或 VPN/登录失效。
 3. **ep4–11 成片 QA / 渲染**：ep1–11 已自动渲染并预约，ep4–11 尚未做人眼 QA；ep12–16 尚未出片（每日任务会按天渲染，若要提前审核可先 `--stills`）。
 4. **赛季续期**：16 集排完后需要新增 episode + queue（或用户指示换其他内容/平台）。

@@ -27,7 +27,7 @@
     "lint": "biome check .",
     "typecheck": "node scripts/generate-routes.mjs && tsc --noEmit",
     "test": "node scripts/test.mjs",
-    "test:app": "node --import ./tests/media/ts-resolution.mjs --test ./tests/school/logic.test.ts",
+    "test:app": "node --import ./tests/ts-resolution.mjs --test ./tests/school/logic.test.ts ./tests/school/metadata.test.ts",
     "test:social": "node --test ./tests/social/automation.test.mjs",
     "test:e2e": "playwright test",
     "social:render": "node scripts/social/render-video.mjs",

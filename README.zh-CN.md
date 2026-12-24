@@ -118,18 +118,20 @@ node scripts/social/daily.mjs --today=2026-12-16 --plan
 - 渲染使用本机 `ffmpeg`、Windows 语音 `Microsoft Zira Desktop` 和 Playwright 的 Chromium；产物在 `social/out/<slug>/final.mp4` 及 `captions.srt`、`meta.json`，大文件和运行日志已 gitignore。实际已经排期到哪一集记录在 [`social/state.json`](social/state.json)。
 - 发布不调用平台发帖 API，也不在仓库保存任何密码/Cookie/API key：通过本机已登录账号的 Edge + `huashu-chrome` 扩展，在 **TikTok Studio** 和 **X** 原生排期界面操作。当前 TikTok Studio 需要美国 VPN，并需安装 `huashu-chrome` 扩展；适配代码见 [`scripts/social/`](scripts/social/)。
 - 每天跑一次：领取下一集未排期（或只排了一半）的短片。从 2026-12-18 起预约到北京时间 **08:00（TikTok）/04:00（X）**；第 1–4 集保留已经排好的 10:10/10:15 不改。冬季这两档是美国前一日的 19:00 ET / 16:00 PT（TikTok）和 15:00 ET / 12:00 PT（X）；美国夏令时后，同样北京时间在美国当地会晚 1 小时。`scheduledFor` 始终是北京时间日期。挑选依据和来源见 [`HANDOFF.md`](HANDOFF.md) §5.4。每成功一个平台就立即落盘状态；重试会跳过已预约平台，不会重复发。失败写入 `social/logs/YYYY-MM-DD.log`，可安全重跑。平台界面变化时可能需要更新选择器；第 16 集排完后需补充新内容。
-- 本机已注册 Windows 任务计划程序任务 **Wokwise Daily Social Scheduler**：每天本地时间 **10:30**（中国标准时间）、仅在用户 `wzf` 登录会话中运行 `node scripts/social/daily.mjs`。需要电脑开机联网、Edge 两个账号保持登录、VPN 保持在美国。前 9 集（2026-12-16 至 12-24）已排好；后续每天会往后预约下一集。10:30 只是预约作业的运行时间，不是发帖时间。真正发布由平台自己的定时器完成，不依赖本机定时任务在那一刻开机。
+- 本机已注册 Windows 任务计划程序任务 **Wokwise Daily Social Scheduler**：每天本地时间 **10:30**（中国标准时间）、仅在用户 `wzf` 登录会话中运行 `node scripts/social/daily.mjs`。需要电脑开机联网、Edge 两个账号保持登录、VPN 保持在美国。已排期到哪一集、哪一天以 [`social/state.json`](social/state.json) 为准（当前快照见 [HANDOFF.md](HANDOFF.md) §5.2）；后续每天会往后预约下一集。10:30 只是预约作业的运行时间，不是发帖时间。真正发布由平台自己的定时器完成，不依赖本机定时任务在那一刻开机。
 
 ```sh
 pnpm run lint         # Biome
 pnpm run typecheck    # 生成路由 + tsc --noEmit
-pnpm run test:app     # 27 个 Node 逻辑测试
-pnpm run test:social  # 7 个短视频队列、文案长度和排期状态检查
-pnpm run test:e2e     # 18 个 Playwright 端到端测试
-pnpm test             # build → typecheck → test:app → test:e2e
+pnpm run test:app     # 31 个 Node 测试（逻辑、元数据、发现文件）
+pnpm run test:social  # 9 个短视频队列、文案长度和排期状态检查
+pnpm run test:e2e     # 19 个 Playwright 端到端测试
+pnpm test             # build → typecheck → test:app → test:social → test:e2e
 pnpm run build:pages  # GitHub Pages workflow 使用的静态导出
 pnpm run generate:discovery # 从路由数据重写 public/robots.txt 与 public/sitemap.xml
 ```
+
+CI 会跑 lint、typecheck、`test:app`、`test:social`、两种静态构建与 Playwright Chromium 的 `test:e2e`（`PLAYWRIGHT_CHANNEL=chromium`）。本地 `test:e2e` 默认使用已安装的 Google Chrome。
 
 技术栈：TanStack Start + React 19 + Vite 8 + TypeScript + 原生 CSS（全部自定义属性用 `--a7s-*`）；Vercel 托管生产站，GitHub Pages 为静态镜像。`src/school/` 放领域数据、逻辑、store 与页面组件（含 `heritage.ts`、`heritage` 页面、`feedback.ts` 与 `FeedbackPage.tsx`）；`src/routes/` 是文件路由；`.github/ISSUE_TEMPLATE/` 是引导式反馈表单；`tests/school/`、`tests/social/` 与 `tests/e2e/` 是测试；`docs/screenshots/` 为当前产品截图（含课程、菜谱、计时、My kitchen、Heritage 专题、反馈页、移动端与暗色）；`scripts/social/` 与 `social/` 是本地每日短视频的渲染、文案与排期状态。
 

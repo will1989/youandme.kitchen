@@ -3,6 +3,7 @@ import { defineConfig } from '@playwright/test'
 const port = 5174
 const baseURL = `http://127.0.0.1:${port}`
 const pnpm = process.env.npm_execpath
+const channel = process.env.PLAYWRIGHT_CHANNEL ?? 'chrome'
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -14,7 +15,7 @@ export default defineConfig({
   use: {
     baseURL,
     browserName: 'chromium',
-    channel: 'chrome',
+    channel,
     headless: true,
     viewport: { width: 1440, height: 1000 },
     locale: 'en-US',

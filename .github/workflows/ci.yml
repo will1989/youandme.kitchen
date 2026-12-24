@@ -43,6 +43,9 @@ jobs:
       - name: Logic tests
         run: pnpm run test:app
 
+      - name: Social automation tests
+        run: pnpm run test:social
+
       - name: Build Cloudflare Worker bundle
         run: pnpm run build
 
@@ -51,3 +54,11 @@ jobs:
 
       - name: Build static Vercel export
         run: pnpm run build:vercel
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: pnpm run test:e2e
+        env:
+          PLAYWRIGHT_CHANNEL: chromium
