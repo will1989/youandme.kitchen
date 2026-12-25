@@ -3,7 +3,7 @@
   "timezone": "Asia/Shanghai",
   "tiktokTime": "08:00",
   "xTime": "04:00",
-  "lastCompletedRunDate": "2026-12-24",
+  "lastCompletedRunDate": "2026-12-25",
   "episodes": {
     "tomato-egg-3-habits": {
       "episode": 1,
@@ -197,6 +197,24 @@
         "confirmation": "将于 2026年12月26日周六 4:00 发送"
       },
       "completedRunDate": "2026-12-24"
+    },
+    "pepper-pork-stir-fry": {
+      "episode": 12,
+      "title": "Juicy pork, snappy peppers: 3 habits for your first proper stir-fry",
+      "scheduledFor": "2026-12-27",
+      "tiktok": {
+        "status": "scheduled",
+        "date": "2026-12-27",
+        "time": "08:00",
+        "confirmation": "2026-12-27"
+      },
+      "x": {
+        "status": "scheduled",
+        "date": "2026-12-27",
+        "time": "04:00",
+        "confirmation": "将于 2026年12月27日周日 4:00 发送"
+      },
+      "completedRunDate": "2026-12-25"
     }
   }
 }
