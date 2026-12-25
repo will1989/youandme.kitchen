@@ -2,7 +2,7 @@
 
 **Chinese cooking, finally made clear.**
 
-Wokwise is a calm, local-first introduction to Chinese home cooking, written for curious cooks abroad. It teaches the moves behind the meal first, then turns those moves into dinner: six short lessons, nineteen everyday dishes, eleven repeatable techniques, and a practical pantry you can actually shop for. A separate **Food as care** collection adds eight stories from the Chinese kitchen about everyday food traditions and the ways people care for one another around the table.
+Wokwise is a calm, local-first introduction to Chinese home cooking, written for curious cooks abroad. It teaches the moves behind the meal first, then turns those moves into dinner: six short lessons, twenty everyday dishes, eleven repeatable techniques, and a practical pantry you can actually shop for. A separate **Food as care** collection adds eight stories from the Chinese kitchen about everyday food traditions and the ways people care for one another around the table.
 
 No account, no ads, no cookies. Progress stays in this browser; production uses cookieless, aggregate page views to improve Wokwise.
 
@@ -15,7 +15,7 @@ No account, no ads, no cookies. Progress stays in this browser; production uses 
 Local address: <http://127.0.0.1:5174/>
 
 1. **Start Lesson 01** on the home page. Read the three short ideas, answer the one-question check, and the lesson is marked complete. A wrong answer is gently explained and never marks progress.
-2. **Open the practice dish** — or go to **Cookbook**. Search `fanqie`, `tomato`, `wok hei`, or an ingredient; then narrow the nineteen dishes with `Start here`, `Under 20 min`, `Vegetarian`, or `Saved`. Tap anywhere on a dish card to open it; the heart saves it without leaving the list.
+2. **Open the practice dish** — or go to **Cookbook**. Search `fanqie`, `tomato`, `wok hei`, or an ingredient; then narrow the twenty dishes with `Start here`, `Under 20 min`, `Vegetarian`, or `Saved`. Tap anywhere on a dish card to open it; the heart saves it without leaving the list.
 3. **Cook along.** On a recipe page, tick off the mise en place checklist and press `Start cooking` to begin step one. Move through the steps one at a time; `View all steps` returns to the overview whenever you want to pause or check the whole method. Steps with a timer get a real kitchen timer. `Finish & mark cooked` records the dish and the techniques you practised.
 4. **Explore the Pantry & techniques.** Fifteen ingredients are explained with pronunciation, taste, swaps, and allergen notes. Every technique links back to a dish where you can practise it.
 5. **Visit Heritage → Food as care.** Eight everyday dishes are presented as cultural stories—what people make, why it matters to them, how to cook it, and what tradition does *not* claim. Tick the ingredient list as you go and read the safety notes before you begin.
@@ -27,11 +27,11 @@ Everything is responsive and works in light or dark mode. On a narrow phone scre
 ## What is in this first version
 
 - **6 short lessons** — setup, heat, aromatics, soy sauce, stir-fry rhythm, and balance; about 26 minutes of reading with one question and one practice dish each.
-- **19 complete English recipes** — from Tomato & Egg Stir-Fry to Braised Pork Belly and Potato & Beef Stew, with Fish-Fragrant Pork Strips, Kung Pao Chicken, and Sweet & Sour Pork Tenderloin. Six are `Start here`, ten take 20 minutes or less, and eight are vegetarian.
+- **20 complete English recipes** — from Tomato & Egg Stir-Fry to Braised Pork Belly and Potato & Beef Stew, with Fish-Fragrant Pork Strips, Kung Pao Chicken, Sweet & Sour Pork Tenderloin, and a 5-minute Hot Pot Dipping Sauce. Six are `Start here`, eleven take 20 minutes or less, and eight are vegetarian.
 - **11 technique entries** — `mise`, `heat`, `aromatics`, `blanch`, `velvet`, `steam`, `braise`, `slurry`, `cold-toss`, `wok-hei`, and `balance`, each with a cue for what to look, listen, or smell for.
 - **15 pantry entries** — eight on the starter shelf and seven worth upgrading to later; with honest substitutions, allergens, and a food-safety note for wood ear mushrooms.
 - **Cook-along mode** — numbered steps, a `The cue` note for each step, kitchen timers, and a completion screen that marks the dish and its techniques.
-- **The Heritage Kitchen: Food as care** — eight standalone food stories (Chinese yam and lotus seed congee, tangerine peel and red bean sweet soup, ginger and jujube tea, snow fungus and pear sweet soup, black sesame paste, millet and pumpkin porridge, Four-Treasure Soup, and mung bean and lily bulb soup). Each has a cultural story, a reality check, ingredients, practical steps, a tip, and its own safety notes. These are deliberately kept outside the 19-dish cookbook and its progress counts.
+- **The Heritage Kitchen: Food as care** — eight standalone food stories (Chinese yam and lotus seed congee, tangerine peel and red bean sweet soup, ginger and jujube tea, snow fungus and pear sweet soup, black sesame paste, millet and pumpkin porridge, Four-Treasure Soup, and mung bean and lily bulb soup). Each has a cultural story, a reality check, ingredients, practical steps, a tip, and its own safety notes. These are deliberately kept outside the 20-dish cookbook and its progress counts.
 - **Feedback & issues** — a dedicated `/feedback` page with guided GitHub issue forms (site problem, recipe feedback, content idea) and a no-account email route to `zfw1989@gmail.com`. The site never sends anything on its own: GitHub opens in a new tab, or your mail app opens a draft you can edit before sending.
 
 ### Data and privacy
@@ -99,21 +99,21 @@ On this Windows machine the `workerd` child process could not create its cache d
 
 - The **wokwise** project in Vercel is linked to `will1989/youandme.kitchen` on GitHub. Pushes to `main` create production deployments; other branches get preview deployments.
 - Production URL: <https://youandme.pub/> (also <https://wokwise-will1989.vercel.app/> and <https://wokwise-flax.vercel.app/>). The build is deliberately served from the root path: [`vercel.json`](vercel.json) uses `pnpm run build:vercel`, `dist-pages/client` as the output directory and `trailingSlash: true`. `scripts/build-vercel.mjs` forces `WOKWISE_BASE_PATH=/`, so the Vercel build does not inherit the `/youandme.kitchen/` prefix used by GitHub Pages.
-- The 40 routes are served as their own pre-rendered HTML files plus the branded `404.html`. There is **no catch-all rewrite** to `/index.html`—that SPA shortcut would break direct links and search indexing for a pre-rendered site.
+- The 41 routes are served as their own pre-rendered HTML files plus the branded `404.html`. There is **no catch-all rewrite** to `/index.html`—that SPA shortcut would break direct links and search indexing for a pre-rendered site.
 - **Custom domain:** <https://youandme.pub/> is live on Vercel with HTTPS, and <https://www.youandme.pub/> redirects to the apex with a 308. Its Aliyun DNS records are `A @ 216.198.79.1`, `A @ 64.29.17.1`, and `CNAME www → abcb33405b7b4622.vercel-dns-017.com` (the values recommended by Vercel); `www` is also attached to the Vercel project as a redirect to the apex. Vercel reports the apex as configured by A records and the `www` host as configured by CNAME (`misconfigured: false`). A newly registered domain at a Chinese registrar may first stay on `clientHold` until real-name verification is completed; once the registry publishes its NS delegation, Vercel can verify the domain and issue the HTTPS certificate.
 - `pnpm run build:vercel` builds the same static export locally with root paths; `node scripts/build-pages.mjs` remains the GitHub Pages default-basename builder.
 
 ### Measurement and search discovery
 
 - **Vercel Web Analytics** is enabled on the production project. `<Analytics />` in `src/routes/__root.tsx` sends a page view on first load and on client-side route changes. It is cookieless and aggregate; the Hobby plan includes 50,000 events per month and 30 days of history, with no Custom Events and no UTM reporting. Only page views, top pages and referrers, countries, devices, browsers, and OS are available. Lesson completion changes local state without changing the route, so it is **not** a page-view conversion and is not measured by this plan.
-- **Search discovery files**: `pnpm run generate:discovery` rebuilds the committed `public/robots.txt` and `public/sitemap.xml` from the lesson, recipe, and heritage data. The sitemap lists all 40 canonical, trailing-slash URLs; both files are served in development and copied to `dist-pages/client/` on every build. Regenerate them whenever public routes or data change.
+- **Search discovery files**: `pnpm run generate:discovery` rebuilds the committed `public/robots.txt` and `public/sitemap.xml` from the lesson, recipe, and heritage data. The sitemap lists all 41 canonical, trailing-slash URLs; both files are served in development and copied to `dist-pages/client/` on every build. Regenerate them whenever public routes or data change.
 - **Campaign attribution**: the social episode copy (not in-app links) tags recipe links with `utm_source=x` or `utm_source=tiktok`. The tags start with episode 10 scheduled for 2026-12-25; episodes 1–9 were already scheduled before this change, so their platform posts keep their original untagged links (the local episode JSON is regenerated uniformly). `xCharacterCount()` models X's fixed 23-character t.co link weight when checking the 280-character limit. These UTM links are ready for later attribution work, but Hobby's dashboard does not expose UTM reports, so do not claim source attribution from it.
 
 ### GitHub Pages deployment
 
 - **Project site:** <https://will1989.github.io/youandme.kitchen/>
 - [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds, uploads, and deploys `dist-pages/client/` on every push to `main` and on manual dispatch.
-- `pnpm run build:pages` pre-renders 40 routes (home, learn, cook, pantry, my-kitchen, feedback, six lessons, nineteen recipes, plus the `/heritage/` collection and its eight stories), plus a branded `404.html` fallback and `.nojekyll`. It passes `WOKWISE_BASE_PATH` to Vite and TanStack Router; the local default is `/youandme.kitchen/`. CI supplies the `base_path` output from `actions/configure-pages`, so the same code works at a project path or a custom-domain root. Root-path mode has also been verified locally with `WOKWISE_BASE_PATH=/`.
+- `pnpm run build:pages` pre-renders 41 routes (home, learn, cook, pantry, my-kitchen, feedback, six lessons, twenty recipes, plus the `/heritage/` collection and its eight stories), plus a branded `404.html` fallback and `.nojekyll`. It passes `WOKWISE_BASE_PATH` to Vite and TanStack Router; the local default is `/youandme.kitchen/`. CI supplies the `base_path` output from `actions/configure-pages`, so the same code works at a project path or a custom-domain root. Root-path mode has also been verified locally with `WOKWISE_BASE_PATH=/`.
 - This GitHub Pages mirror has no custom domain attached; the public custom domain is served by Vercel. To use a custom domain on Pages later, add it under **Settings → Pages → Custom domain**, follow GitHub's DNS instructions, wait for verification, enable **Enforce HTTPS**, and re-run the `Deploy to GitHub Pages` workflow. `configure-pages` will then return an empty `base_path`; `scripts/build-pages.mjs` normalizes that to `/`, and links, assets, and routing switch to the root automatically.
 
 ### Daily social videos (local automation)
@@ -132,16 +132,16 @@ node scripts/social/daily.mjs --today=2026-12-16 --plan   # inspect a specific d
 - Publishing drives **TikTok Studio** and **X** natively through `huashu-chrome` and the signed-in local Edge profile. No platform passwords, cookies or API keys are stored in this repository. The current workflow expects the US VPN for TikTok Studio and the installed `huashu-chrome` browser extension; the helper code is in [`scripts/social/`](scripts/social/).
 - One daily run claims the next unscheduled (or partially scheduled) episode and — from 2026-12-18 — books TikTok at **08:00** and X at **04:00**, Asia/Shanghai time; episodes 1–4 keep their original 10:10/10:15 slots. In winter these new times fall on the previous US day at 19:00 ET / 16:00 PT (TikTok) and 15:00 ET / 12:00 PT (X); after US daylight saving, the same Beijing times are one hour later in US local time. The date in `scheduledFor` is always the Asia/Shanghai date. See [`HANDOFF.md`](HANDOFF.md) §5.4 for the sources behind the choice. After each platform succeeds its state is persisted, so a retry skips what is already booked instead of posting it twice. Failures are logged to `social/logs/YYYY-MM-DD.log` and the same run can be retried safely. Native platform UI changes can require selector updates, and the queue ends after episode 16 until new films are added.
 - On this Windows account the Task Scheduler task **Wokwise Daily Social Scheduler** runs `node scripts/social/daily-with-alert.mjs` every day at **10:30** local time (China Standard Time) while the user is signed in. It needs the computer awake, online, Edge signed in to both accounts, and the US VPN active. `social/state.json` is the authoritative record of which episodes and dates are already booked (see [HANDOFF.md](HANDOFF.md) §5.2 for the current snapshot); later runs add the following episodes one day ahead in the remaining queue. The 10:30 trigger is only the booking job's run time, not the publication time.
-- **Failure email alerts (configured and tested on 2026-12-24).** The wrapper runs `daily.mjs` unchanged as a child process and emails the configured recipient (default `zfw1989@gmail.com`) only when the job fails (non-zero exit, timeout, or startup crash). Success and exit code 2 (queue exhausted) send no email. The Gmail app password lives only in `%LOCALAPPDATA%\Wokwise\mail-alert.json`, encrypted with Windows DPAPI for the current user — never in this repository or chat. Setup was completed on this computer at 15:25 (Asia/Shanghai), and Gmail accepted the test message at 15:26; a real production failure has not triggered an alert yet. To reconfigure, run `pnpm run social:setup-alert` in your own terminal (hidden input; create a 16-character Google app password after enabling 2-step verification), then `pnpm run social:test-alert` to send a test. The 10:45 DSH review remains the fallback. If sending itself fails, the original exit code is preserved and the attempt is logged. See [HANDOFF.md](HANDOFF.md) §5.10.
+- **Failure email alerts (configured and tested on 2026-12-24).** The wrapper runs `daily.mjs` unchanged as a child process and emails the configured recipient (default `zfw1989@gmail.com`) only when the job fails (non-zero exit, timeout, or startup crash). Success and exit code 2 (queue exhausted) send no email. The Gmail app password lives only in `%LOCALAPPDATA%\Wokwise\mail-alert.json`, encrypted with Windows DPAPI for the current user — never in this repository or chat. Setup was completed on this computer at 15:25 (Asia/Shanghai), and Gmail accepted the test message at 15:26. On 2026-12-25 the first real failure did trigger a send attempt, but Gmail SMTP timed out (`Connection timeout`), so that email was not delivered. To reconfigure, run `pnpm run social:setup-alert` in your own terminal (hidden input; create a 16-character Google app password after enabling 2-step verification), then `pnpm run social:test-alert` to send a test. The 10:45 DSH review remains the fallback. If sending itself fails, the original exit code is preserved and the attempt is logged. See [HANDOFF.md](HANDOFF.md) §5.10.
 
 ### Checks
 
 ```sh
 pnpm run lint         # Biome check
 pnpm run typecheck    # generate routes + tsc --noEmit
-pnpm run test:app     # 31 Node tests (logic, metadata, discovery)
+pnpm run test:app     # 32 Node tests (logic, metadata, discovery)
 pnpm run test:social  # 19 checks for the social video queue, copy limits, schedule state and failure alerts
-pnpm run test:e2e     # 19 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, heritage, analytics, metadata, mobile, dark)
+pnpm run test:e2e     # 20 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, heritage, analytics, metadata, mobile, dark)
 pnpm test             # build → typecheck → test:app → test:social → test:e2e
 pnpm run build:pages  # static export used by the GitHub Pages workflow
 pnpm run generate:discovery # regenerate public/robots.txt and public/sitemap.xml from route data
@@ -161,7 +161,7 @@ src/
   routes/          TanStack Start file routes (/, /learn, /cook, /pantry, /my-kitchen, /heritage, /feedback)
   school/
     types.ts       typed domain model: recipes, lessons, techniques, pantry, progress
-    recipes.ts     19 complete recipes
+    recipes.ts     20 complete recipes
     lessons.ts     6 lessons with checks and practice dishes
     guides.ts      11 techniques and 15 pantry entries
     heritage.ts    eight Food as care stories, concepts, principles and sources

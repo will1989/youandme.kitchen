@@ -37,9 +37,9 @@ function allPageHeads(): Array<{ path: string; head: HeadData }> {
 }
 
 describe('Page metadata', () => {
-  it('gives all 40 pages a unique title and a unique description', () => {
+  it('gives all 41 pages a unique title and a unique description', () => {
     const pages = allPageHeads()
-    assert.equal(pages.length, 40)
+    assert.equal(pages.length, 41)
     assert.deepEqual(
       pages.map((page) => page.path).sort(),
       [...SITE_PATHS].sort(),
@@ -48,7 +48,7 @@ describe('Page metadata', () => {
     assert.equal(new Set(pages.map((page) => descriptionOf(page.head))).size, pages.length)
     for (const page of pages) assert.ok(descriptionOf(page.head).length >= 70)
     const details = pages.filter((page) => /^\/(cook|learn|heritage)\/.+\/$/.test(page.path))
-    assert.equal(details.length, 33)
+    assert.equal(details.length, 34)
     assert.equal(new Set(details.map((page) => titleOf(page.head))).size, details.length)
   })
 

@@ -1,7 +1,7 @@
 # Wokwise 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-25 16:05（Asia/Shanghai）
+> 最近更新：2026-12-25 16:10（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
@@ -12,7 +12,7 @@
 - **线上**：<https://youandme.pub/>（Vercel，主域）；<https://will1989.github.io/youandme.kitchen/>（GitHub Pages 镜像，带子路径）。
 - **仓库**：<https://github.com/will1989/youandme.kitchen>（public）。`gh` 已登录 `will1989`，有 `repo`、`workflow` 权限。
 - **当前完成的三条线**：
-  1. Wokwise 产品本体：6 节课、19 道菜、11 个技法、15 个食材、8 篇 Heritage 专题、My Kitchen、cook-along 计时。
+  1. Wokwise 产品本体：6 节课、20 道菜、11 个技法、15 个食材、8 篇 Heritage 专题、My Kitchen、cook-along 计时。
   2. 反馈入口：<https://youandme.pub/feedback/> 已上线；3 个 GitHub Issue 表单 + 免账号邮件入口；菜谱/Heritage 页有上下文反馈链接。
   3. 每日短视频自动化：16 集英文竖屏短片脚本、渲染器、TikTok/X 原生排期适配器、Windows 计划任务全部已做并提交。
 - **2026-12-22 增菜**：在 `src/school/recipes.ts` 的 fish-fragrant-eggplant 后、braised-pork-belly 前新增 `fish-fragrant-pork`（鱼香肉丝，L2，30 min）、`kung-pao-chicken`（宫保鸡丁，L2，25 min）、`sweet-sour-pork-tenderloin`（糖醋里脊，L3，50 min，Weekend fry）。三道均非 starter、非素食，复用既有 11 技法/15 食材，没有新增技法或食材 ID；cookbook 从 16 增至 19（当时逻辑测试 25 个；本轮新增 metadata 后 `test:app` 共 31 个，见 §5.9）。页面文案和 meta 描述均改为 19 / 由 `RECIPES.length` 派生（模板 `site.config.json` 已在 §5.9 删除）。
@@ -21,6 +21,7 @@
 - **下一轮计划**：ep12 已排 2026-12-27；队列下一集是 ep13 `shrimp-scrambled-eggs-silky` → scheduledFor 2026-12-28（TikTok 08:00 / X 04:00），12-26 10:30 的 Windows 任务会领取它，不要提前重跑。
 - **2026-12-22 增长基础已落地**：Vercel Web Analytics 已启用并接入 `<Analytics />`；`public/robots.txt` 与 40 条 canonical URL 的 `public/sitemap.xml` 已生成；ep10 起社媒文案带 `utm_source`（ep1–9 已预约的线上文案不改）。上线 commit `3d6bc29`；2026-12-23 的排期稳定性修复也已提交（§5.8）。后续任务：连续 7 天看 Vercel Web Analytics，等数据选一个入口/CTA 实验，监控每日排期、审核视频静帧、补新一季内容。
 - **2026-12-24 评审修复已落地**：`src/school/pageMeta.ts` 统一 40 页 title/description/canonical/og:url（详情来自内容记录、unknown id 不给 canonical）；CI 增加 `test:social` 与 `test:e2e`；清掉 a7S 模板死代码并把 `AGENTS.md` 重写为 Wokwise 专属规则；详细数字与验证见 §5.9。没有改社媒账本或既有预约。
+- **2026-12-25 新增第 20 道菜**：Hot Pot Dipping Sauce（火锅蘸料，5 分钟，L1，4 人份，9 种配料，4 步）。在 `src/school/recipes.ts` 追加；只加入 cookbook，不改 16 集社媒 queue 或既有预约。当前站内 20 道菜、41 个 canonical 路由，sitemap 已重生成；详见 §5.11。
 - **2026-12-24 失败邮件告警已接入并验证**：Windows 任务 action 现为 `scripts/social/daily-with-alert.mjs`（内部运行原 daily）；真实失败立即尝试 Gmail SMTP 邮件到默认 `zfw1989@gmail.com`，成功与队列用尽（exit 2）不发信。密码只以 DPAPI 密文存仓库外 `%LOCALAPPDATA%\Wokwise\mail-alert.json`。用户已在 15:25 完成本机配置，15:26 运行 `pnpm run social:test-alert`，Gmail 接受测试邮件（messageId `<37150cad-d355-5ddb-ba7a-f4669c6fa4df@gmail.com>`）。**2026-12-25 10:48 首次真实失败已触发发送尝试，但 Gmail SMTP 报 `Connection timeout`，本次邮件未送达**；后续真实投递仍待验证，详见 §5.10。
 
 ---
@@ -49,16 +50,16 @@
   ```sh
   pnpm run lint          # Biome；social runtime 有 warning/info 但 exit 0
   pnpm run typecheck     # 生成路由 + tsc --noEmit
-  pnpm run test:app      # 31 个 Node 测试（逻辑、元数据、discovery）
+  pnpm run test:app      # 32 个 Node 测试（逻辑、元数据、discovery）
   pnpm run test:social   # 19 个短视频队列/文案/排期状态/失败告警测试
-  pnpm run test:e2e      # 19 个 Playwright（本地 Chrome，约 1.2 分钟；CI 用 Chromium）
+  pnpm run test:e2e      # 20 个 Playwright（本地 Chrome，约 1.3 分钟；CI 用 Chromium）
   pnpm test              # build → typecheck → test:app → test:social → test:e2e
   pnpm run build:pages   # GitHub Pages 静态导出
   ```
 
   - 完整 `pnpm test` 需要几分钟；执行 Playwright 前会等开发服务器，别重复起 dev（端口 5174）。
   - `pnpm run typecheck` 可能改写 `src/routeTree.gen.ts`（移除末尾类型声明）；跑完可 `git checkout -- src/routeTree.gen.ts`。当前工作区已还原干净。
-  - 测试数据在 `tests/school/`（31，含 `logic.test.ts` 与 `metadata.test.ts`） + `tests/social/automation.test.mjs`（9） + `tests/social/mail-alert.test.mjs`（10） + `tests/e2e/wokwise.spec.ts`（19）。
+  - 测试数据在 `tests/school/`（32，含 `logic.test.ts` 与 `metadata.test.ts`） + `tests/social/automation.test.mjs`（9） + `tests/social/mail-alert.test.mjs`（10） + `tests/e2e/wokwise.spec.ts`（20）。
 - **Git 推送坑**：普通 `git push` 当前常报 `Recv failure: Connection was reset`；`gh api` 正常。上次 c2e1255 是用 **GitHub Git Data API**（`gh api … git/blobs` → `git/trees` → `git/commits` → `PATCH git/refs/heads/main`）发布的，随后本地重建/对齐对象并把 `refs/remotes/origin/main` 指到远端 commit，所以 `git status -sb` 为 `## main...origin/main` 干净。
   - 以后先尝试：`$env:GIT_CONFIG_GLOBAL='NUL'; $env:GIT_CONFIG_SYSTEM='NUL'; git -c credential.helper= -c "credential.helper=!gh auth git-credential" push origin main`。
   - 若仍网络重置：可重试或走 GitHub API。Git Data 创建 commit 时日期要 RFC3339（如 `+08:00`）；2026-12-22 实测 GitHub 保留 `+0800` 时区，但会去掉 message 末尾的换行，导致 SHA 与本地 commit 不同；要同步本地需要按 API 返回的 tree/parents/message/metadata 重建 raw commit 并 `git hash-object -w -t commit --stdin`，再用 `git update-ref` 对齐 main / origin/main，别直接 force push。
@@ -68,12 +69,12 @@
 
 ## 3. 产品结构、关键文件、已完成功能
 
-### 路由（生产 40 个预渲染页面，无 SPA catch-all）
-`/`、`/learn`、`/learn/$lessonId`（6 节）、`/cook`、`/cook/$recipeId`（19 道）、`/pantry`、`/my-kitchen`、`/heritage`、`/heritage/$heritageId`（8 篇）、`/feedback`。另有品牌化 404。`src/routeTree.gen.ts` 自动生成。
+### 路由（生产 41 个预渲染页面，无 SPA catch-all）
+`/`、`/learn`、`/learn/$lessonId`（6 节）、`/cook`、`/cook/$recipeId`（20 道）、`/pantry`、`/my-kitchen`、`/heritage`、`/heritage/$heritageId`（8 篇）、`/feedback`。另有品牌化 404。`src/routeTree.gen.ts` 自动生成。
 
 ### 目录/职责
 - `src/school/`：
-  - 数据/逻辑：`types.ts`, `recipes.ts`(19), `lessons.ts`(6), `guides.ts`(11 技法/15 食材), `heritage.ts`(8), `logic.ts`, `store.ts`, `feedback.ts`, `share.ts`, `pageMeta.ts`（40 页 head 元数据的唯一数据源）, `discovery.ts`（站点 40 条 canonical path 与 robots/sitemap 生成）。
+  - 数据/逻辑：`types.ts`, `recipes.ts`(20), `lessons.ts`(6), `guides.ts`(11 技法/15 食材), `heritage.ts`(8), `logic.ts`, `store.ts`, `feedback.ts`, `share.ts`, `pageMeta.ts`（41 页 head 元数据的唯一数据源）, `discovery.ts`（站点 41 条 canonical path 与 robots/sitemap 生成）。
   - 页面组件：`HomePage.tsx`, `LearnPage.tsx`, `LessonPage.tsx`, `CookPage.tsx`, `RecipePage.tsx`, `PantryPage.tsx`, `MyKitchenPage.tsx`, `HeritagePage.tsx`, `HeritageRecipePage.tsx`, `FeedbackPage.tsx`, `components.tsx`, `icons.tsx`, `illustrations.tsx`。
 - `src/routes/`：TanStack Start 文件路由；`__root.tsx` 管 SSR head、hydrate progress、`html[data-hydrated=true]`、页脚；`<Analytics />` 挂在 `<Scripts />` 前。
 - `src/style.css`：唯一大样式文件（各页面、暗色、移动、动效、feedback、social 独立 CSS 不在这里）。
@@ -97,7 +98,8 @@
 - 2026-12-16 完整 `pnpm test` 基线：**24 + 4 + 16 全 pass**，lint 仅 11 warning + 5 info（无 error），typecheck pass。2026-12-18 排期改动后 `pnpm run test:social` **5 pass**，lint 无 error。2026-12-22 X 新内联排期适配后 `pnpm run test:social` **6 pass**、`pnpm run typecheck` exit 0、`pnpm run lint` exit 0（仍是 11 warnings / 5 infos；typecheck 后又还原 `src/routeTree.gen.ts` 的自动改写）。
 - 2026-12-22 增菜验证：`pnpm run test:app` **25 pass / 0 fail**；`pnpm run test:e2e` **17 pass**（约 1.5 分钟，新增三菜搜索→打开→完整步骤的 E2E，其余既有测试也通过）；`pnpm run build:pages` **Prerendered 40 pages / Exported 41 HTML files**（含 404），三条新菜路由均已生成；`pnpm run typecheck`、`pnpm run lint`、`git diff --check` 均 exit 0（lint 仍是既有 11 warnings / 5 infos）。typecheck 后已还原 `src/routeTree.gen.ts` 的自动改写。 补修首页/菜谱页/My Kitchen、route meta 与 `site.config.json` 剩余的 “sixteen” 文案后，又重跑 `test:app` 25 pass、`test:e2e` 17 pass（新增 19 文案和 description 断言）、`typecheck` exit 0、`lint` exit 0、`build:pages` 41 HTML files 且导出产物无 “sixteen”。
 - **2026-12-24 评审修复验证**：`test:app` 31 pass / 0 fail、`test:social` 9 pass / 0 fail、`test:e2e` 19 passed（1.2 分钟）、`typecheck` / `lint` / `build:pages` / `build:vercel` / `build` 均 exit 0；`lint` 仍是相同 baseline 11 warnings / 5 infos，详见 §5.9。
-- ep1–11 已有 `social/out/<slug>/final.mp4` 并被平台原生预约（仅 ep1 已人工确认上线）；ep12–16 仍只有 JSON。ep4–11 尚未做人眼逐集静帧 QA。产品截图和视频截图在临时目录不入库；`social/out/` 与 `social/logs/` 已 gitignore。
+- **2026-12-25 火锅蘸料菜谱验证**：`test:app` **32 pass / 0 fail**、`test:e2e` **20 passed**（约 1.3 分钟）、`typecheck` / `lint` / `build:pages` / `build:vercel` 均 exit 0；lint 仍是既有 11 warnings / 5 infos。两个静态构建均 **Prerendered 41 pages / Exported 43 HTML files**，包含新的 `/cook/hot-pot-dipping-sauce/`。typecheck 后已还原 `src/routeTree.gen.ts` 的自动改写，详见 §5.11。
+- ep1–12 已有 `social/out/<slug>/final.mp4` 并被平台原生预约（仅 ep1 已人工确认上线）；ep13–16 仍只有 JSON。ep4–12 尚未做人眼逐集静帧 QA。产品截图和视频截图在临时目录不入库；`social/out/` 与 `social/logs/` 已 gitignore。
 - 此前遗留的无害事项：`workerd` 限制仍存在；多语言未做（有意）；save/unsave/reset 无 undo toast；`social/video-runtime.js` 还有 lint warnings 不影响 exit 0。
 
 ---
@@ -278,6 +280,15 @@
 - 任务切换后 15:01:49 通过 `Start-ScheduledTask` 跑了一次（当天已完成，安全）：幂等日志 `Already completed a daily run for 2026-12-24; nothing to do.`，LastTaskResult=0、NextRunTime=2026-12-25 10:30:00，未新增预约、state 不变。截至 12/24 真实失败路径仅由单测覆盖；15:26 的 test-alert 测试邮件已被 Gmail 接受，不能声称真实失败告警已端到端投递。
 - 本机告警配置已完成：15:25 setup-alert 成功，15:26 test-alert 被 Gmail 接受（见上）。之后真实 daily 失败会尝试即时发信，10:45 DSH 复查仍是兜底。没有为测试重跑 daily，也没有改任何预约。
 - **2026-12-25 10:48 真实失败首次触发告警**：因当天 09:43 任务被删除后恢复，10:48 补跑撞上 `NO_EXTENSION`，wrapper 按设计尝试发送失败邮件，但日志 `[mail-alert] failure email could NOT be sent: Error: Connection timeout`（10:50:50Z），这次邮件未送达。不能声称真实失败告警已端到端成功；之后人工补排成功（§5.8.1），失败记录仍在 `social/logs/2026-12-25.log`。后续需核查 Gmail SMTP 连接，10:45 DSH 复查仍为兜底。
+
+### 5.11 新增 Hot Pot Dipping Sauce 菜谱（2026-12-25）
+
+- 用户 m04328 提供英文做法、押韵短视频文案和精简海报文案，要求加入冬季 Hot Pot Dipping Sauce。决定只把它落为第 20 道 cookbook 菜谱，不改 16 集 social queue、不新增短视频预约，也不新建海报前端（站内原本没有海报功能；既有排期按 §5.6 / §5.7 保持到 12/31）。
+- `src/school/recipes.ts` 在 `potato-beef-stew` 后追加 id `hot-pot-dipping-sauce`：Hot Pot Dipping Sauce / 火锅蘸料 / 拼音 huǒguō zhànliào / `Hot pot` / tone tomato / level 1 / 5 min / 4 servings / starter false / vegetarian false。9 种配料：toasted sesame oil 3 tbsp、rice vinegar ½ tbsp、oyster sauce 1 tbsp、garlic 1 clove、scallion 1、bird's eye chilies 1–2、cilantro 2 tbsp、toasted sesame seeds 1 tsp、crushed roasted peanuts 1 tbsp。4 步：先拌油醋蚝油，再加入香料与碎料并计时 5 分钟，试味补酸/咸，上桌前拌匀；复用既有 `mise`、`balance`，未增加技法或食材 ID。
+- Tips 里说明 cilantro 即 coriander，并写清花生/芝麻过敏原及蚝油含贝类提示；可用 vegetarian mushroom stir-fry sauce 替换蚝油。菜谱不宣称健康疗效。
+- `src/school/pageMeta.ts` 的首页/菜谱总览 description 改为从 `RECIPES.length` 派生；`src/school/HomePage.tsx` 的路径说明改 “from 5 minutes”，hero 文案改 “From 5-minute dips to slow braises”。`public/sitemap.xml` 由 `pnpm run generate:discovery` 重建为 **41** 条 URL，新增 `https://youandme.pub/cook/hot-pot-dipping-sauce/`。README、README.zh-CN、AGENTS 与当前状态计数同步到 20 道菜 / 41 路由。
+- 新增/更新的回归覆盖：`tests/school/logic.test.ts` 锁住该菜的各配料用量、层级与技法；`tests/school/metadata.test.ts` 断言 41 个页面和 34 个详情页；`tests/e2e/wokwise.spec.ts` 用 `huoguo zhanliao` 搜索、打开新菜并验证 4 步 / 9 配料。验证：`test:app` 32 pass / 0 fail、`test:e2e` 20 passed（约 1.3 分钟）、`typecheck` / `lint` / `build:pages` / `build:vercel` 均 exit 0（lint 既有 11 warnings / 5 infos）；两个静态构建均 Prerendered 41 pages / Exported 43 HTML files。typecheck 后还原了自动改写的 `src/routeTree.gen.ts`。
+- 未改动 `social/state.json` 或外部搜索后台；新一轮 sitemap 为 41 条 URL，下一次 12/29 复盘时顺带看 GSC / Bing 是否发现新增 URL。提交 / 发现都不等于已收录，本轮没有重排或发布任何社媒帖子。
 
 ---
 

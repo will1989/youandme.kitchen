@@ -1,4 +1,4 @@
-import { LESSON_MAP, RECIPE_MAP } from './data'
+import { LESSON_MAP, RECIPE_MAP, RECIPES } from './data'
 import { HERITAGE_MAP } from './heritage'
 import { SITE_ORIGIN, shareMeta } from './share'
 
@@ -33,7 +33,7 @@ export const STATIC_PAGE_META = {
   '/': {
     title: DEFAULT_TITLE,
     description:
-      'Learn the small techniques behind Chinese home cooking. 6 short lessons, 19 everyday dishes and a practical pantry guide. English-first, free of accounts, and saved only on your device.',
+      `Learn the small techniques behind Chinese home cooking. 6 short lessons, ${RECIPES.length} everyday dishes and a practical pantry guide. English-first, free of accounts, and saved only on your device.`,
   },
   '/learn/': {
     title: 'The little course · Wokwise',
@@ -43,7 +43,7 @@ export const STATIC_PAGE_META = {
   '/cook/': {
     title: 'The cookbook · Wokwise',
     description:
-      '19 tested everyday Chinese dishes to cook at home. Search by dish, ingredient or technique, then cook along one clear step at a time.',
+      `${RECIPES.length} tested everyday Chinese dishes to cook at home. Search by dish, ingredient or technique, then cook along one clear step at a time.`,
   },
   '/heritage/': {
     title: 'Food as care · The Heritage Kitchen · Wokwise',

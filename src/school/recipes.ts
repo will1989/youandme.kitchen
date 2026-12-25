@@ -1163,4 +1163,65 @@ export const RECIPES: Recipe[] = [
       'If you have time, make this the day before. The flavours deepen overnight and the fat is easy to lift off once chilled. Reheat gently with a splash of water.',
     techniques: ['mise', 'braise', 'heat', 'balance'],
   },
+  {
+    id: 'hot-pot-dipping-sauce',
+    name: 'Hot Pot Dipping Sauce',
+    chinese: '火锅蘸料',
+    pinyin: 'huǒguō zhànliào',
+    emoji: '🥣',
+    tone: 'tomato',
+    description:
+      'A cool, savoury hot-pot dip built on toasted sesame oil, rice vinegar and oyster sauce, finished with garlic, chilies, cilantro and crushed peanuts.',
+    time: 5,
+    servings: 4,
+    level: 1,
+    starter: false,
+    category: 'Hot pot',
+    vegetarian: false,
+    why:
+      'Hot pot is a shared, build-your-own sauce bar, and this bowl shows the pattern: fragrant sesame oil, bright vinegar and savoury oyster sauce first, fresh aromatics and crunch second. Learn the balance and you can season every bowl to taste.',
+    equipment: ['Small bowl', 'Measuring spoons', 'Spoon for stirring'],
+    ingredients: [
+      {
+        name: 'toasted sesame oil',
+        amount: '3 tbsp (45 ml)',
+        note: 'toasted, not neutral oil',
+        pantryId: 'sesame-oil',
+      },
+      {
+        name: 'rice vinegar',
+        amount: '½ tbsp (7.5 ml)',
+        note: 'or Chinkiang black vinegar for a deeper, malty note',
+      },
+      { name: 'oyster sauce', amount: '1 tbsp (15 ml)', note: 'for savoury depth', pantryId: 'oyster-sauce' },
+      { name: 'garlic', amount: '1 clove', note: 'finely minced' },
+      { name: 'scallion', amount: '1', note: 'finely sliced, white and green parts' },
+      { name: "bird's eye chilies", amount: '1–2', note: 'thinly sliced; scrape out the seeds for less heat' },
+      { name: 'cilantro', amount: '2 tbsp', note: 'finely chopped' },
+      { name: 'toasted sesame seeds', amount: '1 tsp' },
+      { name: 'crushed roasted peanuts', amount: '1 tbsp' },
+    ],
+    steps: [
+      {
+        text: 'Measure the sesame oil, rice vinegar and oyster sauce into a small bowl. Stir until the oyster sauce dissolves and the mixture looks glossy.',
+        cue: 'Toasted sesame oil is the fragrance here; a neutral oil will taste flat. The vinegar cuts through its richness.',
+      },
+      {
+        text: 'Add the garlic, scallion, chilies, cilantro, sesame seeds and crushed peanuts. Stir once more and let the sauce sit for 5 minutes so the aromatics can wake up.',
+        timerSeconds: 300,
+        cue: 'Slice the chilies thinly, taste a sliver first, and scrape out the seeds if you want less heat.',
+      },
+      {
+        text: 'Taste. Add a few more drops of vinegar for brightness, or a little oyster sauce for a deeper savoury edge. Stir, taste again, and season until the oil, acid and salinity feel balanced.',
+        cue: 'The dip should taste lively and slightly salty on its own—it will meet milder ingredients in the pot.',
+      },
+      {
+        text: 'Stir again before serving and set the bowl beside the hot pot. Keep any leftovers covered in the fridge for up to 2 days; bring to room temperature and stir well before serving.',
+        cue: 'As it sits, the oil and vinegar separate—that is normal. A good stir brings it back together.',
+      },
+    ],
+    tip:
+      'Cilantro is the US name for coriander, the same herb. For a plant-based bowl, use a vegetarian mushroom stir-fry sauce instead of oyster sauce. Contains peanuts and sesame; oyster sauce may also contain shellfish, so check the label. The dip can be made a day ahead—stir well before serving.',
+    techniques: ['mise', 'balance'],
+  },
 ]

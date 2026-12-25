@@ -2,7 +2,7 @@
 
 **Chinese cooking, finally made clear.** — 教海外初学者真正理解中餐家常做法，而不只是把菜谱翻译成英文。
 
-Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：先用 6 节短课讲清备料、火候、爆香、酱油、翻炒节奏和味道平衡，再用 19 道家常菜、11 项技法和 15 个食材词条，把“为什么这样做”变成能上手的一餐。另有 **Food as care · The Heritage Kitchen** 文化小专题：8 道日常食养故事，讲食物的来历、做法与餐桌上的人情，不包装成疗法。无账号、无广告；学习进度只存在当前浏览器。生产站只使用无 Cookie 的聚合页面浏览统计（Vercel Web Analytics）来改进 Wokwise。
+Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：先用 6 节短课讲清备料、火候、爆香、酱油、翻炒节奏和味道平衡，再用 20 道家常菜、11 项技法和 15 个食材词条，把“为什么这样做”变成能上手的一餐。另有 **Food as care · The Heritage Kitchen** 文化小专题：8 道日常食养故事，讲食物的来历、做法与餐桌上的人情，不包装成疗法。无账号、无广告；学习进度只存在当前浏览器。生产站只使用无 Cookie 的聚合页面浏览统计（Vercel Web Analytics）来改进 Wokwise。
 
 完整英文文档见主 [README.md](README.md)。
 
@@ -31,11 +31,11 @@ Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：�
 ## 首版内容
 
 - **6 节课**：Setup / Heat / Aromatics / Soy / Rhythm / Balance，每节约 4–5 分钟，含短测与一道练习菜。
-- **19 道菜谱**：6 道 `Start here`、10 道 ≤20 分钟、8 道素食；含鱼香肉丝、宫保鸡丁、糖醋里脊，每道有英文做法、why it matters、设备、配料、带 cue 的步骤与计时。
+- **20 道菜谱**：6 道 `Start here`、11 道 ≤20 分钟、8 道素食；含鱼香肉丝、宫保鸡丁、糖醋里脊，以及 5 分钟即可拌好的火锅蘸料。每道有英文做法、why it matters、设备、配料、带 cue 的步骤与计时。
 - **11 项技法**：mise、heat、aromatics、blanch、velvet、steam、braise、slurry、cold-toss、wok-hei、balance。
 - **15 个食材词条**：8 个入门款 + 7 个进阶款，含替代、过敏原和木耳食品安全说明。
 - 所有图标和首页炒锅插画为本地 SVG；不加载外部字体或图片。
-- **The Heritage Kitchen · Food as care**：8 道独立专题食谱——山药莲子粥、陈皮红豆沙、姜枣茶、银耳雪梨羹、黑芝麻糊、小米南瓜粥、四神汤、绿豆百合汤；每道包含文化故事、Reality check、步骤、提示与厨房安全说明。专题不改变 cookbook 的 19 道计数，也不写入课程或做菜进度。
+- **The Heritage Kitchen · Food as care**：8 道独立专题食谱——山药莲子粥、陈皮红豆沙、姜枣茶、银耳雪梨羹、黑芝麻糊、小米南瓜粥、四神汤、绿豆百合汤；每道包含文化故事、Reality check、步骤、提示与厨房安全说明。专题不改变 cookbook 的 20 道计数，也不写入课程或做菜进度。
 
 ### 数据与隐私
 
@@ -86,21 +86,21 @@ pnpm run build:pages  # GitHub Pages 静态预渲染 → dist-pages/client/
 
 - Vercel 项目 **wokwise** 已关联 GitHub 仓库 `will1989/youandme.kitchen`：推送到 `main` 自动触发生产部署，其他分支生成预览部署。
 - 生产地址：<https://youandme.pub/>（备用 <https://wokwise-will1989.vercel.app/> 与 <https://wokwise-flax.vercel.app/>）。Vercel 使用根路径：`vercel.json` 指定 `pnpm run build:vercel`、输出目录 `dist-pages/client`、`trailingSlash: true`；`scripts/build-vercel.mjs` 强制 `WOKWISE_BASE_PATH=/`，不会带入 GitHub Pages 的 `/youandme.kitchen/` 前缀。
-- 40 个路由各自输出预渲染 HTML，另有品牌化 `404.html`；**不使用把所有路径 rewrite 到 `/index.html` 的 SPA 写法**，以免破坏深链刷新和搜索收录。
+- 41 个路由各自输出预渲染 HTML，另有品牌化 `404.html`；**不使用把所有路径 rewrite 到 `/index.html` 的 SPA 写法**，以免破坏深链刷新和搜索收录。
 - **自定义域名：** <https://youandme.pub/> 已在 Vercel 上线并启用 HTTPS，<https://www.youandme.pub/> 以 308 重定向到根域。阿里云解析配置的是 Vercel 推荐的记录：`A @ 216.198.79.1`、`A @ 64.29.17.1`、`CNAME www → abcb33405b7b4622.vercel-dns-017.com`；`www` 也已加入 Vercel 项目并设置为跳转到根域。Vercel 显示根域为 A 记录配置、`www` 为 CNAME 配置（`misconfigured: false`）。新注册域名在完成实名认证前可能处于 `clientHold`；注册局发布 NS 委派后，Vercel 才能验证域名并签发 HTTPS 证书。
 - 本地也可以用 `pnpm run build:vercel` 验证根路径静态构建；GitHub Pages 仍用 `node scripts/build-pages.mjs` 默认的项目路径。
 
 ### 流量统计与搜索发现
 
 - 生产项目已启用 **Vercel Web Analytics**。`src/routes/__root.tsx` 中的 `<Analytics />` 在首屏加载和客户端路由切换时各记一次页面浏览。它是无 Cookie 的聚合统计；Hobby 套餐含每月 50,000 次事件与 30 天历史，**不支持 Custom Events 或 UTM 报表**，看板只有页面浏览、热门页面/来源、国家、设备、浏览器、操作系统等。完成课时只改本地状态、不换路由，所以不能把页面浏览当作课程完成转化。
-- **搜索入口**：`pnpm run generate:discovery` 根据课程、菜谱与 Heritage 数据重写已提交的 `public/robots.txt` 和 `public/sitemap.xml`。sitemap 列出全部 40 个带尾斜线的规范 URL；两个文件在开发服务器可直接访问，也会随静态构建复制到 `dist-pages/client/`。公开路由或数据变动后需重新生成。
+- **搜索入口**：`pnpm run generate:discovery` 根据课程、菜谱与 Heritage 数据重写已提交的 `public/robots.txt` 和 `public/sitemap.xml`。sitemap 列出全部 41 个带尾斜线的规范 URL；两个文件在开发服务器可直接访问，也会随静态构建复制到 `dist-pages/client/`。公开路由或数据变动后需重新生成。
 - **来源标记**：社媒文案（不是站内链接）给菜谱链接加 `utm_source=x` 或 `utm_source=tiktok`；从 2026-12-25 的 ep10 起生效；已预约的 ep1–9 平台文案仍保留旧的未标记链接，本地 episode JSON 则统一重生成。`xCharacterCount()` 按 X 对 t.co 链接固定计 23 字符来检查 280 字符限制。这些 UTM 链接为后续来源分析做准备；Hobby 看板不提供 UTM 报表，不能把当前数据当作来源归因。
 
 ### GitHub Pages 部署
 
 - 项目页：<https://will1989.github.io/youandme.kitchen/>；目前**未绑定自定义域名**。
 - [`.github/workflows/pages.yml`](.github/workflows/pages.yml) 在每次推送到 `main` 或手动触发时构建、上传并部署 `dist-pages/client/`。
-- `pnpm run build:pages` 预渲染 40 个路由（首页、learn、cook、pantry、my-kitchen、feedback、6 节课、19 道菜，加上 `/heritage/` 专题页与 8 篇故事），生成品牌化 `404.html` 兜底页和 `.nojekyll`。它把 `WOKWISE_BASE_PATH` 传给 Vite 与 TanStack Router；本地默认 `/youandme.kitchen/`，CI 使用 `actions/configure-pages` 的 `base_path` 输出，因此同一套代码可在项目子路径或自定义域名根路径运行。根路径模式已在本地用 `WOKWISE_BASE_PATH=/` 验证。
+- `pnpm run build:pages` 预渲染 41 个路由（首页、learn、cook、pantry、my-kitchen、feedback、6 节课、20 道菜，加上 `/heritage/` 专题页与 8 篇故事），生成品牌化 `404.html` 兜底页和 `.nojekyll`。它把 `WOKWISE_BASE_PATH` 传给 Vite 与 TanStack Router；本地默认 `/youandme.kitchen/`，CI 使用 `actions/configure-pages` 的 `base_path` 输出，因此同一套代码可在项目子路径或自定义域名根路径运行。根路径模式已在本地用 `WOKWISE_BASE_PATH=/` 验证。
 - 这个 GitHub Pages 镜像**未绑定自定义域名**；对外自定义域名由 Vercel 提供。以后若 Pages 也要用自定义域名，可在仓库 **Settings → Pages → Custom domain** 添加域名并按 GitHub 提示配置 DNS，等验证后开启 **Enforce HTTPS**，再重跑 `Deploy to GitHub Pages` workflow；届时 `scripts/build-pages.mjs` 会自动把 base 规范化为 `/`。
 
 ### 每日短视频自动化（本地）
@@ -119,14 +119,14 @@ node scripts/social/daily.mjs --today=2026-12-16 --plan
 - 发布不调用平台发帖 API，也不在仓库保存任何密码/Cookie/API key：通过本机已登录账号的 Edge + `huashu-chrome` 扩展，在 **TikTok Studio** 和 **X** 原生排期界面操作。当前 TikTok Studio 需要美国 VPN，并需安装 `huashu-chrome` 扩展；适配代码见 [`scripts/social/`](scripts/social/)。
 - 每天跑一次：领取下一集未排期（或只排了一半）的短片。从 2026-12-18 起预约到北京时间 **08:00（TikTok）/04:00（X）**；第 1–4 集保留已经排好的 10:10/10:15 不改。冬季这两档是美国前一日的 19:00 ET / 16:00 PT（TikTok）和 15:00 ET / 12:00 PT（X）；美国夏令时后，同样北京时间在美国当地会晚 1 小时。`scheduledFor` 始终是北京时间日期。挑选依据和来源见 [`HANDOFF.md`](HANDOFF.md) §5.4。每成功一个平台就立即落盘状态；重试会跳过已预约平台，不会重复发。失败写入 `social/logs/YYYY-MM-DD.log`，可安全重跑。平台界面变化时可能需要更新选择器；第 16 集排完后需补充新内容。
 - 本机已注册 Windows 任务计划程序任务 **Wokwise Daily Social Scheduler**：每天本地时间 **10:30**（中国标准时间）、仅在用户 `wzf` 登录会话中运行 `node scripts/social/daily-with-alert.mjs`。需要电脑开机联网、Edge 两个账号保持登录、VPN 保持在美国。已排期到哪一集、哪一天以 [`social/state.json`](social/state.json) 为准（当前快照见 [HANDOFF.md](HANDOFF.md) §5.2）；后续每天会往后预约下一集。10:30 只是预约作业的运行时间，不是发帖时间。真正发布由平台自己的定时器完成，不依赖本机定时任务在那一刻开机。
-- **失败邮件告警（2026-12-24 已在本机配置并测试）**：从 2026-12-24 起，Windows 任务实际运行 `scripts/social/daily-with-alert.mjs`，它把 `daily.mjs` 原样作为子进程运行；只有真实失败（非零退出、超时或启动崩溃）才会向配置的收件人（默认 `zfw1989@gmail.com`）尝试发 Gmail SMTP 邮件，成功与队列用尽（exit 2）不发。Gmail 应用专用密码只存在仓库外的 `%LOCALAPPDATA%\Wokwise\mail-alert.json`，用 Windows DPAPI 按当前用户加密，绝不入仓库或聊天。本机已于 15:25 完成配置，15:26 的测试邮件被 Gmail 接受；尚无真实生产失败触发过告警。如需重配，在你自己的终端运行 `pnpm run social:setup-alert`（隐藏输入；需开启两步验证后创建 16 位 Google 应用专用密码），再运行 `pnpm run social:test-alert` 发一封测试邮件。10:45 的 DSH 复查仍是兜底。发信本身失败时保留原退出码，并把本次尝试写进当日日志。详见 [HANDOFF.md](HANDOFF.md) §5.10。
+- **失败邮件告警（2026-12-24 已在本机配置并测试）**：从 2026-12-24 起，Windows 任务实际运行 `scripts/social/daily-with-alert.mjs`，它把 `daily.mjs` 原样作为子进程运行；只有真实失败（非零退出、超时或启动崩溃）才会向配置的收件人（默认 `zfw1989@gmail.com`）尝试发 Gmail SMTP 邮件，成功与队列用尽（exit 2）不发。Gmail 应用专用密码只存在仓库外的 `%LOCALAPPDATA%\Wokwise\mail-alert.json`，用 Windows DPAPI 按当前用户加密，绝不入仓库或聊天。本机已于 15:25 完成配置，15:26 的测试邮件被 Gmail 接受。2026-12-25 首次真实失败触发了发送尝试，但 Gmail SMTP 连接超时（`Connection timeout`），该次邮件未送达。如需重配，在你自己的终端运行 `pnpm run social:setup-alert`（隐藏输入；需开启两步验证后创建 16 位 Google 应用专用密码），再运行 `pnpm run social:test-alert` 发一封测试邮件。10:45 的 DSH 复查仍是兜底。发信本身失败时保留原退出码，并把本次尝试写进当日日志。详见 [HANDOFF.md](HANDOFF.md) §5.10。
 
 ```sh
 pnpm run lint         # Biome
 pnpm run typecheck    # 生成路由 + tsc --noEmit
-pnpm run test:app     # 31 个 Node 测试（逻辑、元数据、发现文件）
+pnpm run test:app     # 32 个 Node 测试（逻辑、元数据、发现文件）
 pnpm run test:social  # 19 个短视频队列、文案长度、排期状态与失败告警检查
-pnpm run test:e2e     # 19 个 Playwright 端到端测试
+pnpm run test:e2e     # 20 个 Playwright 端到端测试
 pnpm test             # build → typecheck → test:app → test:social → test:e2e
 pnpm run build:pages  # GitHub Pages workflow 使用的静态导出
 pnpm run generate:discovery # 从路由数据重写 public/robots.txt 与 public/sitemap.xml

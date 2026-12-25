@@ -17,17 +17,17 @@ When the user reports **界面卡顿**, **操作手感怪**, **页面选项太�
 - **Speak Chinese with the user; keep the product in English.** The site, lesson copy, recipes, metadata and labels are English-first. `README.zh-CN.md` is a secondary project document, not a UI locale.
 - **Local-first.** There is no account, payment, ads, profile or external product API. Learning progress lives only in browser `localStorage` under `wokwise:v1`; do not add server accounts or send learning data anywhere.
 - **Analytics is page-view-only.** `<Analytics />` in `src/routes/__root.tsx` enables Vercel Web Analytics on production: cookieless aggregate page views with no custom events, no cross-site profile and no UTM report on the Hobby plan. Never call a page view a lesson completion or claim source attribution. Local development uses the SDK debug mode and sends nothing. Do not add analytics or tracking without asking.
-- **Food as care is cultural, not medical.** The eight Heritage stories are explicitly separate from the 19-dish cookbook. Treat qi, spleen/stomach and warm/cool language as traditional lenses. Do not make treatment, cure or prevention claims; preserve safety notes and source context.
-- **The main content counts are deliberate:** 6 lessons, 19 recipes, 11 techniques, 15 pantry entries, 8 Heritage stories and 40 canonical public routes. Update content, tests, metadata and docs together when any count changes.
+- **Food as care is cultural, not medical.** The eight Heritage stories are explicitly separate from the 20-dish cookbook. Treat qi, spleen/stomach and warm/cool language as traditional lenses. Do not make treatment, cure or prevention claims; preserve safety notes and source context.
+- **The main content counts are deliberate:** 6 lessons, 20 recipes, 11 techniques, 15 pantry entries, 8 Heritage stories and 41 canonical public routes. Update content, tests, metadata and docs together when any count changes.
 - **Use the design system.** Light Warm Rice Paper: surface `#FAF8F3`, subtle panel `#F2EFE7`, ink `#1D1C1A`, seal accent `#8F2429`. Dark Obsidian Inkstone: surface `#141311`, panel `#1D1B18`, ink `#F2EFE9`, accent `#C94A4E`. Refer to the `--a7s-*` CSS custom properties rather than scattering new hard-coded colours. Respect dark mode and reduced motion.
 - **Do not leak secrets or personal data.** Never commit cookies, API keys, `.dev.vars`, `.env*` or `*.secrets.json`. The Search Console verification file and IndexNow key are intentionally public. Ask before creating billable cloud resources.
 
 ## Architecture and sources of truth
 
-- **Stack:** TanStack Start, React 19, Vite 8, TypeScript and plain CSS. Production is Vercel at <https://youandme.pub/>; GitHub Pages mirrors the static export at <https://will1989.github.io/youandme.kitchen/>. There are 40 pre-rendered HTML pages plus `404.html`; there is no SPA catch-all rewrite.
-- **Content:** `src/school/recipes.ts` (19 recipes), `src/school/lessons.ts` (6 lessons), `src/school/guides.ts` (techniques and pantry), `src/school/heritage.ts` (8 stories). Pure helpers are in `src/school/logic.ts`; progress state is in `src/school/store.ts`. The site's page components live beside them in `src/school/*Page.tsx`.
+- **Stack:** TanStack Start, React 19, Vite 8, TypeScript and plain CSS. Production is Vercel at <https://youandme.pub/>; GitHub Pages mirrors the static export at <https://will1989.github.io/youandme.kitchen/>. There are 41 pre-rendered HTML pages plus `404.html`; there is no SPA catch-all rewrite.
+- **Content:** `src/school/recipes.ts` (20 recipes), `src/school/lessons.ts` (6 lessons), `src/school/guides.ts` (techniques and pantry), `src/school/heritage.ts` (8 stories). Pure helpers are in `src/school/logic.ts`; progress state is in `src/school/store.ts`. The site's page components live beside them in `src/school/*Page.tsx`.
 - **Routes:** `src/routes/` uses file-based routes with thin route files. Page-specific metadata lives in `src/school/pageMeta.ts`: every known page has its own title and description; canonical and `og:url` are absolute, trailing-slash URLs on the primary origin. Unknown recipe, lesson and story ids get a not-found title and **no** canonical. Route `head` hooks take data from the content record, not hard-coded per-id blocks.
-- **Discovery:** `src/school/discovery.ts` defines the 40 canonical `SITE_PATHS` and renders robots/sitemap data; `public/robots.txt` and `public/sitemap.xml` are committed generated files produced by `pnpm run generate:discovery`. Add/rename a public route or content item in content, `SITE_PATHS` and metadata, regenerate the two files, then run tests.
+- **Discovery:** `src/school/discovery.ts` defines the 41 canonical `SITE_PATHS` and renders robots/sitemap data; `public/robots.txt` and `public/sitemap.xml` are committed generated files produced by `pnpm run generate:discovery`. Add/rename a public route or content item in content, `SITE_PATHS` and metadata, regenerate the two files, then run tests.
 - **Analytics and campaign links:** production page views come from Vercel Web Analytics; social episode links carry `utm_source=x` or `utm_source=tiktok` via `scripts/social/links.mjs`. Hobby dashboard has no UTM report, and historical already-scheduled episodes keep their old copy. Never reschedule a published platform slot just to add a tag.
 - **Hosting:** `pnpm run build:pages` produces the GitHub Pages static export (base `/youandme.kitchen/` by default); `pnpm run build:vercel` sets `WOKWISE_BASE_PATH=/` for the apex deployment. `vercel.json` uses `trailingSlash: true`. `pnpm build` is only the optional Cloudflare Worker local bundle through the official `cf` CLI; do not add or run `wrangler`.
 - `src/routeTree.gen.ts` is generated by `pnpm run typecheck` / route generation. Do not hand-edit it; after a typecheck check `git status` and restore generated-only churn when there is no route change.
@@ -39,10 +39,10 @@ Requirements: **Node.js 24+**, **pnpm 10.34.5**, and Google Chrome for local Pla
 ```sh
 pnpm run lint             # Biome check
 pnpm run typecheck        # generate routes + tsc --noEmit
-pnpm run test:app         # 31 Node tests: logic, page metadata, discovery files
+pnpm run test:app         # 32 Node tests: logic, page metadata, discovery files
 pnpm run test:social       # 19 social automation queue/copy/state/mail-alert checks
-pnpm run test:e2e          # 19 Playwright flows in Chrome
-pnpm run build:pages       # 40 prerendered routes + 404.html
+pnpm run test:e2e          # 20 Playwright flows in Chrome
+pnpm run build:pages       # 41 prerendered routes + 404.html
 pnpm run build:vercel      # root-path static export
 pnpm run build             # official cf Worker bundle (optional local target)
 pnpm run generate:discovery # rebuild public/robots.txt + public/sitemap.xml
@@ -51,7 +51,7 @@ pnpm run generate:discovery # rebuild public/robots.txt + public/sitemap.xml
 - CI (`.github/workflows/ci.yml`) runs lint, typecheck, `test:app`, `test:social`, both static builds and `test:e2e` (Playwright Chromium via `PLAYWRIGHT_CHANNEL=chromium`). The Pages deploy workflow builds the mirror. Keep CI green.
 - For a narrow change, re-run the relevant unit test and lint; for UI, metadata, routing or discovery changes also run the e2e suite and build. The full `pnpm test` runs build → typecheck → unit → social → e2e.
 - `pnpm run typecheck` may rewrite `src/routeTree.gen.ts` formatting; restore unrelated churn with `git checkout -- src/routeTree.gen.ts`. Never leave dirty generated files in a commit without a real route change.
-- Tests must exercise real code paths, not merely assert a constant matches itself. Add a focused regression when fixing a defect. Existing checks guard 40 unique titles/descriptions, canonical/og:url for every known page, unknown-id metadata, discovery files, and analytics loading.
+- Tests must exercise real code paths, not merely assert a constant matches itself. Add a focused regression when fixing a defect. Existing checks guard 41 unique titles/descriptions, canonical/og:url for every known page, unknown-id metadata, discovery files, and analytics loading.
 
 ## Daily social scheduling — handle with care
 

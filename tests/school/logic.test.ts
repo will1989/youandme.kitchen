@@ -44,12 +44,12 @@ import {
 
 describe('Wokwise data integrity', () => {
   it('ships the promised course and cookbook counts', () => {
-    assert.equal(RECIPES.length, 19)
+    assert.equal(RECIPES.length, 20)
     assert.equal(LESSONS.length, 6)
     assert.equal(TECHNIQUES.length, 11)
     assert.equal(PANTRY.length, 15)
     assert.equal(RECIPES.filter((recipe) => recipe.starter).length, 6)
-    assert.equal(RECIPES.filter((recipe) => recipe.time <= 20).length, 10)
+    assert.equal(RECIPES.filter((recipe) => recipe.time <= 20).length, 11)
     assert.equal(RECIPES.filter((recipe) => recipe.vegetarian).length, 8)
     assert.equal(PANTRY.filter((item) => item.starter).length, 8)
   })
@@ -69,6 +69,30 @@ describe('Wokwise data integrity', () => {
       assert.equal(recipe.vegetarian, false)
       assert.ok(recipe.techniques.includes('velvet'))
     }
+  })
+
+  it('adds the requested winter hot pot dipping sauce with a balanced, testable formula', () => {
+    const sauce = RECIPE_MAP.get('hot-pot-dipping-sauce')
+    assert.ok(sauce, 'missing recipe hot-pot-dipping-sauce')
+    assert.equal(sauce.name, 'Hot Pot Dipping Sauce')
+    assert.equal(sauce.chinese, '火锅蘸料')
+    assert.equal(sauce.time, 5)
+    assert.equal(sauce.level, 1)
+    assert.equal(sauce.starter, false)
+    assert.equal(sauce.vegetarian, false)
+    assert.equal(sauce.category, 'Hot pot')
+    assert.equal(sauce.ingredients.length, 9)
+    assert.equal(sauce.steps.length, 4)
+    assert.deepEqual(sauce.techniques, ['mise', 'balance'])
+
+    const amounts = Object.fromEntries(sauce.ingredients.map(({ name, amount }) => [name, amount]))
+    assert.equal(amounts['toasted sesame oil'], '3 tbsp (45 ml)')
+    assert.equal(amounts['rice vinegar'], '½ tbsp (7.5 ml)')
+    assert.equal(amounts['oyster sauce'], '1 tbsp (15 ml)')
+    assert.equal(amounts['toasted sesame seeds'], '1 tsp')
+    assert.equal(amounts['crushed roasted peanuts'], '1 tbsp')
+    assert.match(sauce.tip, /coriander/)
+    assert.match(sauce.tip, /vegetarian mushroom stir-fry sauce/)
   })
   it('keeps every id unique and reachable through its lookup map', () => {
     for (const [items, map] of [
@@ -214,11 +238,11 @@ describe('cookbook filters and counts', () => {
   })
 
   it('counts all, starter, quick, vegetarian and saved recipes', () => {
-    assert.deepEqual(countRecipes(RECIPES, new Set()), { all: 19, start: 6, quick: 10, vegetarian: 8, saved: 0 })
+    assert.deepEqual(countRecipes(RECIPES, new Set()), { all: 20, start: 6, quick: 11, vegetarian: 8, saved: 0 })
     assert.deepEqual(countRecipes(RECIPES, new Set(['tomato-egg', 'not-a-recipe'])), {
-      all: 19,
+      all: 20,
       start: 6,
-      quick: 10,
+      quick: 11,
       vegetarian: 8,
       saved: 1,
     })
@@ -227,9 +251,9 @@ describe('cookbook filters and counts', () => {
   it('filters by each individual rule', () => {
     const saved = new Set(['mapo-tofu'])
     const options = { query: '', savedIds: saved }
-    assert.equal(listRecipes(RECIPES, { ...options, filter: 'all' }).length, 19)
+    assert.equal(listRecipes(RECIPES, { ...options, filter: 'all' }).length, 20)
     assert.equal(listRecipes(RECIPES, { ...options, filter: 'start' }).length, 6)
-    assert.equal(listRecipes(RECIPES, { ...options, filter: 'quick' }).length, 10)
+    assert.equal(listRecipes(RECIPES, { ...options, filter: 'quick' }).length, 11)
     assert.equal(listRecipes(RECIPES, { ...options, filter: 'vegetarian' }).length, 8)
     assert.deepEqual(
       listRecipes(RECIPES, { ...options, filter: 'saved' }).map((recipe) => recipe.id),
@@ -385,7 +409,7 @@ describe('Feedback routes', () => {
 describe('Search discovery files', () => {
   it('lists every canonical page once and matches the committed sitemap', () => {
     const sitemap = renderDiscoveryFiles()['sitemap.xml']
-    assert.equal(SITE_PATHS.length, 40)
+    assert.equal(SITE_PATHS.length, 41)
     assert.equal(new Set(SITE_PATHS).size, SITE_PATHS.length)
     for (const path of SITE_PATHS) {
       assert.ok(path.startsWith('/') && path.endsWith('/'), path)

@@ -30,7 +30,7 @@ const PATH_STEPS = [
     to: '/cook',
     title: 'Cook it for real',
     copy: `${RECIPES.length} carefully written recipes with cues, timers and a cook-along mode that keeps the next step in view.`,
-    meta: `${RECIPES.length} recipes · from 10 minutes`,
+    meta: `${RECIPES.length} recipes · from 5 minutes`,
   },
 ] as const
 
@@ -91,7 +91,7 @@ export function HomePage() {
         </div>
         <div className="wrap hero-stats">
           <StatCard number={String(LESSONS.length).padStart(2, '0')} label="Short lessons" note="About 25 minutes in total" />
-          <StatCard number={String(RECIPES.length).padStart(2, '0')} label="Everyday dishes" note="From 10-minute dinners to slow braises" />
+          <StatCard number={String(RECIPES.length).padStart(2, '0')} label="Everyday dishes" note="From 5-minute dips to slow braises" />
           <StatCard number={String(TECHNIQUES.length).padStart(2, '0')} label="Kitchen techniques" note="Cues you can see, hear and smell" />
           <StatCard number="00" label="Accounts needed" note="Your progress stays in this browser" />
         </div>

@@ -73,12 +73,12 @@ test('home page introduces Wokwise and links into the first lesson', async ({ pa
   await expect(page).toHaveTitle('Wokwise — Chinese cooking, finally made clear.')
   await expect(page.locator('h1')).toContainText('Chinese cooking,')
   await expect(page.locator('h1')).toContainText('finally made clear.')
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /19 everyday dishes/)
-  await expect(page.locator('.hero-lead')).toContainText('cook 19 dishes')
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /20 everyday dishes/)
+  await expect(page.locator('.hero-lead')).toContainText('cook 20 dishes')
   await expect(page.locator('.kitchen-count')).toHaveText('0/6')
   await expect(page.locator('.kitchen-count-unit')).toHaveText('lessons')
   await expect(page.locator('.kitchen-count-unit')).toBeVisible()
-  await expect(page.locator('.stat-number')).toHaveText(['06', '19', '11', '00'])
+  await expect(page.locator('.stat-number')).toHaveText(['06', '20', '11', '00'])
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
     'https://youandme.pub/og/wokwise-og.png',
@@ -98,7 +98,7 @@ test('home page introduces Wokwise and links into the first lesson', async ({ pa
   await expect(page.locator('a.path-card').nth(0)).toHaveAttribute('href', '/learn')
   await expect(page.locator('a.path-card').nth(1)).toHaveAttribute('href', '/pantry')
   await expect(page.locator('a.path-card').nth(2)).toHaveAttribute('href', '/cook')
-  await expect(page.locator('a.path-card').nth(2)).toContainText('19 carefully written recipes')
+  await expect(page.locator('a.path-card').nth(2)).toContainText('20 carefully written recipes')
   await expect(page.locator('.site-footer').getByRole('link', { name: 'Feedback & issues' })).toHaveAttribute(
     'href',
     '/feedback',
@@ -121,7 +121,7 @@ test('cookieless analytics is mounted and crawlers get robots.txt and the full s
   expect(sitemap.status()).toBe(200)
   expect(sitemap.headers()['content-type']).toContain('xml')
   const xml = await sitemap.text()
-  expect(xml.match(/<loc>/g)).toHaveLength(40)
+  expect(xml.match(/<loc>/g)).toHaveLength(41)
   expect(xml).toContain('<loc>https://youandme.pub/cook/fish-fragrant-pork/</loc>')
 
   const googleVerification = await request.get('/google98a3de22e9cbcf3d.html')
@@ -230,16 +230,16 @@ test('a lesson quiz marks the lesson complete only on the right answer and persi
 test('the cookbook can search by pinyin, filter, and save a dish', async ({ page }) => {
   await openApp(page, '/cook')
   await expect(page).toHaveTitle('The cookbook · Wokwise')
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^19 tested everyday Chinese dishes/)
-  await expect(page.locator('.cookbook-hero-copy')).toContainText('19 dishes from across the Chinese home table')
-  await expect(page.locator('.dish-card')).toHaveCount(19)
-  await expect(page.locator('a.dish-title-link')).toHaveCount(19)
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^20 tested everyday Chinese dishes/)
+  await expect(page.locator('.cookbook-hero-copy')).toContainText('20 dishes from across the Chinese home table')
+  await expect(page.locator('.dish-card')).toHaveCount(20)
+  await expect(page.locator('a.dish-title-link')).toHaveCount(20)
   await expect(page.locator('a.dish-link')).toHaveCount(0)
   expect(await chipLabels(page)).toEqual([
-    'All dishes 19',
+    'All dishes 20',
     'Saved 0',
     'Start here 6',
-    'Under 20 min 10',
+    'Under 20 min 11',
     'Vegetarian 8',
   ])
 
@@ -247,7 +247,7 @@ test('the cookbook can search by pinyin, filter, and save a dish', async ({ page
   await expect(page.locator('.dish-card')).toHaveCount(2)
   await expect(page.locator('.dish-name')).toHaveText(['Tomato & Egg Stir-Fry', 'Tomato & Soft Tofu Soup'])
   await page.getByRole('button', { name: 'Clear search', exact: true }).click()
-  await expect(page.locator('.dish-card')).toHaveCount(19)
+  await expect(page.locator('.dish-card')).toHaveCount(20)
 
   await page.locator('.filter-chip', { hasText: 'Start here' }).click()
   await expect(page.locator('.dish-card')).toHaveCount(6)
@@ -256,7 +256,7 @@ test('the cookbook can search by pinyin, filter, and save a dish', async ({ page
   await page.locator('.filter-chip', { hasText: 'Saved' }).click()
   await expect(page.locator('.empty-state')).toContainText('Nothing saved yet.')
   await page.locator('.filter-chip', { hasText: 'All dishes' }).click()
-  await expect(page.locator('.dish-card')).toHaveCount(19)
+  await expect(page.locator('.dish-card')).toHaveCount(20)
 
   await page.getByRole('button', { name: 'Save Tomato & Egg Stir-Fry' }).click()
   await expect(page).toHaveURL(/\/cook$/)
@@ -301,9 +301,24 @@ test('the three new regional classics are searchable and open their complete rec
   }
 })
 
+test('the hot pot dipping sauce is searchable and opens its four-step recipe', async ({ page }) => {
+  await openApp(page, '/cook')
+  await page.getByRole('searchbox', { name: 'Search dishes, ingredients or techniques' }).fill('huoguo zhanliao')
+  await expect(page.locator('.dish-card')).toHaveCount(1)
+  await expect(page.locator('.dish-name')).toHaveText('Hot Pot Dipping Sauce')
+  await page.getByRole('link', { name: 'Hot Pot Dipping Sauce', exact: true }).click()
+  await expect(page).toHaveURL(/\/cook\/hot-pot-dipping-sauce$/)
+  await expect(page.locator('.recipe-hero h1')).toHaveText('Hot Pot Dipping Sauce')
+  await expect(page.locator('.recipe-hero')).toContainText('5 min')
+  await expect(page.locator('.cook-overview li')).toHaveCount(4)
+  await expect(page.locator('.ingredient-row')).toHaveCount(9)
+  await page.goBack()
+  await expect(page).toHaveURL(/\/cook$/)
+})
+
 test('the whole cookbook card opens its recipe while Save stays an independent control', async ({ page }) => {
   await openApp(page, '/cook')
-  await expect(page.locator('.dish-card')).toHaveCount(19)
+  await expect(page.locator('.dish-card')).toHaveCount(20)
 
   await clickAtCenter(page, page.locator('.dish-card').first().locator('.dish-desc'))
   await expect(page).toHaveURL(/\/cook\/tomato-egg$/)
@@ -311,7 +326,7 @@ test('the whole cookbook card opens its recipe while Save stays an independent c
 
   await page.goBack()
   await expect(page).toHaveURL(/\/cook$/)
-  await expect(page.locator('.dish-card')).toHaveCount(19)
+  await expect(page.locator('.dish-card')).toHaveCount(20)
   await page.getByRole('button', { name: 'Save Tomato & Egg Stir-Fry' }).click()
   await expect(page).toHaveURL(/\/cook$/)
   await expect(page.getByRole('button', { name: 'Remove Tomato & Egg Stir-Fry from saved' })).toBeVisible()
@@ -530,7 +545,7 @@ test.describe('mobile layout', () => {
     await page.waitForURL('**/cook')
     await expect(page.locator('#mobile-nav')).toHaveCount(0)
     await expect(page.locator('main')).not.toHaveAttribute('inert', '')
-    await expect(page.locator('.dish-card')).toHaveCount(19)
+    await expect(page.locator('.dish-card')).toHaveCount(20)
     expect(await layoutAudit(page)).toEqual({ width: 390, viewport: 390 })
 
     await page.locator('.dish-name a').first().click()
