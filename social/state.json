@@ -3,7 +3,7 @@
   "timezone": "Asia/Shanghai",
   "tiktokTime": "08:00",
   "xTime": "04:00",
-  "lastCompletedRunDate": "2026-12-25",
+  "lastCompletedRunDate": "2026-12-26",
   "episodes": {
     "tomato-egg-3-habits": {
       "episode": 1,
@@ -215,6 +215,24 @@
         "confirmation": "将于 2026年12月27日周日 4:00 发送"
       },
       "completedRunDate": "2026-12-25"
+    },
+    "shrimp-scrambled-eggs-silky": {
+      "episode": 13,
+      "title": "Barely set, silky every time: 3 habits for shrimp & eggs",
+      "scheduledFor": "2026-12-28",
+      "tiktok": {
+        "status": "scheduled",
+        "date": "2026-12-28",
+        "time": "08:00",
+        "confirmation": "2026-12-28"
+      },
+      "x": {
+        "status": "scheduled",
+        "date": "2026-12-28",
+        "time": "04:00",
+        "confirmation": "将于 2026年12月28日周一 4:00 发送"
+      },
+      "completedRunDate": "2026-12-26"
     }
   }
 }
