@@ -1,7 +1,7 @@
 # Wokwise 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-26 10:46（Asia/Shanghai）
+> 最近更新：2026-12-27 10:47（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
@@ -16,9 +16,9 @@
   2. 反馈入口：<https://youandme.pub/feedback/> 已上线；3 个 GitHub Issue 表单 + 免账号邮件入口；菜谱/Heritage 页有上下文反馈链接。
   3. 每日短视频自动化：16 集英文竖屏短片脚本、渲染器、TikTok/X 原生排期适配器、Windows 计划任务全部已做并提交。
 - **2026-12-22 增菜**：在 `src/school/recipes.ts` 的 fish-fragrant-eggplant 后、braised-pork-belly 前新增 `fish-fragrant-pork`（鱼香肉丝，L2，30 min）、`kung-pao-chicken`（宫保鸡丁，L2，25 min）、`sweet-sour-pork-tenderloin`（糖醋里脊，L3，50 min，Weekend fry）。三道均非 starter、非素食，复用既有 11 技法/15 食材，没有新增技法或食材 ID；cookbook 从 16 增至 19（当时逻辑测试 25 个；本轮新增 metadata 后 `test:app` 共 31 个，见 §5.9）。页面文案和 meta 描述均改为 19 / 由 `RECIPES.length` 派生（模板 `site.config.json` 已在 §5.9 删除）。
-- **本机任务**：Windows Task Scheduler `Wokwise Daily Social Scheduler` 使用 `scripts/social/daily-with-alert.mjs`，每天 10:30 领取并预约下一集（不是发帖时间）。**2026-12-26 10:30 自动运行成功**：LastRunTime 2026-12-26 10:30:01，LastTaskResult 0，NextRunTime 2026-12-27 10:30:00；ep13 两平台 scheduled（TikTok 2026-12-28 08:00 / X 04:00），lastCompletedRunDate=2026-12-26。12/25 的任务被删除、补排与 SMTP 失败历史见 §5.8.1 / §5.10。
+- **本机任务**：Windows Task Scheduler `Wokwise Daily Social Scheduler` 使用 `scripts/social/daily-with-alert.mjs`，每天 10:30 领取并预约下一集（不是发帖时间）。**2026-12-27 10:30 自动运行成功**：LastRunTime 2026-12-27 10:30:01，LastTaskResult 0，NextRunTime 2026-12-28 10:30:00；ep14 两平台 scheduled（TikTok 2026-12-29 08:00 / X 04:00），lastCompletedRunDate=2026-12-27。12/25 的任务被删除、补排与 SMTP 失败历史见 §5.8.1 / §5.10。
 - **项目 Skill**：2026-12-16 安装 `.agents/skills/software-craft-glossary/`（上游 <https://github.com/Learnmore-smart/software-craft-glossary>，commit `c2de6c2`，MIT，435 terms）。`AGENTS.md` 已加入固定流程：用户反馈界面卡顿 / 操作手感怪 / 页面选项太复杂 / 局部报错拖垮全站 / 怀疑测试假通过时，先调用 `software-craft-glossary`，按 `references/wokwise-feedback-playbook.md` 路由选 1–3 个术语，直接改代码并验证，再用大白话说明用了什么做法。
-- **下一轮计划**：ep13 `shrimp-scrambled-eggs-silky` 已排 2026-12-28（TikTok 08:00 / X 04:00）；队列下一集是 ep14 `fish-fragrant-eggplant-yuxiang` → scheduledFor 2026-12-29（TikTok 08:00 / X 04:00），12-27 10:30 的 Windows 任务会领取它，不要提前重跑。
+- **下一轮计划**：ep14 `fish-fragrant-eggplant-yuxiang` 已排 2026-12-29（TikTok 08:00 / X 04:00）；队列下一集是 ep15 `red-braised-pork-belly` → scheduledFor 预计 2026-12-30（TikTok 08:00 / X 04:00），12-28 10:30 的 Windows 任务会领取它，不要提前重跑。
 - **2026-12-22 增长基础已落地**：Vercel Web Analytics 已启用并接入 `<Analytics />`；`public/robots.txt` 与 41 条 canonical URL 的 `public/sitemap.xml` 已生成；ep10 起社媒文案带 `utm_source`（ep1–9 已预约的线上文案不改）。上线 commit `3d6bc29`；2026-12-23 的排期稳定性修复也已提交（§5.8）。后续任务：连续 7 天看 Vercel Web Analytics，等数据选一个入口/CTA 实验，监控每日排期、审核视频静帧、补新一季内容。
 - **2026-12-24 评审修复已落地**：`src/school/pageMeta.ts` 统一 40 页 title/description/canonical/og:url（详情来自内容记录、unknown id 不给 canonical）；CI 增加 `test:social` 与 `test:e2e`；清掉 a7S 模板死代码并把 `AGENTS.md` 重写为 Wokwise 专属规则；详细数字与验证见 §5.9。没有改社媒账本或既有预约。
 - **2026-12-25 新增第 20 道菜**：Hot Pot Dipping Sauce（火锅蘸料，5 分钟，L1，4 人份，9 种配料，4 步）。在 `src/school/recipes.ts` 追加；只加入 cookbook，不改 16 集社媒 queue 或既有预约。当前站内 20 道菜、41 个 canonical 路由，sitemap 已重生成；详见 §5.11。
@@ -150,7 +150,7 @@
 - 最近一次：2026-12-25 09:43 任务被删除（事件 141），已从备份恢复为 `daily-with-alert.mjs`；10:48 首次补跑撞上 `NO_EXTENSION`，TikTok 未排、X pending，失败邮件因 `Connection timeout` 未送达（LastTaskResult=1）；15:57 手动补排 ep12 两平台，15:58:51 任务幂等运行成功，`LastTaskResult=0`、`NextRunTime=2026-12-26 10:30:00`。state 到 ep12、lastCompletedRunDate=2026-12-25。10:30 trigger 未改：只负责领取/预约下一集，真正发布时间看 queue/state 的 08:00 / 04:00；详见 §5.2 / §5.8.1 / §5.10。
   - 前提：电脑开机联网、`wzf` 登录、Edge 登录、**美国 VPN**。若某天 10:30 没跑：当天下一集不会自动排，后续手动 `node scripts/social/daily.mjs` 只往前排**一集**，不会一次补多天。已由平台排好的帖子不受本机关机影响，平台定时发布。
 
-### 5.2 当前状态（截至 2026-12-26 10:45）
+### 5.2 当前状态（截至 2026-12-27 10:45）
 `social/state.json`（已提交）中：
 
 | 集 | slug | scheduledFor | TikTok | X |
@@ -168,14 +168,15 @@
 | 11 | `steamed-sea-bass-pure` | 2026-12-26 | scheduled 08:00，confirmation `2026-12-26` | scheduled 04:00，confirmation `将于 2026年12月26日周六 4:00 发送` |
 | 12 | `pepper-pork-stir-fry` | 2026-12-27 | scheduled 08:00，confirmation `2026-12-27` | scheduled 04:00，confirmation `将于 2026年12月27日周日 4:00 发送` |
 | 13 | `shrimp-scrambled-eggs-silky` | 2026-12-28 | scheduled 08:00，confirmation `2026-12-28` | scheduled 04:00，confirmation `将于 2026年12月28日周一 4:00 发送` |
+| 14 | `fish-fragrant-eggplant-yuxiang` | 2026-12-29 | scheduled 08:00，confirmation `2026-12-29` | scheduled 04:00，confirmation `将于 2026年12月29日周二 4:00 发送` |
 
-- `lastCompletedRunDate: "2026-12-26"`；`completedRunDate`：ep3 12-16、ep4 12-17、ep5 12-18、ep6 12-19、ep7 12-20、ep8/ep9 12-22、ep10 12-23、ep11 12-24、ep12 12-25、ep13 12-26。ep1/2 没有 `completedRunDate`。ep8 TikTok 由 12-21 10:30 自动排，ep8 X 因旧选择器失败后于 12-22 人工用 X 新 UI 补排；ep10 TikTok 由 12-23 10:53 补排，X 因 picker 超时后于当日人工补排；两次都校准 state 后才记 completed。ep11 由 12-24 10:30 的 Windows 任务自动完成全流程；ep12 由 12-25 手动重试补排两个平台（见 §5.8.1）；ep13 由 12-26 10:30 的 Windows 任务自动完成全流程（见 §5.12）。
+- `lastCompletedRunDate: "2026-12-27"`；`completedRunDate`：ep3 12-16、ep4 12-17、ep5 12-18、ep6 12-19、ep7 12-20、ep8/ep9 12-22、ep10 12-23、ep11 12-24、ep12 12-25、ep13 12-26、ep14 12-27。ep1/2 没有 `completedRunDate`。ep8 TikTok 由 12-21 10:30 自动排，ep8 X 因旧选择器失败后于 12-22 人工用 X 新 UI 补排；ep10 TikTok 由 12-23 10:53 补排，X 因 picker 超时后于当日人工补排；两次都校准 state 后才记 completed。ep11 由 12-24 10:30 的 Windows 任务自动完成全流程；ep12 由 12-25 手动重试补排两个平台（见 §5.8.1）；ep13 由 12-26 10:30、ep14 由 12-27 10:30 的 Windows 任务自动完成全流程（见 §5.12 / §5.13）。
 - **2026-12-18 发布时段调整**：从 ep5 起 TikTok 北京时间 08:00、X 04:00（queue/state 顶层 `tiktokTime` / `xTime`），ep1–4 已原生预约的历史时间不改。换算和理由见 §5.4。
 - 脚本不会把平台实际发布状态回写（仍是 `scheduled`）。12-16 约 10:52 曾人工打开公开主页确认 ep1 在 TikTok 和 X 都真实可见；此后未逐条复核 ep2–10。若用户问“发了吗”，请打开 `https://www.tiktok.com/@will_iam_51`（需登录的 Edge 才能看到预约遮罩）与 `https://x.com/will_i_am_51` 实际核对；不要只读 state 断言已发布。
 - 2026-12-18 09:11 从 TikTok Studio 内容管理页只读看到 ep5 行 `12月20日 8:00 (GMT+8) Shanghai`；X 排期确认 toast 为 `将于 2026年12月20日周日 上午4:00 发布`。TikTok 脚本曾因 UI 时间字符串不补零先记 failed，人工核实真实已排后校准 state 并只补 X；**以后遇 verification timeout 先人工核实，不能直接重跑 TikTok 预约**。详见 §5.4。
-- `social/out/<slug>/final.mp4` 现有 ep1–13（ep13 由 12-26 10:30 自动任务渲染，6,201,390 B）；ep14–16 只有 JSON，未渲染。ep4–13 尚未做人眼逐集静帧视觉 QA。12-26 完成后下一集是 ep14 `fish-fragrant-eggplant-yuxiang` → 2026-12-29，render=true。`social/out` 与 `social/logs` 被 gitignore。
-- 如果每天 10:30 都正常运行：ep13=2026-12-28 已排，ep14=12-29，…，**ep16=2026-12-31**。之后需要扩展队列/内容。剩余队列顺序（ep14 起）：
-  14 `fish-fragrant-eggplant-yuxiang` → 15 `red-braised-pork-belly` → 16 `potato-beef-stew-one-pot`。
+- `social/out/<slug>/final.mp4` 现有 ep1–14（ep14 由 12-27 10:30 自动任务渲染，6,831,511 B）；ep15–16 只有 JSON，未渲染。ep4–14 尚未做人眼逐集静帧视觉 QA。12-27 完成后下一集是 ep15 `red-braised-pork-belly` → 2026-12-30，render=true。`social/out` 与 `social/logs` 被 gitignore。
+- 如果每天 10:30 都正常运行：ep14=2026-12-29 已排，ep15=12-30，**ep16=12-31**。之后需要扩展队列/内容。剩余队列顺序（ep15 起）：
+  15 `red-braised-pork-belly` → 16 `potato-beef-stew-one-pot`。
 
 ### 5.3 接手后建议做/不要做
 - 先只读检查：`git status`、`node scripts/social/daily.mjs --plan`、`Get-ScheduledTaskInfo -TaskName 'Wokwise Daily Social Scheduler'`、看 `social/logs/<date>.log`。
@@ -230,7 +231,7 @@
 ### 5.7 已设的后续复查提醒（2026-12-22）
 
 用户说“你自己安排好，别误事儿就行”后，已用 DSH `schedule_create` 建了这些复查提醒（target 均为 this_session；截至 2026-12-24 18:10 的 `schedule_list`：12/23 GSC、12/24 Bing、12/24 GSC 已触发并 ended，其余 3 条 active）：
-（2026-12-26 10:45 复核 `schedule_list`：仍只有 3 条 active——每日 10:45 下一次 12-27、12/29 12:00、2027-01-01 11:00；12/26 每日提醒已执行。）
+（2026-12-27 10:45 复核 `schedule_list`：仍只有 3 条 active——每日 10:45 下一次 12-28、12/29 12:00、2027-01-01 11:00；12/27 每日提醒已执行。）
 
 - 每日 10:45（12/23–12/31，共 9 次）社媒排期与收录监控：`schedule-4b9f7b29-967c-4fdc-945f-94cf66f02563`。确认当天 10:30 Windows 任务是否成功、state/log 和两平台状态；失败只补失败平台，禁止重排已 scheduled 的帖子。
 - 12/23 18:00 GSC 收录复查：`schedule-d4e20d0f-3124-4ddd-8ca8-a0e2ae51e636`。
@@ -298,6 +299,13 @@
 - `social/state.json`：`lastCompletedRunDate` 2026-12-25 → 2026-12-26；新增第 13 集 ep13，TikTok/X 均 scheduled 且 date=2026-12-28 / time=08:00、04:00，completedRunDate=2026-12-26；ep1–12 未被改动。`pnpm run test:social` 19 pass / 0 fail；`node scripts/social/daily.mjs --plan` 显示下一集 ep14 `fish-fragrant-eggplant-yuxiang` → 2026-12-29。
 - 今日无到期的专项 GSC/Bing/7 天数据复查；`schedule_list` 仍只有 3 条 active（下一每日 12/27、12/29 12:00 复盘、2027-01-01 11:00 终局）。本次只记录并提交账本/文档，没有手动调用 daily，也没有独立核验平台实际发布；`scheduled` 只表示平台预约成功。
 
+### 5.13 2026-12-27 每日排期成功（ep14）
+
+- 10:45 每日复查：`Get-ScheduledTaskInfo -TaskName 'Wokwise Daily Social Scheduler'` 显示 LastRunTime 2026-12-27 10:30:01、LastTaskResult 0、NextRunTime 2026-12-28 10:30:00、State Ready、NumberOfMissedRuns 0。任务 action 仍为 `scripts/social/daily-with-alert.mjs`（`C:\dev\.nodejs\node.exe`，工作目录为仓库根目录）。
+- `social/logs/2026-12-27.log`：自动领取并渲染 ep14 `fish-fragrant-eggplant-yuxiang` → `social/out/fish-fragrant-eggplant-yuxiang/final.mp4`（6,831,511 B）；TikTok scheduled 2026-12-29 08:00 GMT+8、X scheduled 2026-12-29 04:00 GMT+8，并写 `DONE episode 14`。日志还显示清除了早先尝试残留的 TikTok 未保存草稿；没有重排已 scheduled 的平台。
+- `social/state.json`：`lastCompletedRunDate` 2026-12-26 → 2026-12-27；新增 ep14，TikTok/X 均 scheduled 且 date=2026-12-29 / time=08:00、04:00，completedRunDate=2026-12-27；ep1–13 未被改动。`pnpm run test:social` 19 pass / 0 fail；只读 `node scripts/social/daily.mjs --plan` 显示下一集 ep15 `red-braised-pork-belly` → 2026-12-30，TikTok/X pending 08:00/04:00，render=true。
+- 今日无到期的专项 GSC/Bing/7 天数据复查；`schedule_list` 仍只有 3 条 active（下一每日 12/28、12/29 12:00 复盘、2027-01-01 11:00 终局）。本次只记录并提交账本/文档，未手动运行 daily 预约（仅只读 `--plan`），也没有独立核验平台实际发布；`scheduled` 只表示平台预约成功。
+
 ---
 
 ## 6. 交接检查清单（新会话开场可直接执行）
@@ -316,9 +324,9 @@ Get-Content 'social/logs\<today>.log' -Tail 30 -ErrorAction SilentlyContinue
 
 ## 7. 当前已知未完成项 / 后续可选项
 
-1. **上线后的测量与搜索入口**：部署后确认 Vercel Analytics 开始收到真实 page views（浏览器对 `/_vercel/insights/view` 的请求成功）、生产 `/robots.txt` `/sitemap.xml` `/_vercel/insights/script.js` 均 200。连续看约 7 天（至 2026-12-29 左右）的 Pages / Routes / Referrers / Countries / Devices / OS 后再选一个入口或 CTA 实验；Hobby 无 Custom Events、无 UTM 报表，**不能把 page view 当课程完成或来源归因**。Google Search Console 已用 HTML file 验证并成功处理 `https://youandme.pub/sitemap.xml`（40 网页，2026-12-22）；**2026-12-24 18:02–18:08 复查：sitemap 12/23 仍成功、40 URL（本次未复查）；索引报告不再处理中（上次更新 12/21），已编入索引 12、未编入索引 7（4 个无尾斜杠 URL 自动重定向；3 个已抓取但尚未编入索引）；效果报告（3 个月，覆盖 12/21–12/22）0 点击、9 展示、CTR 0%、平均排名 14.8，尚无搜索点击，展示≠访问，详见 §5.6**；下次按现有 12/29 12:00 数据复盘 `schedule-24b42e09-c6be-48dc-8ae7-81451db2a142` 再结合 Analytics 看。Bing Webmaster 已通过 GSC 导入验证（Owner），sitemap 成功且已发现 40 URL；2026-12-24 15:21 复查：实时 URL 已显示“该 URL 可以由必应编制索引”，但索引 tab 仍是“已发现但未爬网 / 该 URL 无法在必应上显示”，Search Performance（3 月）0 点击 0 展示、日期 12/21；并有 1 条 Meta Description 长度提示（首页 185 字符）。下一步等重爬，12/29 再看；仍“已发现但未爬网”则联系 Bing Webmaster Support，并评估缩短首页 description。IndexNow 202、请求编制索引和“可编入索引”都不等于已收录。**DSH Schedule（§5.7）：12/23 GSC、12/24 Bing、12/24 GSC 提醒已触发结束；active：12/23–31 每日 10:45 排期与收录监控（下一次 12/27；12/26 已执行，任务成功，见 §5.12）、12/29 12:00 数据复盘、2027-01-01 11:00 赛季收尾。**
+1. **上线后的测量与搜索入口**：部署后确认 Vercel Analytics 开始收到真实 page views（浏览器对 `/_vercel/insights/view` 的请求成功）、生产 `/robots.txt` `/sitemap.xml` `/_vercel/insights/script.js` 均 200。连续看约 7 天（至 2026-12-29 左右）的 Pages / Routes / Referrers / Countries / Devices / OS 后再选一个入口或 CTA 实验；Hobby 无 Custom Events、无 UTM 报表，**不能把 page view 当课程完成或来源归因**。Google Search Console 已用 HTML file 验证并成功处理 `https://youandme.pub/sitemap.xml`（40 网页，2026-12-22）；**2026-12-24 18:02–18:08 复查：sitemap 12/23 仍成功、40 URL（本次未复查）；索引报告不再处理中（上次更新 12/21），已编入索引 12、未编入索引 7（4 个无尾斜杠 URL 自动重定向；3 个已抓取但尚未编入索引）；效果报告（3 个月，覆盖 12/21–12/22）0 点击、9 展示、CTR 0%、平均排名 14.8，尚无搜索点击，展示≠访问，详见 §5.6**；下次按现有 12/29 12:00 数据复盘 `schedule-24b42e09-c6be-48dc-8ae7-81451db2a142` 再结合 Analytics 看。Bing Webmaster 已通过 GSC 导入验证（Owner），sitemap 成功且已发现 40 URL；2026-12-24 15:21 复查：实时 URL 已显示“该 URL 可以由必应编制索引”，但索引 tab 仍是“已发现但未爬网 / 该 URL 无法在必应上显示”，Search Performance（3 月）0 点击 0 展示、日期 12/21；并有 1 条 Meta Description 长度提示（首页 185 字符）。下一步等重爬，12/29 再看；仍“已发现但未爬网”则联系 Bing Webmaster Support，并评估缩短首页 description。IndexNow 202、请求编制索引和“可编入索引”都不等于已收录。**DSH Schedule（§5.7）：12/23 GSC、12/24 Bing、12/24 GSC 提醒已触发结束；active：12/23–31 每日 10:45 排期与收录监控（下一次 12/28；12/27 已执行，任务成功见 §5.13）、12/29 12:00 数据复盘、2027-01-01 11:00 赛季收尾。**
 2. **每日任务运行监控**：每天确认日志 `DONE episode N…`、state 更新、平台实际发布；处理可能的 TikTok/X UI 变更或 VPN/登录失效。
-3. **ep4–13 成片 QA / 渲染**：ep1–13 已渲染并预约（ep13 于 12-26 自动排期），ep4–13 尚未做人眼 QA；ep14–16 尚未出片（每日任务会按天渲染，若要提前审核可先 `--stills`）。
+3. **ep4–14 成片 QA / 渲染**：ep1–14 已渲染并预约（ep14 于 12-27 自动排期），ep4–14 尚未做人眼 QA；ep15–16 尚未出片（每日任务会按天渲染，若要提前审核可先 `--stills`）。
 4. **赛季续期**：16 集排完后需要新增 episode + queue（或用户指示换其他内容/平台）。
 5. **非紧急 backlog**：save/unsave undo、reset undo、更多多语言、更多反馈数据/邮件列表等均未要求，先与用户确认再做。
 6. **Skill 上游更新**：改 `.agents/skills/software-craft-glossary/` 前先看本地 overlay / playbook；重拉上游会覆盖 `SKILL.md` 的中文 description 与 Wokwise overlay，需重新合入。

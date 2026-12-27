@@ -3,7 +3,7 @@
   "timezone": "Asia/Shanghai",
   "tiktokTime": "08:00",
   "xTime": "04:00",
-  "lastCompletedRunDate": "2026-12-26",
+  "lastCompletedRunDate": "2026-12-27",
   "episodes": {
     "tomato-egg-3-habits": {
       "episode": 1,
@@ -233,6 +233,24 @@
         "confirmation": "将于 2026年12月28日周一 4:00 发送"
       },
       "completedRunDate": "2026-12-26"
+    },
+    "fish-fragrant-eggplant-yuxiang": {
+      "episode": 14,
+      "title": "No fish, all fragrance: 3 habits for fish-fragrant eggplant",
+      "scheduledFor": "2026-12-29",
+      "tiktok": {
+        "status": "scheduled",
+        "date": "2026-12-29",
+        "time": "08:00",
+        "confirmation": "2026-12-29"
+      },
+      "x": {
+        "status": "scheduled",
+        "date": "2026-12-29",
+        "time": "04:00",
+        "confirmation": "将于 2026年12月29日周二 4:00 发送"
+      },
+      "completedRunDate": "2026-12-27"
     }
   }
 }
