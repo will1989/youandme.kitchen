@@ -1,14 +1,14 @@
 # You & Me Kitchen 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-28 15:48（Asia/Shanghai）
+> 最近更新：2026-12-28 15:52（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
 
 - **产品**：You & Me Kitchen — 面向外国人的英文优先、本地优先中餐互动课。副标题：**Chinese cooking, made clear**；slogan：**You and Me, One Table, One World.**（首页 H1 保留 Chinese cooking, finally made clear.）。原 Wokwise 只保留为内部技术标识。
 - **工作区**：`E:\Font-End-Projects\Github-Projects\will.iam`（Windows）
-- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（2026-12-28 品牌切换提交 `7fe0db0`，随后补记验收见 §5.14；2026-12-24 评审修复见 §5.9，失败邮件告警见 §5.10，每日运行账本见 §5.2 / §5.8）。
+- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（2026-12-28 品牌切换提交 `7fe0db0` 与火候获客试点提交 `8519b8b`，验收见 §5.14 / §5.16；2026-12-24 评审修复见 §5.9，失败邮件告警见 §5.10，每日运行账本见 §5.2 / §5.8）。
 - **线上**：<https://youandme.pub/>（Vercel，主域）；<https://will1989.github.io/youandme.kitchen/>（GitHub Pages 镜像，带子路径）。
 - **仓库**：<https://github.com/will1989/youandme.kitchen>（public）。`gh` 已登录 `will1989`，有 `repo`、`workflow` 权限。
 - **当前完成的三条线**：
@@ -24,7 +24,7 @@
 - **2026-12-25 新增第 20 道菜**：Hot Pot Dipping Sauce（火锅蘸料，5 分钟，L1，4 人份，9 种配料，4 步）。在 `src/school/recipes.ts` 追加；只加入 cookbook，不改 16 集社媒 queue 或既有预约。当前站内 20 道菜、41 个 canonical 路由，sitemap 已重生成；详见 §5.11。
 - **2026-12-28 品牌全量切换**：公开名称统一为 **You & Me Kitchen**（副标题 Chinese cooking, made clear；slogan **You and Me, One Table, One World.**；页脚 Chinese Cuisine · Intangible Cultural Heritage）；仍用 https://youandme.pub/，不改域名、路由、canonical 路径或学习进度 key。新增 `src/school/brand.ts` 单一来源、首页公共厨房宣言带和餐桌/地球插画；全部 41 页标题、description、OG/Twitter 元数据、邮件告警、Issue 模板、README 与 32 张文档截图同步。内部 `wokwise:v1` / `WOKWISE_*` / Vercel 项目 / Windows 任务 / 邮件配置路径保留；详见 §5.14。
 - **2026-12-28 域名结论**：用户决定**继续保持 https://youandme.pub/**，不迁到 youandme.kitchen。原因：现阶段的瓶颈是内容关注度与分发，不是域名；换域不能解决这个问题。评估过程只读，不改 canonical、社交链接、邮件、DNS 或部署；后续聚焦内容和注意力，不再把换域当作待办（§5.15）。
-- **2026-12-28 下午 火候获客试点**：`/learn/heat/` 已做直答版（如何判断锅够热、三条线索、过热/过冷补救与安全提示、3 个练习菜谱链接）；配套 1080×1620 cheat sheet、10 张 1000×1500 Pinterest 食谱卡、11 条 Pinterest 文案、3 条 Reddit 回复草稿、UTM 链接和追踪表。素材全部手动发布，未自动发帖；详见 §5.16。
+- **2026-12-28 下午 火候获客试点（已上线）**：`/learn/heat/` 已做直答版（如何判断锅够热、三条线索、过热/过冷补救与安全提示、3 个练习菜谱链接）；配套 1080×1620 cheat sheet、10 张 1000×1500 Pinterest 食谱卡、11 条 Pinterest 文案、3 条 Reddit 回复草稿、UTM 链接和追踪表。素材全部手动发布，未自动发帖；详见 §5.16。
 - **2026-12-24 失败邮件告警已接入并验证**：Windows 任务 action 现为 `scripts/social/daily-with-alert.mjs`（内部运行原 daily）；真实失败立即尝试 Gmail SMTP 邮件到默认 `zfw1989@gmail.com`，成功与队列用尽（exit 2）不发信。密码只以 DPAPI 密文存仓库外 `%LOCALAPPDATA%\Wokwise\mail-alert.json`。用户已在 15:25 完成本机配置，15:26 运行 `pnpm run social:test-alert`，Gmail 接受测试邮件（messageId `<37150cad-d355-5ddb-ba7a-f4669c6fa4df@gmail.com>`）。**2026-12-25 10:48 首次真实失败已触发发送尝试，但 Gmail SMTP 报 `Connection timeout`，本次邮件未送达**；**2026-12-28 10:33:11 真实 TikTok 超时失败后失败邮件已发送（messageId `<45d76c1a-725e-7a3d-3f9d-5969cee4a07d@gmail.com>`），告警链路已实证，详见 §5.14**。
 
 ---
@@ -330,7 +330,8 @@
 - **代码**：新增 `src/school/wokHeat.ts` 的 `WOK_HEAT_GUIDE` 与 `src/school/LessonQuickGuide.tsx`；`types.ts` 加可选 `searchTitle` / `searchDescription` / `quickGuide`（`KitchenQuickGuide` 等类型）；`lessons.ts` 只在 heat 课挂这两个搜索字段与 `quickGuide`，`pageMeta.ts` 用搜索专用标题/描述，H1 仍是 “Read your wok's heat”。`LessonPage.tsx` 在 hero 文案后渲染直答，侧栏加 “The quick answer ↓” 锚点 `#lesson-quick-answer`；内容含：没有单一刻度、干锅水滴约 1 秒咝响蒸发、油面闪光起纹、葱入锅即咝响；三个 cue、Too hot/Too cool 两条补救、干燥锅试验/热油不可加水的安全句、3 个练习菜谱链接（Egg Fried Rice / Hand-Torn Cabbage with Black Vinegar / Pepper Pork Stir-Fry），以及速查卡链接。`src/style.css` 新增 quick-guide 卡片和响应式/暗色 token 样式。
 - **素材**：`public/guides/wok-heat-cheat-sheet.png`，1080×1620、346,553 B，由 `scripts/generate-wok-heat-cheat-sheet.mjs`（`pnpm run generate:heat-sheet`）从同一份 WOK_HEAT_GUIDE 生成。`docs/campaigns/wok-heat/pins/` 10 张 1000×1500 Pinterest 卡（tomato-egg、egg-fried-rice、scallion-oil-noodles、hand-torn-cabbage、mapo-tofu、pepper-pork、kung-pao-chicken、sweet-sour-pork-tenderloin、braised-pork-belly、potato-beef-stew），`scripts/generate-pinterest-recipe-cards.mjs`（`pnpm run generate:pins`）用真实 recipe 数据、why 与技法生成；pin08 的 footerBottom 是 1477.1（其余 1450.0），仍在 1500 内。`docs/campaigns/wok-heat/README.md` 是中文 runbook；`pinterest-posts.md` 有 Day1 火候卡 + 10 张每日食谱卡的标题/描述/alt/UTM 链接；`reddit-replies.md` 有 3 条人工回复模板（先读版规、不相关就不发、不私信、标明作者身份）；`links.csv` 14 条 UTM 链接、`tracker.csv` 为人工追踪表。**没有任何外部平台发帖或自动发布；由用户手动发布。** 不改现有 TikTok/X 排期或 state。
 - **验证**：`pnpm run test:app` 34 pass / 0 fail（9 suites）；`test:social` 19 pass / 0 fail；`test:e2e` 21 passed (1.3m)（新用例检查直答标题/meta、三条 cue、补给、安全、3 条练习菜谱链接、锚点跳转、390px 布局和速查卡 200 image/png；为消除 Vite 的无扩展名警告把 lessons.ts 的 import 改成 `./wokHeat.ts`，再跑全量 E2E 通过）。`pnpm run typecheck` / `lint` exit 0（lint 仍是既有 11 warnings / 5 infos）；`build:pages` 和 `build:vercel` exit 0，均 Prerendered 41 pages / Exported 43 HTML files；构建出的 heat 页有 2 次 `lesson-quick-answer`、4 次 “How hot should a wok be?”、1 次速查卡引用，副本图在正确路径 346,553 B。两个 `generate:*` 脚本均 exit 0 且重跑哈希相同：速查卡 `CBD54DB838624A94F6BECEEFC459C94D9BD19E3D86529FB1E771818AAE577C8C`，tomato-egg pin `FFC2C7769945031916DEB4056EA8EB645EDD8B77C73CA61A2AF548B03BCC1DF3`。README / README.zh-CN / AGENTS 已把计数改 34 app + 21 e2e，并记录新 generator 命令和 campaign 入口。
-- **接下来**：部署并验证这两个线上域名之后，按 `docs/campaigns/wok-heat/README.md` 的 Day1 手工发火候速查卡（→ `/learn/heat/`），Day2–11 每天 1 张食谱卡，Reddit 只在真有相关问题帖时回复；每日/每周看 Vercel Top Referrers + Top Pages 并填 tracker.csv（Day 28 前导出，30 天历史）。下次常规复盘仍是 2026-12-29 12:00；距 30 天窗口结束还有约一个月。
+- **发布验收（2026-12-28 15:50）**：提交 `8519b8b531859c044d43be89fcae53a5da49e1a1`（`feat: add wok-heat answer guide and acquisition kit`，33 files changed）已 push origin/main；GitHub CI run 52250520487 success、Deploy to GitHub Pages run 52250520529 success。Vercel 与 GitHub Pages 的 `/learn/heat/` 均 200，title `How hot should a wok be? Read your wok's heat · You & Me Kitchen`、canonical `https://youandme.pub/learn/heat/`、直答内容/练习链接/速查卡引用均在。两边 `/guides/wok-heat-cheat-sheet.png` 均 200 image/png、346,553 B、1080×1620，SHA-256 与本地一致（`cbd54db8…`）；首页仍为新品牌，sitemap 仍 200 且 41 个 loc。未改 social/state.json，未在外部平台发帖；之后只补记本条文档。
+- **接下来（手工分发）**：上线已验证；按 `docs/campaigns/wok-heat/README.md` 的 Day1 手工发火候速查卡（→ `/learn/heat/`），Day2–11 每天 1 张食谱卡，Reddit 只在真有相关问题帖时回复；每日/每周看 Vercel Top Referrers + Top Pages 并填 tracker.csv（Day 28 前导出，30 天历史）。下次常规复盘仍是 2026-12-29 12:00；距 30 天窗口结束还有约一个月。
 
 ---
 
@@ -357,4 +358,4 @@ Get-Content 'social/logs\<today>.log' -Tail 30 -ErrorAction SilentlyContinue
 5. **非紧急 backlog**：save/unsave undo、reset undo、更多多语言、更多反馈数据/邮件列表等均未要求，先与用户确认再做。
 6. **Skill 上游更新**：改 `.agents/skills/software-craft-glossary/` 前先看本地 overlay / playbook；重拉上游会覆盖 `SKILL.md` 的中文 description 与本地 overlay，需重新合入。
 7. **域名（已决定，不再待办）**：2026-12-28 用户选择继续使用 https://youandme.pub/，不迁 youandme.kitchen；原因是当前要解决内容关注度，不是域名。不要主动重提购买/迁移。
-8. **火候获客试点进行中（2026-12-28 起）**：代码/素材/文档已做，外部平台没有自动发帖。按 §5.16 的手动步骤开始 Day1；跟踪 30 天 ≥100 外部访客与后续练习页行为，14 天 <20 则换钩子。Hobby 无 UTM/完成事件，不能虚报归因。
+8. **火候获客试点进行中（2026-12-28 起）**：代码/素材/文档已上线，外部平台没有自动发帖。按 §5.16 的手动步骤开始 Day1；跟踪 30 天 ≥100 外部访客与后续练习页行为，14 天 <20 则换钩子。Hobby 无 UTM/完成事件，不能虚报归因。
