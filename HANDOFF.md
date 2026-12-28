@@ -1,14 +1,14 @@
 # You & Me Kitchen 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-28 10:48（Asia/Shanghai）
+> 最近更新：2026-12-28 10:52（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
 
 - **产品**：You & Me Kitchen — 面向外国人的英文优先、本地优先中餐互动课。副标题：**Chinese cooking, made clear**；slogan：**You and Me, One Table, One World.**（首页 H1 保留 Chinese cooking, finally made clear.）。原 Wokwise 只保留为内部技术标识。
 - **工作区**：`E:\Font-End-Projects\Github-Projects\will.iam`（Windows）
-- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（2026-12-24 下午完成评审修复与模板清理见 §5.9，随后接入失败邮件告警见 §5.10；上午的每日运行账本更新见 §5.2 / §5.8）。
+- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（2026-12-28 品牌切换提交 `7fe0db0`，随后补记验收见 §5.14；2026-12-24 评审修复见 §5.9，失败邮件告警见 §5.10，每日运行账本见 §5.2 / §5.8）。
 - **线上**：<https://youandme.pub/>（Vercel，主域）；<https://will1989.github.io/youandme.kitchen/>（GitHub Pages 镜像，带子路径）。
 - **仓库**：<https://github.com/will1989/youandme.kitchen>（public）。`gh` 已登录 `will1989`，有 `repo`、`workflow` 权限。
 - **当前完成的三条线**：
@@ -315,6 +315,7 @@
 - **保留的内部标识（刻意不改）**：`wokwise:v1`、`WOKWISE_*` env、Vercel project/alias、Cloudflare/package 名、Windows 任务名、`%LOCALAPPDATA%\Wokwise\mail-alert.json`、`__WOKWISE_TL__`/`__WOKWISE_READY__`、`references/wokwise-feedback-playbook.md`。源码里唯一旧名是 `src/school/logic.ts:3` 的进度 key。历史交接记录不改写。
 - **2026-12-28 10:30 每日任务失败与恢复**：Windows 任务 LastRunTime 10:30:01，LastTaskResult **1**（NextRunTime 2026-12-29 10:30:00）；`social/logs/2026-12-28.log` 记 ep15 `red-braised-pork-belly` 在 02:31:51Z 渲染 6,931,708 B，02:33:07 TikTok FAILED `Timed out waiting for TikTok uploader`，X 尚 pending；02:33:11 失败邮件已发送。state 只写 TikTok failed、X pending，lastCompletedRunDate 仍 2026-12-27。**10:35 手动 `node scripts/social/daily.mjs` 走进度 partial 路径**（跳过已 scheduled 的平台，只重试 failed/pending）：清旧 TikTok 草稿、重新渲染（6,954,615 B）、TikTok 确认 2026-12-30 08:00、X 确认 `将于 2026年12月30日周三 4:00 发送`，`DONE episode 15`。state：15 集，ep15 两平台 scheduled，lastCompletedRunDate/completedRunDate=2026-12-28。手动重试不改 Windows LastTaskResult（仍 1）；只读 `--plan` 下一集 ep16 `potato-beef-stew-one-pot` → 2026-12-31，render=true。此前已排的 ep1–14 视频仍是旧品牌画面/文件（没有重排）；ep15 重试时因 renderer 已换牌而重渲成新片。scheduled ≠ 已实际发布。
 - **本轮验证（已清理 .local、停本地 dev 后）**：`pnpm run test:app` 32 pass / 0 fail（9 suites，含 41 页元数据）、`pnpm run test:social` 19 pass / 0 fail、`pnpm run test:e2e` **20 passed (1.3m)**、`pnpm run typecheck` exit 0（随后还原自动生成的 routeTree churn）、`pnpm run lint` exit 0（仅既有 11 warnings / 5 infos）、`pnpm run build:pages` 与 `pnpm run build:vercel` exit 0（Prerendered 41 pages，Exported 43 HTML files = 41 页 + 404 + Search Console 验证文件）；dist-pages 的首页 `<title>`/description/og:site_name/og:image 均为新品牌，`og/you-and-me-kitchen-og.png` 存在、旧 OG 不存在。`git diff --check` 无错。
+- **发布验收（2026-12-28 10:51）**：已提交 `7fe0db0 feat: rebrand site as You & Me Kitchen` 并 push origin/main；GitHub CI run 52212220020 success、Deploy to GitHub Pages run 52212220162 success。Vercel 与 GitHub Pages 的 `/`、`/cook/tomato-egg/`、`/heritage/yam-lotus-congee/` 均 200：`<title>` 为新品牌（例：`Tomato &amp; Egg Stir-Fry Recipe · You &amp; Me Kitchen`），HTML 中旧品牌大写 Wokwise 为 0。两边 `/og/you-and-me-kitchen-og.png` 200 / image/png / 285,538 B，旧 `/og/wokwise-og.png` 404；robots 200、sitemap 200 且 41 个 loc。此条为部署后补记，其后 docs 提交只记录验收。
 
 ---
 
