@@ -31,7 +31,6 @@ const tones = {
   plum: ['#eedde7', '#d6b0c6', '#8d5573', '#482136'],
 }
 const esc = (value) => value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char] ?? char)
-const levelLabel = { 1: 'Easy start', 2: 'Building up', 3: 'Weekend project' }
 
 const styles = [
   ':root{--paper:#f7f1e4;--cream:#fcf7ec;--surface:#fffcf5;--ink:#241e18;--soft:#4b4034;--muted:#766654;--red:#aa402a;--red-deep:#8a301d;--gold:#bb8e36;--forest:#20382f;--forest-ink:#f6efe0;--forest-muted:#bdcdc1;--forest-gold:#e4c07b;--hairline:rgba(43,31,20,.15);--serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;--sans:"Aptos","Segoe UI","Helvetica Neue",Arial,sans-serif}',

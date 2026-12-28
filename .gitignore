@@ -16,3 +16,6 @@ __pycache__/
 # Generated social videos, narration audio and run logs (rebuild with scripts/social)
 social/out/
 social/logs/
+
+# Pinterest run logs (the queue and ledger in pinterest/ are tracked)
+pinterest/logs/

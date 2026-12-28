@@ -1,17 +1,17 @@
 # Pinterest posting pack — wok-heat campaign
 
-**Publish manually, one pin per day.** Start with the heat cheat sheet, then post the ten recipe cards in order. Adjust the cadence if you need to; do not mass-upload all at once or run an automated follow/repost loop.
+**One pin per day. The heat cheat sheet is already posted; the ten recipe cards are now on a daily Windows schedule.** Start with the heat cheat sheet, then the recipe cards in order. Do not mass-upload or run an automated follow/repost loop. From 2026-12-29, `pinterest/state.json` is the live status ledger and the Windows publisher posts at most one remaining recipe card per day.
 
 - Suggested board name: **Chinese Home Cooking, Made Clear**
 - Board description: *Everyday Chinese home cooking, explained in plain English by You & Me Kitchen: practical heat cues, honest recipes, and a seat at the table for curious cooks.*
 - Copy the exact **Link** for each pin. The printed URL on each image is canonical and has no tracking tag; the outbound destination carries the campaign UTM.
 - No hashtag stuffing is needed. Keep the first sentence as the hook.
 
-> Prepared 2026-12-28. Not posted yet. Title, description and alt text are kept within Pinterest's common field limits (title ≤100, description ≤500, alt ≤300).
+> Prepared 2026-12-28. **Live status:** the heat cheat sheet was posted manually by the user on 2026-12-28 at <https://pin.it/4r2D7lPaD>; the tomato recipe card was published and verified the same day at <https://www.pinterest.com/pin/1149403136196137713/>. Nine recipe cards remain and are scheduled daily at 11:00 Asia/Shanghai; see [`README.md`](README.md) and the machine-readable [`pinterest/state.json`](../../../pinterest/state.json). Titles, descriptions and alt text stay within Pinterest's common field limits (title ≤100, description ≤500, alt ≤300).
 
 ![Wok heat cheat sheet](../../../public/guides/wok-heat-cheat-sheet.png)
 
-| Day | Image | Pin title | Content ID |
+| Slot | Image | Pin title | Content ID |
 | --- | --- | --- | --- |
 | 1 | [heat-cheat-sheet.png](../../../public/guides/wok-heat-cheat-sheet.png) | How Hot Should a Wok Be? The 3-Cue Cheat Sheet | `heat-cheat-sheet` |
 | 2 | [tomato-egg.png](pins/tomato-egg.png) | Tomato & Egg Stir-Fry: A 10-Minute Chinese Home Classic | `recipe-tomato-egg` |
@@ -27,7 +27,7 @@
 
 ## Copy for each pin
 
-### undefined. How Hot Should a Wok Be? The 3-Cue Cheat Sheet
+### 0. How Hot Should a Wok Be? The 3-Cue Cheat Sheet
 
 - **Image:** [heat-cheat-sheet.png](../../../public/guides/wok-heat-cheat-sheet.png)
 - **Link:** https://youandme.pub/learn/heat/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=heat-cheat-sheet

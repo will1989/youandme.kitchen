@@ -46,6 +46,9 @@ jobs:
       - name: Social automation tests
         run: pnpm run test:social
 
+      - name: Pinterest automation tests
+        run: pnpm run test:pinterest
+
       - name: Build Cloudflare Worker bundle
         run: pnpm run build
 

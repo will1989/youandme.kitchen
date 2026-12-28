@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "timezone": "Asia/Shanghai",
+  "boardName": "Chinese Home Cooking, Made Clear",
+  "boardUrl": "https://www.pinterest.com/zfw1989/chinese-home-cooking-made-clear/",
+  "manualPosts": [
+    {
+      "id": "heat-cheat-sheet",
+      "url": "https://pin.it/4r2D7lPaD",
+      "note": "Posted manually by the user on 2026-12-28; never repost from automation."
+    }
+  ],
+  "pins": [
+    {
+      "id": "recipe-tomato-egg",
+      "recipeId": "tomato-egg",
+      "title": "Tomato & Egg Stir-Fry: A 10-Minute Chinese Home Classic",
+      "image": "docs/campaigns/wok-heat/pins/tomato-egg.png",
+      "link": "https://youandme.pub/cook/tomato-egg/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=recipe-tomato-egg",
+      "description": "The first dish many Chinese kids learn to cook: jammy tomatoes, soft eggs, and a sauce that begs for rice. Save this 10-minute recipe for a busy weeknight — free step-by-step instructions, cooking cues, and no sign-up.",
+      "altText": "You & Me Kitchen recipe card for Tomato & Egg Stir-Fry with a tomato illustration, 10-minute timing, and 6 ingredients."
+    },
+    {
+      "id": "recipe-egg-fried-rice",
+      "recipeId": "egg-fried-rice",
+      "title": "Egg Fried Rice: 15-Minute Comfort, One Wok",
+      "image": "docs/campaigns/wok-heat/pins/egg-fried-rice.png",
+      "link": "https://youandme.pub/cook/egg-fried-rice/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=recipe-egg-fried-rice",
+      "description": "A 10-minute lesson in heat, steam, and using yesterday's rice. Every grain should be separate, hot and lightly toasted. Save this free 15-minute egg fried rice recipe with honest cooking cues from You & Me Kitchen.",
+      "altText": "You & Me Kitchen recipe card for Egg Fried Rice with a bowl of rice illustration, 15-minute timing, and vegetarian label."
+    },
+    {
+      "id": "recipe-scallion-oil-noodles",
+      "recipeId": "scallion-oil-noodles",
+      "title": "Scallion Oil Noodles: The 15-Minute Bowl That Tastes Big",
+      "image": "docs/campaigns/wok-heat/pins/scallion-oil-noodles.png",
+      "link": "https://youandme.pub/cook/scallion-oil-noodles/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=recipe-scallion-oil-noodles",
+      "description": "A bowl of noodles made unforgettable by slowly coaxed scallion oil and a slick of sweet soy. Pin this 15-minute recipe for your next quick lunch or meatless dinner. Free step-by-step recipe from You & Me Kitchen.",
+      "altText": "You & Me Kitchen recipe card for Scallion Oil Noodles with a noodle-bowl illustration, 15-minute timing, and vegetarian label."
+    },
+    {
+      "id": "recipe-hand-torn-cabbage",
+      "recipeId": "hand-torn-cabbage",
+      "title": "Hand-Torn Cabbage with Black Vinegar: 15-Minute Wok Side",
+      "image": "docs/campaigns/wok-heat/pins/hand-torn-cabbage.png",
+      "link": "https://youandme.pub/cook/hand-torn-cabbage/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=recipe-hand-torn-cabbage",
+      "description": "Charred edges, a tingle of dried chile, and a bright vinegar finish. A home-kitchen take on the smoky magic of wok hei. Save this 15-minute vegetarian recipe for a fast, bold side dish.",
+      "altText": "You & Me Kitchen recipe card for Hand-Torn Cabbage with Black Vinegar with a green cabbage illustration, 15-minute timing, and vegetarian label."
+    },
+    {
+      "id": "recipe-mapo-tofu",
+      "recipeId": "mapo-tofu",
+      "title": "Mapo Tofu: Silky, Fiery & Ready in 25 Minutes",
+      "image": "docs/campaigns/wok-heat/pins/mapo-tofu.png",
+      "link": "https://youandme.pub/cook/mapo-tofu/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=recipe-mapo-tofu",
+      "description": "Silky tofu in a glossy, fiery bean sauce with a tingle of Sichuan pepper. Save this bold 25-minute recipe — free step-by-step instructions and honest cooking cues from You & Me Kitchen.",
+      "altText": "You & Me Kitchen recipe card for Mapo Tofu with a bowl of chili-topped tofu illustration, 25-minute timing, and 13 ingredients."
+    },
+    {
+      "id": "recipe-pepper-pork",
+      "recipeId": "pepper-pork",
+      "title": "Pepper Pork Stir-Fry: Your First Proper Wok Dinner",
+      "image": "docs/campaigns/wok-heat/pins/pepper-pork.png",
+      "link": "https://youandme.pub/cook/pepper-pork/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=recipe-pepper-pork",
+      "description": "Tender strips of pork, snappy green peppers and a silky savoury glaze. Pin this 20-minute stir-fry recipe for a fast weeknight dinner — free step-by-step instructions from You & Me Kitchen.",
+      "altText": "You & Me Kitchen recipe card for Pepper Pork Stir-Fry with a green pepper illustration, 20-minute timing, and 12 ingredients."
+    },
+    {
+      "id": "recipe-kung-pao-chicken",
+      "recipeId": "kung-pao-chicken",
+      "title": "Kung Pao Chicken: Sweet, Savoury & Gently Tingling",
+      "image": "docs/campaigns/wok-heat/pins/kung-pao-chicken.png",
+      "link": "https://youandme.pub/cook/kung-pao-chicken/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=recipe-kung-pao-chicken",
+      "description": "Fast-fried chicken, toasted dried chillies and crisp peanuts in a sweet-savoury glaze with a gentle Sichuan-pepper tingle. Save this free 25-minute Kung Pao Chicken recipe from You & Me Kitchen.",
+      "altText": "You & Me Kitchen recipe card for Kung Pao Chicken with a peanut illustration, 25-minute timing, and 17 ingredients."
+    },
+    {
+      "id": "recipe-sweet-sour-pork-tenderloin",
+      "recipeId": "sweet-sour-pork-tenderloin",
+      "title": "Sweet & Sour Pork Tenderloin: A 50-Minute Weekend Fry",
+      "image": "docs/campaigns/wok-heat/pins/sweet-sour-pork-tenderloin.png",
+      "link": "https://youandme.pub/cook/sweet-sour-pork-tenderloin/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=recipe-sweet-sour-pork-tenderloin",
+      "description": "Crunchy golden pork strips in a vivid sweet-and-sour glaze—a small-batch take on the takeaway favourite, crisp from first bite to last. Save the full 50-minute weekend recipe from You & Me Kitchen.",
+      "altText": "You & Me Kitchen recipe card for Sweet & Sour Pork Tenderloin with a golden glaze illustration, 50-minute timing, and 15 ingredients."
+    },
+    {
+      "id": "recipe-braised-pork-belly",
+      "recipeId": "braised-pork-belly",
+      "title": "Red-Braised Pork Belly: Spoon-Tender Chinese Comfort Food",
+      "image": "docs/campaigns/wok-heat/pins/braised-pork-belly.png",
+      "link": "https://youandme.pub/cook/braised-pork-belly/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=recipe-braised-pork-belly",
+      "description": "Lacquered, spoon-tender cubes of pork belly, perfumed with ginger, star anise and Shaoxing wine. Pin this slow 95-minute braise for a cold weekend — free recipe from You & Me Kitchen.",
+      "altText": "You & Me Kitchen recipe card for Red-Braised Pork Belly with a braised-pork illustration, 95-minute timing, and 11 ingredients."
+    },
+    {
+      "id": "recipe-potato-beef-stew",
+      "recipeId": "potato-beef-stew",
+      "title": "Potato & Beef Stew: A One-Pot Chinese Comfort Dinner",
+      "image": "docs/campaigns/wok-heat/pins/potato-beef-stew.png",
+      "link": "https://youandme.pub/cook/potato-beef-stew/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=recipe-potato-beef-stew",
+      "description": "Meltingly tender beef, potatoes that drink up the sauce and a hint of tomato sweetness—a one-pot bowl of comfort. Save this 90-minute recipe for your next slow-cooked dinner.",
+      "altText": "You & Me Kitchen recipe card for Potato & Beef Stew with a potato and beef illustration, 90-minute timing, and 15 ingredients."
+    }
+  ]
+}

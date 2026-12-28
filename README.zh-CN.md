@@ -97,7 +97,7 @@ pnpm run build:pages  # GitHub Pages 静态预渲染 → dist-pages/client/
 - 生产项目已启用 **Vercel Web Analytics**。`src/routes/__root.tsx` 中的 `<Analytics />` 在首屏加载和客户端路由切换时各记一次页面浏览。它是无 Cookie 的聚合统计；Hobby 套餐含每月 50,000 次事件与 30 天历史，**不支持 Custom Events 或 UTM 报表**，看板只有页面浏览、热门页面/来源、国家、设备、浏览器、操作系统等。完成课时只改本地状态、不换路由，所以不能把页面浏览当作课程完成转化。
 - **搜索入口**：`pnpm run generate:discovery` 根据课程、菜谱与 Heritage 数据重写已提交的 `public/robots.txt` 和 `public/sitemap.xml`。sitemap 列出全部 41 个带尾斜线的规范 URL；两个文件在开发服务器可直接访问，也会随静态构建复制到 `dist-pages/client/`。公开路由或数据变动后需重新生成。
 - **来源标记**：社媒文案（不是站内链接）给菜谱链接加 `utm_source=x` 或 `utm_source=tiktok`；从 2026-12-25 的 ep10 起生效；已预约的 ep1–9 平台文案仍保留旧的未标记链接，本地 episode JSON 则统一重生成。`xCharacterCount()` 按 X 对 t.co 链接固定计 23 字符来检查 280 字符限制。这些 UTM 链接为后续来源分析做准备；Hobby 看板不提供 UTM 报表，不能把当前数据当作来源归因。
-- **火候流量试点**：从 Search Console 早期的 `/learn/heat/` 曝光信号出发，做 4 周单点实验。见[活动说明](docs/campaigns/wok-heat/README.md)：30 天外部访客 KPI、14 天停止/换钩子门槛、[11 条手工 Pinterest 帖](docs/campaigns/wok-heat/pinterest-posts.md)、[诚实的 Reddit 回复草稿](docs/campaigns/wok-heat/reddit-replies.md)、[UTM 链接清单](docs/campaigns/wok-heat/links.csv)和[记录表](docs/campaigns/wok-heat/tracker.csv)。这些素材不会自动发布。Hobby 看板没有 UTM 报表或完成课时事件，只能看得到的来源访客/页面浏览，页面浏览不等于完成转化。
+- **火候流量试点**：从 Search Console 早期的 `/learn/heat/` 曝光信号出发，做 4 周单点实验。见[活动说明](docs/campaigns/wok-heat/README.md)：30 天外部访客 KPI、14 天停止/换钩子门槛、[11 条 Pinterest 帖](docs/campaigns/wok-heat/pinterest-posts.md)、[诚实的 Reddit 回复草稿](docs/campaigns/wok-heat/reddit-replies.md)、[UTM 链接清单](docs/campaigns/wok-heat/links.csv)和[记录表](docs/campaigns/wok-heat/tracker.csv)。速查表已由用户手动发布，其余 10 张食谱卡由下面的本地 Pinterest 自动任务每天发 1 张；Reddit 回复仍由人手动发。Hobby 看板没有 UTM 报表或完成课时事件，只能看得到的来源访客/页面浏览，页面浏览不等于完成转化。
 
 ### GitHub Pages 部署
 
@@ -124,22 +124,33 @@ node scripts/social/daily.mjs --today=2026-12-16 --plan
 - 本机已注册 Windows 任务计划程序任务 **Wokwise Daily Social Scheduler**：每天本地时间 **10:30**（中国标准时间）、仅在用户 `wzf` 登录会话中运行 `node scripts/social/daily-with-alert.mjs`。需要电脑开机联网、Edge 两个账号保持登录、VPN 保持在美国。已排期到哪一集、哪一天以 [`social/state.json`](social/state.json) 为准（当前快照见 [HANDOFF.md](HANDOFF.md) §5.2）；后续每天会往后预约下一集。10:30 只是预约作业的运行时间，不是发帖时间。真正发布由平台自己的定时器完成，不依赖本机定时任务在那一刻开机。
 - **失败邮件告警（2026-12-24 已在本机配置并测试）**：从 2026-12-24 起，Windows 任务实际运行 `scripts/social/daily-with-alert.mjs`，它把 `daily.mjs` 原样作为子进程运行；只有真实失败（非零退出、超时或启动崩溃）才会向配置的收件人（默认 `zfw1989@gmail.com`）尝试发 Gmail SMTP 邮件，成功与队列用尽（exit 2）不发。Gmail 应用专用密码只存在仓库外的 `%LOCALAPPDATA%\Wokwise\mail-alert.json`，用 Windows DPAPI 按当前用户加密，绝不入仓库或聊天。本机已于 15:25 完成配置，15:26 的测试邮件被 Gmail 接受。2026-12-25 首次真实失败触发了发送尝试，但 Gmail SMTP 连接超时（`Connection timeout`），该次邮件未送达。如需重配，在你自己的终端运行 `pnpm run social:setup-alert`（隐藏输入；需开启两步验证后创建 16 位 Google 应用专用密码），再运行 `pnpm run social:test-alert` 发一封测试邮件。10:45 的 DSH 复查仍是兜底。发信本身失败时保留原退出码，并把本次尝试写进当日日志。详见 [HANDOFF.md](HANDOFF.md) §5.10。
 
+### 每日 Pinterest 食谱卡（本地自动化）
+
+2026-12-28 用户发掉速查表后，Pinterest 余下工作改为按已批准的[文案包](docs/campaigns/wok-heat/pinterest-posts.md)每天发 1 张食谱卡。创建任务时，第 1 张 Tomato & Egg Stir-Fry 已在本机实际发布，并在公开看板核验：<https://www.pinterest.com/pin/1149403136196137713/>。用户手动发的速查表单独记录，不在自动化队列里，不会被重发。
+
+- [`pinterest/queue.json`](pinterest/queue.json) 是 10 张菜谱卡的顺序队列；[`pinterest/state.json`](pinterest/state.json) 是唯一发布账本（`docs/campaigns/wok-heat/tracker.csv` 是人工流量指标记录，不是发布状态）。目标 board 是 [Chinese Home Cooking, Made Clear](https://www.pinterest.com/zfw1989/chinese-home-cooking-made-clear/)。
+- Windows 任务 **You and Me Kitchen Daily Pinterest Scheduler** 每天 **11:00（Asia/Shanghai）** 在已登录用户的会话里运行 `node scripts/pinterest/publish-with-alert.mjs`；从 2026-12-29 起，到 2027-01-06 止。它需要电脑开机、联网和 Edge 保持 Pinterest 登录。首张是 `egg-fried-rice`，按队列到 2027-01-06 处理完 `potato-beef-stew`；每个上海自然日最多成功发 1 张，全部完成后静默 exit 2，不发信。真实失败会沿用短视频调度器的 Gmail 失败告警。另有一条 11:30 的 DSH 验收检查结果。
+- 发布用 `huashu-chrome` 操作本机已登录的 Edge 原生界面，仓库不保存 Pinterest 密码或 Cookie。自动保存后、点击 Publish 前，脚本核对标题、链接、描述、alt、目标 board 和可用按钮；**只有在公开 board 按完全一致的标题看到 Pin 后才写 `published`**。点击后结果不确定时保留 `pending`，下次运行时只查看 board，不会再自动点 Publish，因此重试不会重复发帖。
+- 只读检查：`pnpm run pinterest:plan`（不打开浏览器、不改状态）和 `pnpm run test:pinterest`。不要把真正发布脚本当测试来跑，也不要手改 `pinterest/state.json` 假装已发布。`pinterest/logs/` 已 gitignore。
+
 ```sh
 pnpm run lint         # Biome
 pnpm run typecheck    # 生成路由 + tsc --noEmit
 pnpm run test:app     # 34 个 Node 测试（逻辑、元数据、发现文件）
 pnpm run test:social  # 19 个短视频队列、文案长度、排期状态与失败告警检查
+pnpm run test:pinterest # 12 个 Pinterest 队列、账本、每日闸门、浏览器安全与失败告警检查
 pnpm run test:e2e     # 21 个 Playwright 端到端测试
-pnpm test             # build → typecheck → test:app → test:social → test:e2e
+pnpm test             # build → typecheck → test:app → test:social → test:pinterest → test:e2e
 pnpm run build:pages  # GitHub Pages workflow 使用的静态导出
 pnpm run generate:discovery # 从路由数据重写 public/robots.txt 与 public/sitemap.xml
 pnpm run generate:heat-sheet # 重生成 1080×1620 的 Pinterest 火候速查卡
 pnpm run generate:pins       # 重生成 docs/campaigns/wok-heat/pins/ 的 10 张菜谱卡片
+pnpm run pinterest:plan       # 只读：下一张到期的 Pin（不打开浏览器、不改状态）
 ```
 
-CI 会跑 lint、typecheck、`test:app`、`test:social`、两种静态构建与 Playwright Chromium 的 `test:e2e`（`PLAYWRIGHT_CHANNEL=chromium`）。本地 `test:e2e` 默认使用已安装的 Google Chrome。
+CI 会跑 lint、typecheck、`test:app`、`test:social`、`test:pinterest`、两种静态构建与 Playwright Chromium 的 `test:e2e`（`PLAYWRIGHT_CHANNEL=chromium`）。本地 `test:e2e` 默认使用已安装的 Google Chrome。
 
-技术栈：TanStack Start + React 19 + Vite 8 + TypeScript + 原生 CSS（全部自定义属性用 `--a7s-*`）；Vercel 托管生产站，GitHub Pages 为静态镜像。`src/school/` 放领域数据、逻辑、store 与页面组件（含 `heritage.ts`、`heritage` 页面、`feedback.ts` 与 `FeedbackPage.tsx`）；`src/routes/` 是文件路由；`.github/ISSUE_TEMPLATE/` 是引导式反馈表单；`tests/school/`、`tests/social/` 与 `tests/e2e/` 是测试；`docs/screenshots/` 为当前产品截图（含课程、菜谱、计时、My kitchen、Heritage 专题、反馈页、移动端与暗色）；`src/school/wokHeat.ts` 与 `LessonQuickGuide.tsx` 是火候直答页的数据与呈现；`docs/campaigns/wok-heat/` 是手工流量试点的说明、帖子、UTM 链接、记录表和卡片；`scripts/generate-wok-heat-cheat-sheet.mjs` 与 `scripts/generate-pinterest-recipe-cards.mjs` 从内容数据生成这些图片；`scripts/social/` 与 `social/` 是本地每日短视频的渲染、文案与排期状态。
+技术栈：TanStack Start + React 19 + Vite 8 + TypeScript + 原生 CSS（全部自定义属性用 `--a7s-*`）；Vercel 托管生产站，GitHub Pages 为静态镜像。`src/school/` 放领域数据、逻辑、store 与页面组件（含 `heritage.ts`、`heritage` 页面、`feedback.ts` 与 `FeedbackPage.tsx`）；`src/routes/` 是文件路由；`.github/ISSUE_TEMPLATE/` 是引导式反馈表单；`tests/school/`、`tests/social/`、`tests/pinterest/` 与 `tests/e2e/` 是测试；`docs/screenshots/` 为当前产品截图（含课程、菜谱、计时、My kitchen、Heritage 专题、反馈页、移动端与暗色）；`src/school/wokHeat.ts` 与 `LessonQuickGuide.tsx` 是火候直答页的数据与呈现；`docs/campaigns/wok-heat/` 是流量试点的说明、帖子、UTM 链接、记录表和卡片；`scripts/generate-wok-heat-cheat-sheet.mjs` 与 `scripts/generate-pinterest-recipe-cards.mjs` 从内容数据生成这些图片；`scripts/pinterest/`、`pinterest/` 是 Pinterest 的队列、状态账本、看板核验发布器和失败告警包装器；`scripts/social/` 与 `social/` 是本地每日短视频的渲染、文案与排期状态。
 
 ## 归属与许可
 

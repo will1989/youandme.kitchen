@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "timezone": "Asia/Shanghai",
+  "startDate": "2026-12-29",
+  "lastCompletedRunDate": "2026-12-28",
+  "pending": null,
+  "pins": {
+    "recipe-tomato-egg": {
+      "status": "published",
+      "publishedOn": "2026-12-28",
+      "pinUrl": "https://www.pinterest.com/pin/1149403136196137713/",
+      "title": "Tomato & Egg Stir-Fry: A 10-Minute Chinese Home Classic"
+    }
+  }
+}

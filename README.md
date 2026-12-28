@@ -110,7 +110,7 @@ On this Windows machine the `workerd` child process could not create its cache d
 - **Vercel Web Analytics** is enabled on the production project. `<Analytics />` in `src/routes/__root.tsx` sends a page view on first load and on client-side route changes. It is cookieless and aggregate; the Hobby plan includes 50,000 events per month and 30 days of history, with no Custom Events and no UTM reporting. Only page views, top pages and referrers, countries, devices, browsers, and OS are available. Lesson completion changes local state without changing the route, so it is **not** a page-view conversion and is not measured by this plan.
 - **Search discovery files**: `pnpm run generate:discovery` rebuilds the committed `public/robots.txt` and `public/sitemap.xml` from the lesson, recipe, and heritage data. The sitemap lists all 41 canonical, trailing-slash URLs; both files are served in development and copied to `dist-pages/client/` on every build. Regenerate them whenever public routes or data change.
 - **Campaign attribution**: the social episode copy (not in-app links) tags recipe links with `utm_source=x` or `utm_source=tiktok`. The tags start with episode 10 scheduled for 2026-12-25; episodes 1–9 were already scheduled before this change, so their platform posts keep their original untagged links (the local episode JSON is regenerated uniformly). `xCharacterCount()` models X's fixed 23-character t.co link weight when checking the 280-character limit. These UTM links are ready for later attribution work, but Hobby's dashboard does not expose UTM reports, so do not claim source attribution from it.
-- **Wok-heat acquisition experiment**: the first four-week, single-focus campaign starts from the early Search Console signal for `/learn/heat/`. The [campaign runbook](docs/campaigns/wok-heat/README.md) holds the 30-day external-visit KPI, 14-day stop rule, manually prepared [11 Pinterest posts](docs/campaigns/wok-heat/pinterest-posts.md), honest [Reddit reply drafts](docs/campaigns/wok-heat/reddit-replies.md), [UTM links](docs/campaigns/wok-heat/links.csv), and a [tracking sheet](docs/campaigns/wok-heat/tracker.csv). Nothing in this pack is auto-posted. Hobby analytics has no UTM report or lesson-completion events, so count only observable referred visits/page views and never call a page view a completion.
+- **Wok-heat acquisition experiment**: the first four-week, single-focus campaign starts from the early Search Console signal for `/learn/heat/`. The [campaign runbook](docs/campaigns/wok-heat/README.md) holds the 30-day external-visit KPI, 14-day stop rule, [11 Pinterest posts](docs/campaigns/wok-heat/pinterest-posts.md), honest [Reddit reply drafts](docs/campaigns/wok-heat/reddit-replies.md), [UTM links](docs/campaigns/wok-heat/links.csv), and a [tracking sheet](docs/campaigns/wok-heat/tracker.csv). The user posted the heat cheat sheet manually; the ten recipe cards are handled by the daily local Pinterest publisher below. Reddit replies remain manual. Hobby analytics has no UTM report or lesson-completion events, so count only observable referred visits/page views and never call a page view a completion.
 
 ### GitHub Pages deployment
 
@@ -137,6 +137,15 @@ node scripts/social/daily.mjs --today=2026-12-16 --plan   # inspect a specific d
 - On this Windows account the Task Scheduler task **Wokwise Daily Social Scheduler** runs `node scripts/social/daily-with-alert.mjs` every day at **10:30** local time (China Standard Time) while the user is signed in. It needs the computer awake, online, Edge signed in to both accounts, and the US VPN active. `social/state.json` is the authoritative record of which episodes and dates are already booked (see [HANDOFF.md](HANDOFF.md) §5.2 for the current snapshot); later runs add the following episodes one day ahead in the remaining queue. The 10:30 trigger is only the booking job's run time, not the publication time.
 - **Failure email alerts (configured and tested on 2026-12-24).** The wrapper runs `daily.mjs` unchanged as a child process and emails the configured recipient (default `zfw1989@gmail.com`) only when the job fails (non-zero exit, timeout, or startup crash). Success and exit code 2 (queue exhausted) send no email. The Gmail app password lives only in `%LOCALAPPDATA%\Wokwise\mail-alert.json`, encrypted with Windows DPAPI for the current user — never in this repository or chat. Setup was completed on this computer at 15:25 (Asia/Shanghai), and Gmail accepted the test message at 15:26. On 2026-12-25 the first real failure did trigger a send attempt, but Gmail SMTP timed out (`Connection timeout`), so that email was not delivered. To reconfigure, run `pnpm run social:setup-alert` in your own terminal (hidden input; create a 16-character Google app password after enabling 2-step verification), then `pnpm run social:test-alert` to send a test. The 10:45 DSH review remains the fallback. If sending itself fails, the original exit code is preserved and the attempt is logged. See [HANDOFF.md](HANDOFF.md) §5.10.
 
+### Daily Pinterest recipe pins (local automation)
+
+After the user posted the heat cheat sheet on 2026-12-28, the remaining Pinterest work is one recipe card per day from a queue built from the approved [posting pack](docs/campaigns/wok-heat/pinterest-posts.md). The first card, Tomato & Egg Stir-Fry, was published and checked on the public board during setup at <https://www.pinterest.com/pin/1149403136196137713/>. The user's heat pin is recorded as manual and excluded from the automation queue.
+
+- [`pinterest/queue.json`](pinterest/queue.json) is the ordered ten-pin queue; [`pinterest/state.json`](pinterest/state.json) is the authoritative ledger (not `docs/campaigns/wok-heat/tracker.csv`, which is for manual traffic metrics). The target board is [Chinese Home Cooking, Made Clear](https://www.pinterest.com/zfw1989/chinese-home-cooking-made-clear/).
+- The Windows task **You and Me Kitchen Daily Pinterest Scheduler** runs `node scripts/pinterest/publish-with-alert.mjs` in the signed-in user session at **11:00 Asia/Shanghai**, daily from 2026-12-29 through 2027-01-06. It needs the computer on, internet access and Edge signed in to Pinterest. It starts with `egg-fried-rice` and works through `potato-beef-stew` by 2027-01-06, never more than one successful pin per Shanghai day; after that it exits 2 silently and sends no email. A transient failure sends the same Gmail failure alert used by the social scheduler (see above). A separate 11:30 DSH review checks the result.
+- Native UI publishing uses the logged-in Edge profile through `huashu-chrome`; no cookies or Pinterest password live in the repo. Before Publish the script verifies the exact title, link, description, alt text, board and enabled button after autosave. It records `published` **only after finding the exact title on the public board**. If the outcome is uncertain it keeps a `pending` marker and the next run only checks the board — it never clicks Publish again automatically, so it cannot double-post on a retry.
+- Read-only checks: `pnpm run pinterest:plan` (does not open a browser or write state) and `pnpm run test:pinterest`. Never run the real publisher as a test or edit `pinterest/state.json` to pretend a pin is published. `pinterest/logs/` is gitignored.
+
 ### Checks
 
 ```sh
@@ -144,15 +153,17 @@ pnpm run lint         # Biome check
 pnpm run typecheck    # generate routes + tsc --noEmit
 pnpm run test:app     # 34 Node tests (logic, metadata, discovery)
 pnpm run test:social  # 19 checks for the social video queue, copy limits, schedule state and failure alerts
+pnpm run test:pinterest # 12 checks for the Pinterest queue, ledger, one-per-day gate, browser safety and failure alerts
 pnpm run test:e2e     # 21 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, heritage, analytics, metadata, mobile, dark)
-pnpm test             # build → typecheck → test:app → test:social → test:e2e
+pnpm test             # build → typecheck → test:app → test:social → test:pinterest → test:e2e
 pnpm run build:pages  # static export used by the GitHub Pages workflow
 pnpm run generate:discovery # regenerate public/robots.txt and public/sitemap.xml from route data
 pnpm run generate:heat-sheet # rebuild the 1080×1620 wok-heat Pinterest cheat sheet
 pnpm run generate:pins       # rebuild the 10 recipe pins in docs/campaigns/wok-heat/pins/
+pnpm run pinterest:plan       # read-only: which pin is due next (no browser, no state change)
 ```
 
-CI runs lint, typecheck, `test:app`, `test:social`, both static builds and `test:e2e` in Playwright Chromium (`PLAYWRIGHT_CHANNEL=chromium`). Local `test:e2e` uses installed Google Chrome by default.
+CI runs lint, typecheck, `test:app`, `test:social`, `test:pinterest`, both static builds and `test:e2e` in Playwright Chromium (`PLAYWRIGHT_CHANNEL=chromium`). Local `test:e2e` uses installed Google Chrome by default.
 
 ### Stack and structure
 
@@ -180,16 +191,19 @@ src/
 tests/
   school/          logic tests
   social/          queue, caption-length and scheduling-state checks for daily videos
+  pinterest/       queue, daily gate, board-title matching, wrapper safety and alert checks
   e2e/             Playwright product flows
 docs/screenshots/  current product screenshots
-docs/campaigns/wok-heat/  manual four-week acquisition campaign: runbook, posts, links, tracker and pins
+docs/campaigns/wok-heat/  four-week acquisition campaign: runbook, posts, links, tracker and pins
 .github/workflows/ CI and GitHub Pages deployment definitions
 .github/ISSUE_TEMPLATE/ guided GitHub issue forms for site, recipe and idea feedback
 scripts/build-pages.mjs  static export, fallback and .nojekyll builder
 scripts/generate-wok-heat-cheat-sheet.mjs  renders the public heat cheat sheet from lesson data
 scripts/generate-pinterest-recipe-cards.mjs  renders the 10 recipe pins from recipe data
 scripts/social/    local video renderer, narration and native TikTok/X scheduling adapters
+scripts/pinterest/ daily Pinterest queue gate, board-verified publisher and failure-alert wrapper
 social/            episode scripts, video styling, queue and scheduling state (generated videos are ignored)
+pinterest/         recipe-pin queue, published-state ledger and ignored run logs
 ```
 
 ## Credits and license

@@ -1,6 +1,8 @@
 # Wok-heat 获客实验 — You & Me Kitchen
 
-> 2026-12-28 准备完成 · **未发布**。这是 4 周的单焦点实验资料包：先把一个具体问题答好，再把它送到会问这个问题的人面前。
+> 2026-12-28 更新 · **已开始发布**。这是 4 周的单焦点实验资料包：先把一个具体问题答好，再把它送到会问这个问题的人面前。
+>
+> **当前发布状态：** 速查表已由用户在 Pinterest 手动发布（<https://pin.it/4r2D7lPaD>）；第 1 张食谱卡 Tomato & Egg Stir-Fry 已在本机用已登录的 Edge 浏览器实际发布并经看板核验（<https://www.pinterest.com/pin/1149403136196137713/>）。其余 9 张从 **2026-12-29 11:00（Asia/Shanghai）** 起由 Windows 任务 `You and Me Kitchen Daily Pinterest Scheduler` 每天最多发 1 张；机器可读的当前状态以 [`pinterest/state.json`](../../../pinterest/state.json) 为准。
 
 ## 为什么押这一题
 
@@ -18,16 +20,19 @@ Google Search Console 在 2026-12-24 的历史快照只有 **9 次展示、0 次
 | [`pinterest-posts.md`](pinterest-posts.md) | 11 条可直接复制的标题、描述、alt text、先后顺序与带参链接 |
 | [`reddit-replies.md`](reddit-replies.md) | 3 份先给完整帮助、最后才披露作者身份的回复草稿；附发帖前检查清单 |
 | [`links.csv`](links.csv) | 14 条带参链接（11 条 Pinterest、3 条 Reddit）与对应位置 |
-| [`tracker.csv`](tracker.csv) | 手动日报/周报表格模板（留空，等你发布后填） |
+| [`tracker.csv`](tracker.csv) | 人工记录访客/页浏览指标的表格（不是发布账本；自动发布状态看 `pinterest/state.json`） |
+| [`pinterest/queue.json`](../../../pinterest/queue.json) / [`pinterest/state.json`](../../../pinterest/state.json) | Pinterest 10 条食谱内容的队列与发布账本；速率限制、去重与核验由发布脚本负责 |
 
 相关入口实现：`src/school/LessonQuickGuide.tsx`、`src/school/wokHeat.ts`；答案页只在 `/learn/heat/` 启用，其他 5 课结构不变。
 
-## 这一周先做什么（Day 1 = 你实际发布第一条的日期）
+## 发布节奏（2026-12-28 起）
 
-- **Day 1：** 在 Pinterest 发第 1 张速查表，复制 [`pinterest-posts.md`](pinterest-posts.md) 的链接。把帖子的公开 URL 填到 [`tracker.csv`](tracker.csv)。
-- **Day 2–11：** 每天一张菜谱卡，按 `pinterest-posts.md` 的顺序或挑你当天想推的菜；该文件给出每张的标题、描述、alt text 和链接。一天只花约 10 分钟，不要一天把 10 张全发完。
-- **有合适问题时：** 去 Reddit 认领一个真实的 “stir-fry steams / how hot a wok / oil smoking” 问题，读版规后按 [`reddit-replies.md`](reddit-replies.md) 用自己的口吻回答。**没问题就不要硬回帖**。版规不许放链接时只贴纯文字，不放链接。不要自发链接帖、不要私信、不要刷票。
-- **先别做：** 买广告、再开新平台、扩新一季短视频、把 10 张图重复发到多个 board。现有 TikTok/X 预约照常跑。
+- **Day 1 已完成：** 2026-12-28 用户已手动发布火候速查表（<https://pin.it/4r2D7lPaD>）；同日的 1 张食谱卡 Tomato & Egg Stir-Fry 也已发布并核验。自动化队列不包含速查表，不会再发它；`pinterest/state.json` 只把已核验的 10 条食谱内容计入。
+- **Day 2–10（2026-12-29 → 2027-01-06）：** Windows 任务 `You and Me Kitchen Daily Pinterest Scheduler` 每天 **11:00 Asia/Shanghai** 运行，在已登录的 Edge 里只发当天到期的一张卡，顺序见 `pinterest/queue.json`。每天最多一张，不补发多张、不重复发；全部 10 张已发布后会自动静默结束（进程退出码 2）。任务仅在电脑开机、联网、Edge 保持登录时能运行；错过会由 Windows「仅在错过时启动」机制在可用时启动，但当天仍然只发 1 张。
+- **自动发布如何核验：** 脚本先在自己的公开 board `Chinese Home Cooking, Made Clear` 按**完全一致的标题**查重；已存在就补记账本，不点击发布。否则才上传本地 PNG、填标题/描述/alt/带 UTM 的链接、等自动保存完成后验证 6 项再点击「发布」。只有随后在公开 board 看到同名 Pin，才把 `status: published` 和 URL 写进 `pinterest/state.json`。若点击后结果不确定，会留下 `pending`；下一次只查看 board，**绝不自动再点发布**。
+- **查看进度（只读）：** 运行 `pnpm run pinterest:plan` 可看今天是否到期与下一张；不会打开浏览器、不会改状态。`pinterest/state.json` 的 `lastCompletedRunDate` 每天最多前进一步。`pinterest/logs/YYYY-MM-DD.log`（已 gitignore）记录每次尝试；失败会向已配置的邮箱发告警。每天的 DSH 11:30 验收会查看任务结果、日志和公开 board。
+- **有合适问题时（仍由人手动）：** 去 Reddit 认领一个真实的 “stir-fry steams / how hot a wok / oil smoking” 问题，读版规后按 [`reddit-replies.md`](reddit-replies.md) 用自己的口吻回答。**没问题就不要硬回帖**。版规不许放链接时只贴纯文字，不放链接。不要自发链接帖、不要私信、不要刷票。
+- **先别做：** 买广告、再开新平台、扩新一季短视频、把 10 张图重复发到多个 board。现有 TikTok/X 预约照常跑；`social/state.json` 与它们无关，不要改。
 
 ## 14 天与 30 天的闸门
 
@@ -50,9 +55,13 @@ Google Search Console 在 2026-12-24 的历史快照只有 **9 次展示、0 次
 pnpm run generate:heat-sheet   # 重生成 1080×1620 的速查表 PNG
 pnpm run generate:pins         # 重生成 10 张菜谱卡 PNG（playwright + Chrome）
 pnpm run test:app              # 34 个 Node 测试
+pnpm run test:pinterest       # 12 个 Pinterest 队列/账本/速率限制/浏览器安全与告警测试
 pnpm run test:e2e              # 21 个 Playwright 测试
+pnpm run pinterest:plan        # 只读查看下一条 Pinterest 日程，不改状态
 ```
 
 - 两张素材都从同一份数据生成：速查表来自 `WOK_HEAT_GUIDE`；菜谱卡来自 `RECIPES` 与 `TECHNIQUE_MAP`。改文案后重跑，不要只改 PNG。
 - 生成脚本会检查尺寸与是否超出版面；其他测试会检查 `/learn/heat/` 的标题/描述、三信号、两条补救、安全文案、3 个练习链接、速查表 200 与移动端无横向溢出。
 - 使用前先确认线上 `/learn/heat/` 与 `/guides/wok-heat-cheat-sheet.png` 已随部署上线。
+- Pinterest 自动发布实现：`pinterest/queue.json`、`pinterest/state.json`、`scripts/pinterest/{lib,publish,publish-with-alert}.mjs` 与 `tests/pinterest/*.test.mjs`。不要为测试运行会真正发布的命令；只读用 `--plan`。`pinterest-posts.md` 仍是文案的单一来源，`tests/pinterest/automation.test.mjs` 会逐条比对队列与文案。
+- **脚本重试边界：** 每次运行只在 `state.pending` 为空且队列尚有未发布项时发当天那 1 张；`pending` 存在时只查 board，发现即补记为 `published`，未发现则失败退出、保留 `pending` 等人工确认。不要手改账本去「修」一个还没在 board 上看见的 Pin。
