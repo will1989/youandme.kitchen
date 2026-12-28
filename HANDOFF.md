@@ -1,7 +1,7 @@
 # You & Me Kitchen 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-28 10:52（Asia/Shanghai）
+> 最近更新：2026-12-28 15:20（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
@@ -23,6 +23,7 @@
 - **2026-12-24 评审修复已落地**：`src/school/pageMeta.ts` 统一 40 页 title/description/canonical/og:url（详情来自内容记录、unknown id 不给 canonical）；CI 增加 `test:social` 与 `test:e2e`；清掉 a7S 模板死代码并把 `AGENTS.md` 重写为 Wokwise 专属规则；详细数字与验证见 §5.9。没有改社媒账本或既有预约。
 - **2026-12-25 新增第 20 道菜**：Hot Pot Dipping Sauce（火锅蘸料，5 分钟，L1，4 人份，9 种配料，4 步）。在 `src/school/recipes.ts` 追加；只加入 cookbook，不改 16 集社媒 queue 或既有预约。当前站内 20 道菜、41 个 canonical 路由，sitemap 已重生成；详见 §5.11。
 - **2026-12-28 品牌全量切换**：公开名称统一为 **You & Me Kitchen**（副标题 Chinese cooking, made clear；slogan **You and Me, One Table, One World.**；页脚 Chinese Cuisine · Intangible Cultural Heritage）；仍用 https://youandme.pub/，不改域名、路由、canonical 路径或学习进度 key。新增 `src/school/brand.ts` 单一来源、首页公共厨房宣言带和餐桌/地球插画；全部 41 页标题、description、OG/Twitter 元数据、邮件告警、Issue 模板、README 与 32 张文档截图同步。内部 `wokwise:v1` / `WOKWISE_*` / Vercel 项目 / Windows 任务 / 邮件配置路径保留；详见 §5.14。
+- **2026-12-28 域名结论**：用户决定**继续保持 https://youandme.pub/**，不迁到 youandme.kitchen。原因：现阶段的瓶颈是内容关注度与分发，不是域名；换域不能解决这个问题。评估过程只读，不改 canonical、社交链接、邮件、DNS 或部署；后续聚焦内容和注意力，不再把换域当作待办（§5.15）。
 - **2026-12-24 失败邮件告警已接入并验证**：Windows 任务 action 现为 `scripts/social/daily-with-alert.mjs`（内部运行原 daily）；真实失败立即尝试 Gmail SMTP 邮件到默认 `zfw1989@gmail.com`，成功与队列用尽（exit 2）不发信。密码只以 DPAPI 密文存仓库外 `%LOCALAPPDATA%\Wokwise\mail-alert.json`。用户已在 15:25 完成本机配置，15:26 运行 `pnpm run social:test-alert`，Gmail 接受测试邮件（messageId `<37150cad-d355-5ddb-ba7a-f4669c6fa4df@gmail.com>`）。**2026-12-25 10:48 首次真实失败已触发发送尝试，但 Gmail SMTP 报 `Connection timeout`，本次邮件未送达**；**2026-12-28 10:33:11 真实 TikTok 超时失败后失败邮件已发送（messageId `<45d76c1a-725e-7a3d-3f9d-5969cee4a07d@gmail.com>`），告警链路已实证，详见 §5.14**。
 
 ---
@@ -317,6 +318,11 @@
 - **本轮验证（已清理 .local、停本地 dev 后）**：`pnpm run test:app` 32 pass / 0 fail（9 suites，含 41 页元数据）、`pnpm run test:social` 19 pass / 0 fail、`pnpm run test:e2e` **20 passed (1.3m)**、`pnpm run typecheck` exit 0（随后还原自动生成的 routeTree churn）、`pnpm run lint` exit 0（仅既有 11 warnings / 5 infos）、`pnpm run build:pages` 与 `pnpm run build:vercel` exit 0（Prerendered 41 pages，Exported 43 HTML files = 41 页 + 404 + Search Console 验证文件）；dist-pages 的首页 `<title>`/description/og:site_name/og:image 均为新品牌，`og/you-and-me-kitchen-og.png` 存在、旧 OG 不存在。`git diff --check` 无错。
 - **发布验收（2026-12-28 10:51）**：已提交 `7fe0db0 feat: rebrand site as You & Me Kitchen` 并 push origin/main；GitHub CI run 52212220020 success、Deploy to GitHub Pages run 52212220162 success。Vercel 与 GitHub Pages 的 `/`、`/cook/tomato-egg/`、`/heritage/yam-lotus-congee/` 均 200：`<title>` 为新品牌（例：`Tomato &amp; Egg Stir-Fry Recipe · You &amp; Me Kitchen`），HTML 中旧品牌大写 Wokwise 为 0。两边 `/og/you-and-me-kitchen-og.png` 200 / image/png / 285,538 B，旧 `/og/wokwise-og.png` 404；robots 200、sitemap 200 且 41 个 loc。此条为部署后补记，其后 docs 提交只记录验收。
 
+### 5.15 2026-12-28 用户决定：不换域名
+
+- 评估过把主域迁到 `youandme.kitchen`（12-28 下午）：当时 RDAP 404、DNS 无记录，说明可注册；Porkbun 标价首年 $8.24、续费 $58.19/年，溢价状态需结账时确认。代码有 153 行旧域名引用（32 文件），主域常量、sitemap/robots、反馈邮件正文、社媒 link/口播/渲染字卡、X 链接校验与测试需改；旧域名还须长期续费重定向，且 ep1–15 已排视频文案无法改。GSC 当时仅 12 页入索引、0 点击、9 展示，所以换域不是当前收益最高的杠杆。
+- **用户 15:18 明确决定：先保持现状，不换域名**——现在的问题是网站内容关注度太少，不是换域名能解决的，域名不是本质问题。故不购买 `.kitchen`，不改站内任何 URL/元数据/社媒链接，也不重开此案。接下来按 §5.7 的 12-29 12:00 复盘和既有提醒看数据，聚焦内容、入口与分发实验。此决定仅记录在文档，无产品变更。
+
 ---
 
 ## 6. 交接检查清单（新会话开场可直接执行）
@@ -341,3 +347,4 @@ Get-Content 'social/logs\<today>.log' -Tail 30 -ErrorAction SilentlyContinue
 4. **赛季续期**：16 集排完后需要新增 episode + queue（或用户指示换其他内容/平台）。
 5. **非紧急 backlog**：save/unsave undo、reset undo、更多多语言、更多反馈数据/邮件列表等均未要求，先与用户确认再做。
 6. **Skill 上游更新**：改 `.agents/skills/software-craft-glossary/` 前先看本地 overlay / playbook；重拉上游会覆盖 `SKILL.md` 的中文 description 与本地 overlay，需重新合入。
+7. **域名（已决定，不再待办）**：2026-12-28 用户选择继续使用 https://youandme.pub/，不迁 youandme.kitchen；原因是当前要解决内容关注度，不是域名。不要主动重提购买/迁移。
