@@ -68,14 +68,26 @@ describe('Page metadata', () => {
     }
     for (const lesson of LESSONS) {
       const head = lessonHead(lesson.id)
-      assert.equal(titleOf(head), `Lesson ${lesson.order}: ${lesson.title} · You & Me Kitchen`)
-      assert.equal(descriptionOf(head), `${lesson.kicker}. ${lesson.bigIdea}`)
+      assert.equal(
+        titleOf(head),
+        `${lesson.searchTitle ?? `Lesson ${lesson.order}: ${lesson.title}`} · You & Me Kitchen`,
+      )
+      assert.equal(descriptionOf(head), lesson.searchDescription ?? `${lesson.kicker}. ${lesson.bigIdea}`)
     }
     for (const recipe of HERITAGE_RECIPES) {
       const head = heritageHead(recipe.id)
       assert.equal(titleOf(head), `${recipe.name} · Food as care · You & Me Kitchen`)
       assert.equal(descriptionOf(head), recipe.description)
     }
+  })
+
+  it('leads the wok-heat lesson metadata with its search question and direct answer', () => {
+    const title = titleOf(lessonHead('heat'))
+    const description = descriptionOf(lessonHead('heat'))
+    assert.equal(title, "How hot should a wok be? Read your wok's heat · You & Me Kitchen")
+    assert.match(description, /^Wok too hot or not hot enough\?/)
+    assert.match(description, /bead of water.*sizzles away in about a second/i)
+    assert.match(description, /scallion sizzle/i)
   })
 
   it('points one absolute canonical URL and matching og:url at every page', () => {

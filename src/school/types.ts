@@ -85,6 +85,28 @@ export interface LessonQuiz {
   explain: string
 }
 
+export interface KitchenQuickCue {
+  label: string
+  means: string
+  next: string
+}
+
+export interface KitchenQuickRescue {
+  label: string
+  means: string
+  next: string
+}
+
+/** Optional answer-first card for a lesson that solves one concrete kitchen question. */
+export interface KitchenQuickGuide {
+  question: string
+  answer: string
+  cues: KitchenQuickCue[]
+  rescues: KitchenQuickRescue[]
+  safety: string
+  practiceRecipeIds: string[]
+}
+
 export interface Lesson {
   id: string
   order: number
@@ -97,6 +119,11 @@ export interface Lesson {
   rule: LessonRule
   quiz: LessonQuiz
   practiceRecipeId: string
+  /** Search-facing headline (without brand suffix) when it differs from the lesson title. */
+  searchTitle?: string
+  /** Search-facing description that leads with the answer. */
+  searchDescription?: string
+  quickGuide?: KitchenQuickGuide
 }
 
 export interface ProgressState {

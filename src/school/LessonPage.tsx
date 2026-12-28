@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { BackLink, CompletedMark, PageEyebrow } from './components'
 import { LESSONS, LESSON_MAP, RECIPE_MAP } from './data'
+import { LessonQuickGuide } from './LessonQuickGuide'
 import { ArrowRightIcon, CheckIcon, SparkIcon, UtensilsIcon } from './icons'
 import { completeLesson, useProgress } from './store'
 import type { Lesson } from './types'
@@ -96,10 +97,16 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
               <span>Nice work. You can retake the question as often as you like.</span>
             </div>
           ) : null}
+          {lesson.quickGuide ? <LessonQuickGuide guide={lesson.quickGuide} /> : null}
         </div>
         <aside className="lesson-aside" aria-label="Lesson contents">
           <div className="lesson-aside-card">
             <span className="aside-kicker">In this lesson</span>
+            {lesson.quickGuide ? (
+              <a className="aside-quick-link" href="#lesson-quick-answer">
+                The quick answer <span aria-hidden="true">↓</span>
+              </a>
+            ) : null}
             <ol className="lesson-toc">
               {lesson.sections.map((section, index) => (
                 <li key={section.title}>

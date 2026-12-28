@@ -235,6 +235,47 @@ test('a lesson quiz marks the lesson complete only on the right answer and persi
   expect((await readProgress(page))?.completedLessonIds).toEqual(['setup'])
 })
 
+test('the wok-heat lesson answers the search question first and links to its cheat sheet', async ({ page, request }) => {
+  await openApp(page, '/learn/heat')
+  await expect(page).toHaveTitle("How hot should a wok be? Read your wok's heat · You & Me Kitchen")
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Wok too hot or not hot enough\?/)
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /bead of water.*sizzles away in about a second/i)
+  await expect(page.locator('.lesson-page h1')).toHaveText("Read your wok's heat")
+
+  const guide = page.locator('.quick-guide')
+  await expect(guide).toHaveCount(1)
+  await expect(guide.locator('h2')).toHaveText('How hot should a wok be?')
+  await expect(guide.locator('.quick-guide-lead')).toContainText('there is no single dial number')
+  await expect(guide.locator('.quick-guide-lead')).toContainText('bead of water')
+  await expect(guide.locator('.quick-cue')).toHaveCount(3)
+  await expect(guide.locator('.quick-cue-label')).toHaveText([/The dry wok$/, /The oil$/, /The scallion test$/])
+  await expect(guide.locator('.quick-rescue')).toHaveCount(2)
+  await expect(guide.locator('.quick-rescue').first()).toContainText('Never add water to hot oil.')
+  await expect(guide.locator('.quick-guide-safety')).toContainText('Use the water test only in a dry wok before adding oil.')
+  await expect(guide.locator('.quick-guide-practice-link')).toHaveCount(3)
+  expect(
+    await guide
+      .locator('.quick-guide-practice-link')
+      .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href'))),
+  ).toEqual(['/cook/egg-fried-rice', '/cook/hand-torn-cabbage', '/cook/pepper-pork'])
+
+  await page.locator('.aside-quick-link').click()
+  await expect(page).toHaveURL(/#lesson-quick-answer$/)
+  await expect(guide.locator('h2')).toBeInViewport()
+
+  const sheetHref = await page.locator('.quick-guide-sheet').getAttribute('href')
+  expect(sheetHref).toBe('/guides/wok-heat-cheat-sheet.png')
+  const sheet = await request.get(sheetHref ?? '')
+  expect(sheet.status()).toBe(200)
+  expect(sheet.headers()['content-type']).toContain('image/png')
+  expect((await sheet.body()).subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a')
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await openApp(page, '/learn/heat')
+  await expect(page.locator('.quick-guide')).toBeVisible()
+  await expect(page.locator('.quick-guide h2')).toBeVisible()
+  expect(await layoutAudit(page)).toEqual({ width: 390, viewport: 390 })
+})
 test('the cookbook can search by pinyin, filter, and save a dish', async ({ page }) => {
   await openApp(page, '/cook')
   await expect(page).toHaveTitle('The cookbook · You & Me Kitchen')
@@ -600,7 +641,10 @@ test.describe('dark appearance', () => {
 test('cookbook, lesson, and heritage detail pages carry their own canonical and share metadata', async ({ page }) => {
   const cases = [
     { path: '/cook/tomato-egg', title: 'Tomato & Egg Stir-Fry Recipe · You & Me Kitchen' },
-    { path: '/learn/heat', title: "Lesson 2: Read your wok's heat · You & Me Kitchen" },
+    {
+      path: '/learn/heat',
+      title: "How hot should a wok be? Read your wok's heat · You & Me Kitchen",
+    },
     { path: '/heritage/yam-lotus-congee', title: 'Chinese Yam & Lotus Seed Congee · Food as care · You & Me Kitchen' },
   ]
   for (const { path, title } of cases) {

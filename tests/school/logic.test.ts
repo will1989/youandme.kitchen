@@ -12,6 +12,7 @@ import {
   TECHNIQUES,
   TECHNIQUE_MAP,
 } from '../../src/school/data.ts'
+import { WOK_HEAT_GUIDE } from '../../src/school/wokHeat.ts'
 import {
   RECIPE_FILTERS,
   STORAGE_KEY,
@@ -133,6 +134,29 @@ describe('You & Me Kitchen data integrity', () => {
         assert.ok(TECHNIQUE_MAP.has(techniqueId), `${recipe.id}: unknown technique ${techniqueId}`)
       }
     }
+  })
+
+  it('gives the wok-heat lesson a complete, safety-minded quick answer with real practice links', () => {
+    const heat = LESSON_MAP.get('heat')
+    assert.ok(heat)
+    assert.equal(heat.searchTitle, "How hot should a wok be? Read your wok's heat")
+    assert.equal(heat.quickGuide, WOK_HEAT_GUIDE)
+    assert.deepEqual(
+      LESSONS.filter((lesson) => lesson.quickGuide).map((lesson) => lesson.id),
+      ['heat'],
+    )
+    assert.equal(WOK_HEAT_GUIDE.question, 'How hot should a wok be?')
+    assert.match(WOK_HEAT_GUIDE.answer, /there is no single dial number/i)
+    assert.match(WOK_HEAT_GUIDE.answer, /bead of water.*sizzles/i)
+    assert.equal(WOK_HEAT_GUIDE.cues.length, 3)
+    assert.equal(WOK_HEAT_GUIDE.rescues.length, 2)
+    for (const cue of [...WOK_HEAT_GUIDE.cues, ...WOK_HEAT_GUIDE.rescues]) {
+      assert.ok(cue.label.trim() && cue.means.trim() && cue.next.trim())
+    }
+    assert.match(WOK_HEAT_GUIDE.safety, /dry wok/i)
+    assert.match(WOK_HEAT_GUIDE.safety, /Never pour water into hot oil/i)
+    for (const id of WOK_HEAT_GUIDE.practiceRecipeIds) assert.ok(RECIPE_MAP.has(id), `missing heat practice recipe ${id}`)
+    assert.equal(WOK_HEAT_GUIDE.practiceRecipeIds.length, 3)
   })
 
   it('keeps every practice recipe and every technique reference valid', () => {

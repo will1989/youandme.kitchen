@@ -1,4 +1,5 @@
 import type { Lesson } from './types'
+import { WOK_HEAT_GUIDE } from './wokHeat.ts'
 
 export const LESSONS: Lesson[] = [
   {
@@ -54,6 +55,9 @@ export const LESSONS: Lesson[] = [
     order: 2,
     title: "Read your wok's heat",
     kicker: 'How to know when hot is hot enough—and what to do if you overshoot',
+    searchTitle: "How hot should a wok be? Read your wok's heat",
+    searchDescription:
+      'Wok too hot or not hot enough? Heat a wok until a bead of water flicked into the dry pan sizzles away in about a second; oil should shimmer, then scallion sizzle. See the quick cues and fixes.',
     minutes: 4,
     bigIdea: 'Hot pan, cool head.',
     intro:
@@ -101,6 +105,7 @@ export const LESSONS: Lesson[] = [
         'Removing the wok from the heat stops the cooking immediately. Never add water to hot oil—it spatters. Burnt aromatics are bitter and cannot be rescued by stirring.',
     },
     practiceRecipeId: 'egg-fried-rice',
+    quickGuide: WOK_HEAT_GUIDE,
   },
   {
     id: 'aromatics',

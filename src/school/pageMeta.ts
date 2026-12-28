@@ -99,8 +99,8 @@ export function lessonHead(lessonId: string) {
     })
   }
   return pageHead({
-    title: `Lesson ${lesson.order}: ${lesson.title} · ${BRAND_NAME}`,
-    description: `${lesson.kicker}. ${lesson.bigIdea}`,
+    title: lesson.searchTitle ? `${lesson.searchTitle} · ${BRAND_NAME}` : `Lesson ${lesson.order}: ${lesson.title} · ${BRAND_NAME}`,
+    description: lesson.searchDescription ?? `${lesson.kicker}. ${lesson.bigIdea}`,
     path: `/learn/${lesson.id}/`,
   })
 }
