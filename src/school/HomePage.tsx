@@ -1,8 +1,9 @@
 import { Link } from '@tanstack/react-router'
+import { BRAND_HERITAGE, BRAND_INTRO, BRAND_SLOGAN_LINES } from './brand'
 import { CompletedMark, PageEyebrow, ProgressBar, RecipeCard, StatCard } from './components'
 import { LESSONS, PANTRY, RECIPES, TECHNIQUES } from './data'
 import { ArrowRightIcon, ArrowUpRightIcon, SparkIcon } from './icons'
-import { WokIllustration } from './illustrations'
+import { TableGlobeIllustration, WokIllustration } from './illustrations'
 import { nextLesson } from './logic'
 import { useProgress } from './store'
 
@@ -53,8 +54,8 @@ export function HomePage() {
               <em>finally made clear.</em>
             </h1>
             <p className="hero-lead">
-              A calm, hands-on introduction for curious cooks abroad. Learn the techniques, meet the
-              pantry, then cook {RECIPES.length} dishes you&apos;ll genuinely make again.
+              You &amp; Me Kitchen is a public kitchen for learning authentic Chinese home cooking. Clear
+              techniques, honest recipes, and a seat at the table for every curious cook.
             </p>
             <div className="hero-actions">
               {upNext ? (
@@ -97,6 +98,30 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="brand-table-band" aria-labelledby="brand-table-title">
+        <div className="wrap brand-table-grid">
+          <div className="brand-table-copy">
+            <p className="brand-table-kicker">A public kitchen, open to all</p>
+            <h2 id="brand-table-title" className="brand-table-title">
+              {BRAND_SLOGAN_LINES.map((line, index) => (
+                <span
+                  key={line}
+                  className={index === 1 ? 'brand-table-line brand-table-line--accent' : 'brand-table-line'}
+                >
+                  {line}
+                  {index < BRAND_SLOGAN_LINES.length - 1 ? ' ' : ''}
+                </span>
+              ))}
+            </h2>
+            <p className="brand-table-lead">{BRAND_INTRO}</p>
+            <p className="brand-table-heritage">{BRAND_HERITAGE}</p>
+          </div>
+          <div className="brand-table-art">
+            <TableGlobeIllustration />
+          </div>
+        </div>
+      </section>
+
       <section className="heritage-band" aria-labelledby="heritage-title">
         <div className="wrap heritage-inner">
           <div className="heritage-seal" aria-hidden="true">
@@ -109,9 +134,9 @@ export function HomePage() {
             <p>
               In December 2026, UNESCO inscribed <em>Chinese cuisine: knowledge and practices of the
               Chinese people regarding the preparation and enjoyment of food</em> on its Representative
-              List of the Intangible Cultural Heritage of Humanity. Wokwise is an independent learning
-              project, not affiliated with UNESCO. We simply believe the best way to honour a living
-              tradition is to cook it.
+              List of the Intangible Cultural Heritage of Humanity. You &amp; Me Kitchen is an independent
+              learning project, not affiliated with UNESCO. We simply believe the best way to honour a
+              living tradition is to cook it.
             </p>
             <div className="heritage-actions">
               <Link to="/heritage" className="heritage-link heritage-link--local">
@@ -258,7 +283,7 @@ export function HomePage() {
           </div>
           <div className="pantry-teaser-board">
             <div className="pantry-board-head">
-              <span>The Wokwise starter shelf</span>
+              <span>The You &amp; Me Kitchen starter shelf</span>
               <span>{STARTING_PANTRY.length} essentials</span>
             </div>
             <ul className="pantry-chip-list">

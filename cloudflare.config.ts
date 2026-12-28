@@ -1,6 +1,6 @@
 import { bindings, defineConfig } from 'cf/config'
 
-// Wokwise is hosted on Vercel and GitHub Pages. This config exists only for the
+// You & Me Kitchen is hosted on Vercel and GitHub Pages. This config exists only for the
 // optional local `pnpm build` check of a Cloudflare Worker bundle; it needs no
 // accounts, databases, queues, containers, or secrets.
 export default defineConfig({

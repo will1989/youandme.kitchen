@@ -1,12 +1,12 @@
 name: Recipe feedback
-description: Tell us how a Wokwise recipe or lesson dish went in your kitchen.
+description: Tell us how a You & Me Kitchen recipe or lesson dish went in your kitchen.
 title: "[Recipe] "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for cooking it for real. This note goes to the Wokwise maker, not a restaurant or a medical service.
+        Thank you for cooking it for real. This note goes to the You & Me Kitchen maker, not a restaurant or a medical service.
         **Please do not include passwords, payment details, or private medical information.**
   - type: input
     id: recipe

@@ -5,10 +5,11 @@ import { SiteFooter, SiteHeader } from '../school/components'
 import { LESSONS, RECIPES, TECHNIQUES } from '../school/data'
 import { hydrateProgress } from '../school/store'
 import styles from '../style.css?url'
+import { BRAND_NAME } from '../school/brand'
 
-const defaultTitle = 'Wokwise — Chinese cooking, finally made clear.'
+const defaultTitle = `${BRAND_NAME} — Chinese cooking, finally made clear.`
 const defaultDescription =
-  `An independent, local-first introduction to Chinese home cooking. ${LESSONS.length} short lessons, ${RECIPES.length} everyday dishes, ${TECHNIQUES.length} kitchen techniques.`
+  `You & Me Kitchen is a public kitchen for learning authentic Chinese home cooking. ${LESSONS.length} short lessons, ${RECIPES.length} everyday dishes, ${TECHNIQUES.length} kitchen techniques.`
 
 export const Route = createRootRoute({
   head: () => ({
@@ -64,11 +65,11 @@ function NotFound() {
           <p className="eyebrow">404 · Page not found</p>
           <h1>This page slipped off the stove.</h1>
           <p>
-            The link may be mistyped or the page has moved. Head back to Wokwise and pick up where you
+            The link may be mistyped or the page has moved. Head back to {BRAND_NAME} and pick up where you
             left off.
           </p>
           <Link to="/" className="btn btn--primary">
-            Back to Wokwise
+            Back to {BRAND_NAME}
           </Link>
         </div>
       </div>

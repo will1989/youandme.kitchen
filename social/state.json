@@ -3,7 +3,7 @@
   "timezone": "Asia/Shanghai",
   "tiktokTime": "08:00",
   "xTime": "04:00",
-  "lastCompletedRunDate": "2026-12-27",
+  "lastCompletedRunDate": "2026-12-28",
   "episodes": {
     "tomato-egg-3-habits": {
       "episode": 1,
@@ -251,6 +251,24 @@
         "confirmation": "将于 2026年12月29日周二 4:00 发送"
       },
       "completedRunDate": "2026-12-27"
+    },
+    "red-braised-pork-belly": {
+      "episode": 15,
+      "title": "Lacquered, spoon-tender: 3 habits for red-braised pork belly",
+      "scheduledFor": "2026-12-30",
+      "tiktok": {
+        "status": "scheduled",
+        "date": "2026-12-30",
+        "time": "08:00",
+        "confirmation": "2026-12-30"
+      },
+      "x": {
+        "status": "scheduled",
+        "date": "2026-12-30",
+        "time": "04:00",
+        "confirmation": "将于 2026年12月30日周三 4:00 发送"
+      },
+      "completedRunDate": "2026-12-28"
     }
   }
 }

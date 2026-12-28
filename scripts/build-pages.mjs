@@ -22,7 +22,7 @@ const rawBase = Object.hasOwn(process.env, 'WOKWISE_BASE_PATH')
 process.env.WOKWISE_STATIC_EXPORT = '1'
 process.env.WOKWISE_BASE_PATH = normalizeBase(rawBase)
 
-console.log(`[pages] Building static Wokwise site (base path: ${process.env.WOKWISE_BASE_PATH})`)
+console.log(`[pages] Building static You & Me Kitchen site (base path: ${process.env.WOKWISE_BASE_PATH})`)
 rmSync(outDir, { recursive: true, force: true })
 const buildResult = spawnSync(process.execPath, [viteCli, 'build'], {
   cwd: root,
@@ -38,7 +38,7 @@ if (!existsSync(indexPath)) {
 }
 
 // GitHub Pages serves 404.html for unknown URLs. The client router then shows
-// Wokwise's own not-found screen (so there is no dependency on server rewrites).
+// The site's own not-found screen (so there is no dependency on server rewrites).
 copyFileSync(indexPath, join(clientDir, '404.html'))
 writeFileSync(join(clientDir, '.nojekyll'), '')
 

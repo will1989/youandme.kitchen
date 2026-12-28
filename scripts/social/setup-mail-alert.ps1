@@ -1,4 +1,4 @@
-# Sets up private Gmail SMTP credentials for the Wokwise daily failure alert.
+# Sets up private Gmail SMTP credentials for the You & Me Kitchen daily failure alert.
 # The app password is typed hidden, DPAPI-encrypted for this Windows user, and
 # written outside the repository. It is never printed and never committed.
 [CmdletBinding()]
@@ -10,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Security
 $configPath = Join-Path $env:LOCALAPPDATA 'Wokwise\mail-alert.json'
 
-Write-Host 'Wokwise failure-alert email setup'
+Write-Host 'You & Me Kitchen failure-alert email setup'
 Write-Host 'Google requires 2-Step Verification. Create an app password at:'
 Write-Host '  https://myaccount.google.com/apppasswords'
 Write-Host 'Choose the app-password option (not your normal Google password).'

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Season one storyboard source for the daily Wokwise films.
+ * Season one storyboard source for the daily You & Me Kitchen films.
  *
  * The first two episodes are hand-finished JSON files. This file holds the
  * editorial plan for episodes 3–16 and expands the shared chrome (captions,

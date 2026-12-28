@@ -533,6 +533,6 @@ export const HERITAGE_SOURCES: HeritageSource[] = [
     title: 'Chinese cuisine: knowledge and practices of the Chinese people regarding the preparation and enjoyment of food',
     publisher: 'UNESCO Intangible Cultural Heritage',
     href: 'https://ich.unesco.org/en/RL/chinese-cuisine-knowledge-and-practices-of-the-chinese-people-regarding-the-preparation-and-enjoyment-of-food-02444',
-    note: 'The 2026 inscription that inspired this collection. Wokwise is an independent project and is not affiliated with or endorsed by UNESCO.',
+    note: 'The 2026 inscription that inspired this collection. You & Me Kitchen is an independent project and is not affiliated with or endorsed by UNESCO.',
   },
 ]

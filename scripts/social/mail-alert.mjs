@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Gmail delivery for the Wokwise daily social scheduler's failure alerts.
+ * Gmail delivery for the You & Me Kitchen daily social scheduler's failure alerts.
  *
  * The app password never lives in this repository. scripts/social/setup-mail-alert.ps1
- * stores it DPAPI-encrypted under %LOCALAPPDATA%\Wokwise\mail-alert.json for the
+ * stores it DPAPI-encrypted under the existing %LOCALAPPDATA%\Wokwise\mail-alert.json location for the
  * current Windows user. The scheduler wrapper loads it only after a real failure;
  * a missing or broken mail configuration can never stop the daily job from running.
  *
@@ -15,7 +15,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
-export const FAILED_SUBJECT_PREFIX = 'Wokwise daily scheduling FAILED';
+export const FAILED_SUBJECT_PREFIX = 'You & Me Kitchen daily scheduling FAILED';
 const MAX_EXCERPT_CHARS = 6000;
 const COMPLETE_STATUSES = new Set(['scheduled', 'published']);
 
@@ -106,7 +106,7 @@ export function buildDailyFailureEmail({
   else result = 'did not exit normally';
 
   const lines = [
-    'Wokwise daily social scheduling FAILED.',
+    'You & Me Kitchen daily social scheduling FAILED.',
     '',
     `Date: ${date} (Asia/Shanghai)`,
     `Started: ${formatShanghaiTimestamp(startedAt)}`,
@@ -136,9 +136,9 @@ export function buildDailyFailureEmail({
 export function buildTestEmail(now = new Date()) {
   const date = formatShanghaiTimestamp(now).slice(0, 10);
   return {
-    subject: `Wokwise daily scheduling alert test — ${date}`,
+    subject: `You & Me Kitchen daily scheduling alert test — ${date}`,
     text: [
-      'This is a test of the Wokwise daily social scheduler failure-alert email path.',
+      'This is a test of the You & Me Kitchen daily social scheduler failure-alert email path.',
       '',
       `Sent: ${formatShanghaiTimestamp(now)}`,
       'If you received this, Gmail delivery from this Windows account works.',
@@ -212,7 +212,7 @@ export async function sendMail({ subject, text, configPath = mailAlertConfigPath
   }
   try {
     const info = await transport.sendMail({
-      from: { name: 'Wokwise daily scheduler', address: config.account },
+      from: { name: 'You & Me Kitchen daily scheduler', address: config.account },
       to: config.recipient,
       subject,
       text,

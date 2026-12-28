@@ -1,7 +1,8 @@
+import { BRAND_NAME } from './brand'
+
 export const SITE_ORIGIN = 'https://youandme.pub'
-export const OG_IMAGE_URL = `${SITE_ORIGIN}/og/wokwise-og.png`
-export const OG_IMAGE_ALT =
-  'The Wokwise homepage: a wok of vegetables above the headline "Chinese cooking, finally made clear."'
+export const OG_IMAGE_URL = `${SITE_ORIGIN}/og/you-and-me-kitchen-og.png`
+export const OG_IMAGE_ALT = `The ${BRAND_NAME} homepage: a wok of vegetables above the headline "Chinese cooking, finally made clear."`
 
 type ShareMetaEntry = { property?: string; name?: string; content: string }
 
@@ -22,7 +23,7 @@ export function shareMeta(input: ShareMetaInput): ShareMetaEntry[] {
   const url = path ? `${SITE_ORIGIN}${path}` : undefined
 
   return [
-    { property: 'og:site_name', content: 'Wokwise' },
+    { property: 'og:site_name', content: BRAND_NAME },
     { property: 'og:locale', content: 'en_US' },
     { property: 'og:type', content: type },
     { property: 'og:title', content: title },

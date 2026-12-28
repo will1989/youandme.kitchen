@@ -41,7 +41,7 @@ export function FeedbackPage() {
             </h1>
             <p className="page-lead">
               A step that did not make sense. A swap that was hard to find. A dish that turned
-              out better than you expected. Every note helps make Wokwise clearer for the next
+              out better than you expected. Every note helps make You &amp; Me Kitchen clearer for the next
               person at the stove.
             </p>
           </div>
@@ -51,9 +51,9 @@ export function FeedbackPage() {
             </span>
             <p className="eyebrow">Every note is read</p>
             <p>
-              No support ticket maze. Feedback goes straight to the person who builds Wokwise.
+              No support ticket maze. Feedback goes straight to the person who builds You &amp; Me Kitchen.
             </p>
-            <p className="feedback-hero-sign">— Will, maker of Wokwise</p>
+            <p className="feedback-hero-sign">— Will, maker of You &amp; Me Kitchen</p>
           </aside>
         </div>
       </header>
@@ -151,7 +151,7 @@ export function FeedbackPage() {
 
           <p className="feedback-back">
             <Link to="/" className="text-link">
-              Back to Wokwise <ArrowRightIcon size={14} />
+              Back to You &amp; Me Kitchen <ArrowRightIcon size={14} />
             </Link>
           </p>
         </div>

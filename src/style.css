@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Wokwise — Chinese cooking, finally made clear.
+   You & Me Kitchen — Chinese cooking, finally made clear.
    A warm, editorial design system built on --a7s-* custom properties.
    ========================================================================== */
 
@@ -7620,6 +7620,376 @@ p {
 
   .feedback-hero-card {
     padding: 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   You & Me Kitchen — the open table
+   -------------------------------------------------------------------------- */
+
+.footer-heritage {
+  max-width: 40ch;
+  margin: 14px 0 0;
+  color: var(--a7s-forest-gold);
+  font-family: var(--a7s-sans);
+  font-size: 0.67rem;
+  font-weight: 700;
+  line-height: 1.65;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.brand-table-band {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(50px, 6.5vw, 88px);
+  border-block: 1px solid var(--a7s-hairline);
+  background:
+    radial-gradient(ellipse at 78% 44%, var(--a7s-gold-soft) 0%, transparent 46%),
+    var(--a7s-paper-deep);
+}
+
+.brand-table-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.brand-table-copy {
+  max-width: 41rem;
+}
+
+.brand-table-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 1.35rem;
+  color: var(--a7s-red);
+  font-size: 0.72rem;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.brand-table-kicker::before {
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  content: '';
+}
+
+.brand-table-title {
+  margin: 0;
+  color: var(--a7s-ink);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.brand-table-line {
+  display: block;
+}
+
+.brand-table-line--accent {
+  color: var(--a7s-red);
+  font-style: italic;
+}
+
+.brand-table-lead {
+  max-width: 49ch;
+  margin: clamp(1.6rem, 3vw, 2.2rem) 0 1.35rem;
+  color: var(--a7s-ink-soft);
+  font-size: clamp(0.98rem, 1.2vw, 1.07rem);
+  line-height: 1.85;
+}
+
+.brand-table-heritage {
+  position: relative;
+  margin: 0;
+  padding-left: 16px;
+  color: var(--a7s-red);
+  font-size: 0.67rem;
+  font-weight: 750;
+  line-height: 1.65;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.brand-table-heritage::before {
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--a7s-gold);
+  content: '';
+}
+
+.brand-table-art {
+  justify-self: center;
+  width: 100%;
+  max-width: 540px;
+  min-width: 0;
+}
+
+.table-globe-illo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.table-globe-illo .tgl-halo {
+  fill: var(--a7s-gold-soft);
+  opacity: 0.8;
+}
+
+.table-globe-illo .tgl-orbit {
+  fill: none;
+  stroke: var(--a7s-gold);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 10;
+}
+
+.table-globe-illo .tgl-spark {
+  fill: var(--a7s-gold);
+  opacity: 0.85;
+}
+
+.table-globe-illo .tgl-spark--small {
+  fill: var(--a7s-red);
+}
+
+.table-globe-illo .tgl-globe-base {
+  fill: var(--a7s-surface);
+}
+
+.table-globe-illo .tgl-globe-outline {
+  fill: none;
+  stroke: var(--a7s-ink);
+  stroke-width: 2;
+  opacity: 0.82;
+}
+
+.table-globe-illo .tgl-globe-line {
+  fill: none;
+  stroke: var(--a7s-ink-soft);
+  stroke-width: 1.25;
+  opacity: 0.3;
+}
+
+.table-globe-illo .tgl-land {
+  fill: var(--a7s-gold);
+  opacity: 0.8;
+}
+
+.table-globe-illo .tgl-land--jade {
+  fill: var(--a7s-jade);
+  opacity: 0.68;
+}
+
+.table-globe-illo .tgl-pin {
+  fill: var(--a7s-red);
+}
+
+.table-globe-illo .tgl-pin-ring {
+  fill: none;
+  stroke: var(--a7s-red);
+  stroke-width: 1.4;
+  opacity: 0.55;
+}
+
+.table-globe-illo .tgl-table-shadow {
+  fill: var(--a7s-hairline-strong);
+}
+
+.table-globe-illo .tgl-table-foot,
+.table-globe-illo .tgl-table-pedestal,
+.table-globe-illo .tgl-table-edge {
+  fill: var(--a7s-red-deep);
+}
+
+.table-globe-illo .tgl-table-top {
+  fill: var(--a7s-surface);
+  stroke: var(--a7s-ink);
+  stroke-width: 2;
+}
+
+.table-globe-illo .tgl-table-inlay {
+  fill: none;
+  stroke: var(--a7s-gold);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 2 8;
+  opacity: 0.85;
+}
+
+.table-globe-illo .tgl-steam path {
+  fill: none;
+  stroke: var(--a7s-ink-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.48;
+}
+
+.table-globe-illo .tgl-bowl-group {
+  --tgl-bowl-color: var(--a7s-red);
+  --tgl-bowl-border: var(--a7s-red-deep);
+}
+
+.table-globe-illo .tgl-bowl-group--jade {
+  --tgl-bowl-color: var(--a7s-jade);
+  --tgl-bowl-border: var(--a7s-jade-deep);
+}
+
+.table-globe-illo .tgl-bowl-body,
+.table-globe-illo .tgl-bowl-rim {
+  fill: var(--tgl-bowl-color);
+  stroke: var(--tgl-bowl-border);
+  stroke-width: 1.4;
+}
+
+.table-globe-illo .tgl-bowl-broth {
+  fill: var(--a7s-gold-soft);
+  stroke: var(--a7s-gold);
+  stroke-width: 1;
+}
+
+.table-globe-illo .tgl-bowl-shine {
+  fill: none;
+  stroke: var(--a7s-cream);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: 0.65;
+}
+
+.table-globe-illo .tgl-bowl-dot {
+  fill: var(--a7s-red);
+  opacity: 0.75;
+}
+
+.table-globe-illo .tgl-platter {
+  fill: var(--a7s-surface);
+  stroke: var(--a7s-hairline-strong);
+  stroke-width: 1.2;
+}
+
+.table-globe-illo .tgl-platter-inner {
+  fill: var(--a7s-paper-deep);
+  stroke: var(--a7s-gold);
+  stroke-width: 1;
+  opacity: 0.9;
+}
+
+.table-globe-illo .tgl-dumpling {
+  fill: var(--a7s-gold-soft);
+  stroke: var(--a7s-gold-deep);
+  stroke-width: 1.3;
+}
+
+.table-globe-illo .tgl-dumpling-line {
+  fill: none;
+  stroke: var(--a7s-gold-deep);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.table-globe-illo .tgl-chopsticks path {
+  fill: none;
+  stroke: var(--a7s-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.table-globe-illo .tgl-chopsticks path:last-child {
+  stroke: var(--a7s-ink-soft);
+}
+
+@media (max-width: 1000px) {
+  .brand-table-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .brand-table-copy {
+    max-width: 44rem;
+  }
+
+  .brand-table-art {
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 680px) {
+  .brand-table-band {
+    padding-block: clamp(42px, 12vw, 62px);
+  }
+
+  .brand-table-grid {
+    gap: 22px;
+  }
+
+  .brand-table-kicker {
+    margin-bottom: 1.1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.13em;
+  }
+
+  .brand-table-title {
+    font-size: clamp(2.55rem, 12vw, 3.8rem);
+    letter-spacing: -0.04em;
+  }
+
+  .brand-table-lead {
+    margin-block: 1.35rem 1.15rem;
+    font-size: 0.97rem;
+    line-height: 1.78;
+  }
+
+  .brand-table-heritage {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  .brand-table-art {
+    max-width: 370px;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-table-title {
+    font-size: 2.55rem;
+    letter-spacing: -0.035em;
+  }
+
+  .brand-table-art {
+    max-width: 330px;
+  }
+}
+
+/* The longer wordmark needs less type size and breathing room on small headers. */
+@media (max-width: 1000px) {
+  .nav-link {
+    padding-inline: 11px;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-name {
+    font-size: clamp(0.85rem, 4.15vw, 1.3rem);
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 376px) {
+  .kitchen-count-unit {
+    display: none;
   }
 }
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Wokwise daily social scheduler.
+ * You & Me Kitchen daily social scheduler.
  *
  * One run claims the next unscheduled episode in the season, renders it when
  * needed, then schedules it one day ahead in TikTok Studio and X using the

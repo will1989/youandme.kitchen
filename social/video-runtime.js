@@ -1,4 +1,4 @@
-/* Deterministic frame renderer for Wokwise social films. Runs inside Chromium. */
+/* Deterministic frame renderer for You & Me Kitchen social films. Runs inside Chromium. */
 (function () {
   const TL = window.__WOKWISE_TL__;
 

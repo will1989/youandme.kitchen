@@ -196,7 +196,7 @@ export function HeritagePage() {
               </p>
               <p className="care-principles-note">
                 <SparkIcon size={15} /> None of the recipes here has been endorsed by a medical
-                body or by UNESCO. Wokwise is an independent learning project.
+                body or by UNESCO. You &amp; Me Kitchen is an independent learning project.
               </p>
             </div>
             <ol className="care-principle-list">
@@ -227,7 +227,7 @@ export function HeritagePage() {
               <p className="section-lead">
                 Primary sources for ingredient status and food safety, plus the heritage listing
                 that inspired this collection. They inform the context; they do not endorse
-                Wokwise or confirm medical benefits.
+                You &amp; Me Kitchen or confirm medical benefits.
               </p>
             </div>
           </div>

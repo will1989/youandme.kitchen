@@ -1,12 +1,12 @@
 name: Site problem
-description: Report something broken, confusing, or not working on Wokwise.
+description: Report something broken, confusing, or not working on You & Me Kitchen.
 title: "[Site] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for helping make Wokwise clearer. You do not need to be technical to report a problem.
+        Thank you for helping make You & Me Kitchen clearer. You do not need to be technical to report a problem.
         **Please do not include passwords, payment details, or private medical information.**
   - type: input
     id: page

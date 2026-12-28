@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Windows Task Scheduler entry point for the Wokwise daily social scheduler.
+ * Windows Task Scheduler entry point for the You & Me Kitchen daily social scheduler.
  *
  * It runs the unchanged daily.mjs as a child, keeps its normal output and exit code,
  * and emails zfw1989@gmail.com only when the run fails. Exit code 2 is daily.mjs's

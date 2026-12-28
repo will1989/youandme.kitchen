@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Wokwise social film renderer.
+ * You & Me Kitchen social film renderer.
  *
  *   node scripts/social/render-video.mjs social/episodes/001-tomato-egg.json
  *   node scripts/social/render-video.mjs social/episodes/001-tomato-egg.json --stills
@@ -293,7 +293,7 @@ function renderScene(scene, totalScenes, episode) {
     <div class="arc arc-a" data-drift="20" data-drift-speed="0.2" data-phase="0.4"></div>
     <div class="arc arc-b" data-drift="13" data-drift-speed="0.16" data-phase="${formatNumber(1.3 + scene.index)}"></div>
     <header class="topbar">
-      <div class="brand">${BRAND_SVG}<div><div class="brand-name">Wokwise</div><div class="brand-tag">CHINESE COOKING, MADE CLEAR</div></div></div>
+      <div class="brand">${BRAND_SVG}<div><div class="brand-name">You &amp; Me Kitchen</div><div class="brand-tag">CHINESE COOKING, MADE CLEAR</div></div></div>
       <div class="scene-index">${serial} / ${total}</div>
     </header>
     <div class="story">

@@ -1,6 +1,6 @@
-# AGENTS.md — Wokwise working rules
+# AGENTS.md — You & Me Kitchen working rules
 
-Wokwise is an English-first, local-first introduction to Chinese home cooking at <https://youandme.pub/>. It was originally scaffolded from a7S Builder; the Wokwise rules below replace the generic template guidance.
+You & Me Kitchen is an English-first, local-first introduction to Chinese home cooking at <https://youandme.pub/>. It was originally scaffolded from a7S Builder; the rules below replace the generic template guidance.
 
 ## Feedback-Driven UI Craft Workflow (mandatory)
 
@@ -15,6 +15,7 @@ When the user reports **界面卡顿**, **操作手感怪**, **页面选项太�
 ## Product boundaries
 
 - **Speak Chinese with the user; keep the product in English.** The site, lesson copy, recipes, metadata and labels are English-first. `README.zh-CN.md` is a secondary project document, not a UI locale.
+- **Brand:** public-facing copy and metadata use **You & Me Kitchen**, never the old Wokwise name. The subtitle is **Chinese cooking, made clear**; the standalone slogan is **You and Me, One Table, One World.**; the footer heritage line is **Chinese Cuisine · Intangible Cultural Heritage** beside the independent UNESCO disclaimer. Source constants live in `src/school/brand.ts`. Keep internal identifiers stable (the `wokwise:v1` storage key, `WOKWISE_*` build env vars, the Vercel project, the Windows task and `%LOCALAPPDATA%\Wokwise\mail-alert.json`).
 - **Local-first.** There is no account, payment, ads, profile or external product API. Learning progress lives only in browser `localStorage` under `wokwise:v1`; do not add server accounts or send learning data anywhere.
 - **Analytics is page-view-only.** `<Analytics />` in `src/routes/__root.tsx` enables Vercel Web Analytics on production: cookieless aggregate page views with no custom events, no cross-site profile and no UTM report on the Hobby plan. Never call a page view a lesson completion or claim source attribution. Local development uses the SDK debug mode and sends nothing. Do not add analytics or tracking without asking.
 - **Food as care is cultural, not medical.** The eight Heritage stories are explicitly separate from the 20-dish cookbook. Treat qi, spleen/stomach and warm/cool language as traditional lenses. Do not make treatment, cure or prevention claims; preserve safety notes and source context.
@@ -51,7 +52,7 @@ pnpm run generate:discovery # rebuild public/robots.txt + public/sitemap.xml
 - CI (`.github/workflows/ci.yml`) runs lint, typecheck, `test:app`, `test:social`, both static builds and `test:e2e` (Playwright Chromium via `PLAYWRIGHT_CHANNEL=chromium`). The Pages deploy workflow builds the mirror. Keep CI green.
 - For a narrow change, re-run the relevant unit test and lint; for UI, metadata, routing or discovery changes also run the e2e suite and build. The full `pnpm test` runs build → typecheck → unit → social → e2e.
 - `pnpm run typecheck` may rewrite `src/routeTree.gen.ts` formatting; restore unrelated churn with `git checkout -- src/routeTree.gen.ts`. Never leave dirty generated files in a commit without a real route change.
-- Tests must exercise real code paths, not merely assert a constant matches itself. Add a focused regression when fixing a defect. Existing checks guard 41 unique titles/descriptions, canonical/og:url for every known page, unknown-id metadata, discovery files, and analytics loading.
+- Tests must exercise real code paths, not merely assert a constant matches itself. Add a focused regression when fixing a defect. Existing checks guard 41 unique titles/descriptions, canonical/og:url for every known page, unknown-id metadata, discovery files, analytics loading, and the rebranded wordmark, slogan, heritage footer and share image.
 
 ## Daily social scheduling — handle with care
 
@@ -69,4 +70,4 @@ pnpm run generate:discovery # rebuild public/robots.txt + public/sitemap.xml
 - Read `HANDOFF.md` at the start of a new session: it records live state, deployed links, decisions, accident history and scheduled followups. Read `README.md` for product structure. Do not overwrite history: append date-stamped facts and update only stale current-state references.
 - Preserve user work and unrelated changes. Do not use destructive git operations, force push, or reset. Commit coherent changes with a clear conventional message; pushing `main` triggers Vercel production, the Pages workflow and CI.
 - Verify claims against observed output, not memory. Report unknowns honestly (for example, scheduled ≠ actually posted; search submission ≠ indexed).
-- Keep the software-craft glossary skill files intact. Before changing them, read their local Wokwise overlay/playbook; pulling upstream again would overwrite its Chinese description and project overlay.
+- Keep the software-craft glossary skill files intact. Before changing them, read their local You & Me Kitchen overlay/playbook; pulling upstream again would overwrite its Chinese description and project overlay.

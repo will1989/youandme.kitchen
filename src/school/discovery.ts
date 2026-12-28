@@ -3,7 +3,7 @@ import { LESSONS, RECIPES } from './data.ts'
 import { HERITAGE_RECIPES } from './heritage.ts'
 import { SITE_ORIGIN } from './share.ts'
 
-/** Canonical, trailing-slash URLs for every indexable Wokwise page. */
+/** Canonical, trailing-slash URLs for every indexable You & Me Kitchen page. */
 export const SITE_PATHS = [
   '/',
   '/learn/',

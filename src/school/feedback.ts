@@ -1,3 +1,5 @@
+import { BRAND_NAME } from './brand'
+
 export const FEEDBACK_EMAIL = 'zfw1989@gmail.com'
 export const GITHUB_REPO_URL = 'https://github.com/will1989/youandme.kitchen'
 export const GITHUB_ISSUES_URL = `${GITHUB_REPO_URL}/issues`
@@ -27,7 +29,7 @@ export function recipeIssueUrl(recipeName: string): string {
  */
 export function emailFeedbackUrl(options: { recipeName?: string; path?: string } = {}): string {
   const { recipeName, path } = options
-  const subject = recipeName ? `Wokwise recipe note: ${recipeName}` : 'Wokwise feedback'
+  const subject = recipeName ? `${BRAND_NAME} recipe note: ${recipeName}` : `${BRAND_NAME} feedback`
   const context = [
     recipeName ? `Recipe: ${recipeName}` : '',
     path ? `Page: https://youandme.pub${path}` : '',
@@ -40,7 +42,7 @@ export function emailFeedbackUrl(options: { recipeName?: string; path?: string }
     '',
     '---',
     ...context,
-    'Sent from Wokwise',
+    `Sent from ${BRAND_NAME}`,
   ].join('\r\n')
   return `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }

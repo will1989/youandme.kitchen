@@ -6,6 +6,7 @@ import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CheckIcon, ClockIcon, 
 import { toggleSavedRecipe, useProgress } from './store'
 import type { Recipe } from './types'
 import { LEVEL_LABELS } from './recipes'
+import { BRAND_HERITAGE, BRAND_NAME, BRAND_SUBTITLE } from './brand'
 
 const NAV_ITEMS = [
   { to: '/learn', label: 'Learn', match: '/learn' },
@@ -16,13 +17,13 @@ const NAV_ITEMS = [
 
 export function Brand() {
   return (
-    <Link to="/" className="brand" aria-label="Wokwise — home">
+    <Link to="/" className="brand" aria-label={`${BRAND_NAME} — home`}>
       <span className="brand-seal" aria-hidden="true">
         <WokMark size={27} />
       </span>
       <span className="brand-words">
-        <span className="brand-name">Wokwise</span>
-        <span className="brand-sub">Chinese cooking, made clear</span>
+        <span className="brand-name">{BRAND_NAME}</span>
+        <span className="brand-sub">{BRAND_SUBTITLE}</span>
       </span>
     </Link>
   )
@@ -185,6 +186,7 @@ export function SiteFooter() {
             A calm, practical introduction to Chinese home cooking. Learn the why, practise the moves,
             and make the dishes your own.
           </p>
+          <p className="footer-heritage">{BRAND_HERITAGE}</p>
         </div>
         <div className="footer-col">
           <h2 className="footer-heading">Explore</h2>
@@ -199,7 +201,7 @@ export function SiteFooter() {
           <h2 className="footer-heading">A note on heritage</h2>
           <p>
             Chinese cuisine was inscribed on UNESCO&apos;s Representative List in December 2026.
-            Wokwise is an independent project, not affiliated with or endorsed by UNESCO.
+            You &amp; Me Kitchen is an independent project, not affiliated with or endorsed by UNESCO.
           </p>
           <a href="https://ich.unesco.org/en/RL/chinese-cuisine-knowledge-and-practices-of-the-chinese-people-regarding-the-preparation-and-enjoyment-of-food-02444" target="_blank" rel="noreferrer">
             Read the UNESCO entry <ArrowUpRightIcon size={14} />
@@ -209,7 +211,7 @@ export function SiteFooter() {
       <div className="wrap footer-base">
         <p>
           No account. No ads. No cookies. Your progress stays in this browser. We use cookieless,
-          aggregate page views to improve Wokwise.
+          aggregate page views to improve You &amp; Me Kitchen.
         </p>
         <p className="footer-credit">
           An independent learning project · Built on the a7S Builder open source kit

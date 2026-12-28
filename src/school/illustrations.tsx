@@ -72,3 +72,97 @@ export function WokIllustration() {
     </svg>
   )
 }
+
+export function TableGlobeIllustration() {
+  return (
+    <svg
+      className="table-globe-illo"
+      viewBox="0 0 560 480"
+      role="img"
+      aria-labelledby="table-globe-title table-globe-desc"
+    >
+      <title id="table-globe-title">A globe above a round table laid for a shared meal</title>
+      <desc id="table-globe-desc">
+        A globe with a dotted orbit sits above a round table with a steaming bowl, a shared platter and
+        chopsticks.
+      </desc>
+      <circle className="tgl-halo" cx="280" cy="174" r="132" />
+      <circle className="tgl-orbit" cx="280" cy="174" r="159" />
+      <circle className="tgl-spark" cx="91" cy="92" r="4" />
+      <circle className="tgl-spark" cx="488" cy="126" r="5" />
+      <circle className="tgl-spark tgl-spark--small" cx="467" cy="298" r="3" />
+
+      <g className="tgl-globe">
+        <circle className="tgl-globe-base" cx="280" cy="172" r="98" />
+        <g clipPath="url(#tgl-globe-mask)">
+          <ellipse className="tgl-globe-line" cx="280" cy="172" rx="73" ry="98" />
+          <ellipse className="tgl-globe-line" cx="280" cy="172" rx="42" ry="98" />
+          <path className="tgl-globe-line" d="M182 172H378" />
+          <path className="tgl-globe-line" d="M192 132Q280 153 368 132" />
+          <path className="tgl-globe-line" d="M192 212Q280 191 368 212" />
+          <path
+            className="tgl-land"
+            d="M274 92c15-9 36-7 51 5 8 7 15 10 25 13 9 3 14 11 10 18-4 8-14 9-20 16-5 7-4 17-13 21-11 4-21-5-28-11-7-7-18-6-23-17-5-10 1-19-3-29-1-7-4-12 1-16Z"
+          />
+          <path
+            className="tgl-land tgl-land--jade"
+            d="M226 175c8-2 16 4 18 11 2 8-3 14-8 20-6 6-8 16-16 19-8 2-16-4-18-12-2-10 6-17 10-25 3-7 6-11 14-13Z"
+          />
+          <circle className="tgl-land" cx="350" cy="229" r="12" />
+          <circle className="tgl-land tgl-land--jade" cx="348" cy="110" r="5" />
+        </g>
+        <circle className="tgl-globe-outline" cx="280" cy="172" r="98" />
+        <circle className="tgl-pin" cx="347" cy="147" r="5" />
+        <circle className="tgl-pin-ring" cx="347" cy="147" r="13" />
+        <clipPath id="tgl-globe-mask">
+          <circle cx="280" cy="172" r="98" />
+        </clipPath>
+      </g>
+
+      <ellipse className="tgl-table-shadow" cx="280" cy="452" rx="164" ry="16" />
+      <ellipse className="tgl-table-foot" cx="280" cy="446" rx="92" ry="17" />
+      <path className="tgl-table-pedestal" d="M259 386 254 438Q280 450 306 438L301 386Z" />
+      <path
+        className="tgl-table-edge"
+        d="M55 367C55 398 156 423 280 423S505 398 505 367V384C505 415 404 440 280 440S55 415 55 384Z"
+      />
+      <ellipse className="tgl-table-top" cx="280" cy="367" rx="225" ry="56" />
+      <ellipse className="tgl-table-inlay" cx="280" cy="367" rx="201" ry="46" />
+
+      <g className="tgl-steam">
+        <path d="M137 310c-8-12 8-18 1-31" />
+        <path d="M156 302c-8-13 8-21 1-36" />
+        <path d="M175 310c-8-12 8-18 1-31" />
+      </g>
+      <g className="tgl-bowl-group">
+        <path className="tgl-bowl-body" d="M107 339h91c-2 26-19 40-46 40s-43-14-45-40Z" />
+        <ellipse className="tgl-bowl-rim" cx="152.5" cy="339" rx="45.5" ry="14" />
+        <ellipse className="tgl-bowl-broth" cx="152.5" cy="339" rx="36" ry="9" />
+        <path className="tgl-bowl-shine" d="M126 355c3 8 9 13 17 17" />
+        <circle className="tgl-bowl-dot" cx="140" cy="339" r="2" />
+        <circle className="tgl-bowl-dot" cx="161" cy="342" r="1.5" />
+        <circle className="tgl-bowl-dot" cx="167" cy="337" r="1.5" />
+      </g>
+      <g className="tgl-bowl-group tgl-bowl-group--jade">
+        <path className="tgl-bowl-body" d="M370 348h73c-2 19-15 30-36.5 30S372 367 370 348Z" />
+        <ellipse className="tgl-bowl-rim" cx="406.5" cy="348" rx="36.5" ry="11" />
+        <ellipse className="tgl-bowl-broth" cx="406.5" cy="348" rx="28" ry="7" />
+        <path className="tgl-bowl-shine" d="M385 361c3 6 7 9 13 12" />
+      </g>
+
+      <g className="tgl-platter-group">
+        <ellipse className="tgl-platter" cx="282" cy="382" rx="70" ry="21" />
+        <ellipse className="tgl-platter-inner" cx="282" cy="381" rx="55" ry="15" />
+        <path className="tgl-dumpling" d="M242 381c4-14 19-20 33-12 5 3 8 7 9 12-13 5-29 5-42 0Z" />
+        <path className="tgl-dumpling" d="M273 378c5-13 20-18 33-10 5 3 7 6 8 10-12 5-28 5-41 0Z" />
+        <path className="tgl-dumpling" d="M298 384c3-11 17-16 29-9 4 2 7 5 8 9-10 4-25 4-37 0Z" />
+        <path className="tgl-dumpling-line" d="M250 375l4 7M258 373l4 7M266 373l3 7" />
+      </g>
+
+      <g className="tgl-chopsticks">
+        <path d="M374 414 488 374" />
+        <path d="M378 421 492 381" />
+      </g>
+    </svg>
+  )
+}

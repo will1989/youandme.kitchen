@@ -1,5 +1,5 @@
 name: Content idea
-description: Suggest a lesson, technique, recipe, or story for Wokwise.
+description: Suggest a lesson, technique, recipe, or story for You & Me Kitchen.
 title: "[Idea] "
 labels: ["enhancement"]
 body:
@@ -30,7 +30,7 @@ body:
     id: why
     attributes:
       label: Why would this help?
-      description: What were you trying to cook or understand when you wished Wokwise covered it?
+      description: What were you trying to cook or understand when you wished You & Me Kitchen covered it?
   - type: textarea
     id: sources
     attributes:

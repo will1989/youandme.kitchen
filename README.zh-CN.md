@@ -1,14 +1,16 @@
-# Wokwise（中文说明）
+# You & Me Kitchen（中文说明）
 
-**Chinese cooking, finally made clear.** — 教海外初学者真正理解中餐家常做法，而不只是把菜谱翻译成英文。
+**You and Me, One Table, One World.**
 
-Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：先用 6 节短课讲清备料、火候、爆香、酱油、翻炒节奏和味道平衡，再用 20 道家常菜、11 项技法和 15 个食材词条，把“为什么这样做”变成能上手的一餐。另有 **Food as care · The Heritage Kitchen** 文化小专题：8 道日常食养故事，讲食物的来历、做法与餐桌上的人情，不包装成疗法。无账号、无广告；学习进度只存在当前浏览器。生产站只使用无 Cookie 的聚合页面浏览统计（Vercel Web Analytics）来改进 Wokwise。
+You & Me Kitchen 是一个开放的线上厨房，面向世界各地好奇的烹饪者：根植于中国饮食的活态文化遗产，用清楚的技法、诚实的菜谱和一张欢迎每个人的餐桌，带大家学习地道的中餐家常做法。词标下的副标题是 **Chinese cooking, made clear**，首页主标题是 **Chinese cooking, finally made clear.**；这是一门英文优先、local-first 的中餐互动入门课，先用 6 节短课讲清备料、火候、爆香、酱油、翻炒节奏和味道平衡，再用 20 道家常菜、11 项技法和 15 个食材词条，把“为什么这样做”变成能上手的一餐。菜谱保留中文菜名与拼音，教学内容为英文。
+
+另有 **Food as care · The Heritage Kitchen** 文化小专题：8 道日常食养故事，讲食物的来历、做法与餐桌上的人情，不包装成疗法。无账号、无广告；学习进度只存在当前浏览器。生产站只使用无 Cookie 的聚合页面浏览统计（Vercel Web Analytics）来改进 You & Me Kitchen。
 
 完整英文文档见主 [README.md](README.md)。
 
 **线上地址（Vercel）：** <https://youandme.pub/>（备用 <https://wokwise-will1989.vercel.app/>）· **GitHub Pages 镜像：** <https://will1989.github.io/youandme.kitchen/>
 
-![Wokwise 首页](docs/screenshots/home.png)
+![You & Me Kitchen 首页](docs/screenshots/home.png)
 
 | Food as care | 文化故事与安全提示 |
 | --- | --- |
@@ -47,7 +49,7 @@ Wokwise 是一个独立、local-first、英文优先的中餐互动入门课：�
 2026 年 12 月，UNESCO 将 “Chinese cuisine: knowledge and practices of the Chinese people regarding the preparation and enjoyment of food” 列入《人类非物质文化遗产代表作名录》。
 
 - 官方条目：<https://ich.unesco.org/en/RL/chinese-cuisine-knowledge-and-practices-of-the-chinese-people-regarding-the-preparation-and-enjoyment-of-food-02444>
-- **Wokwise 是独立学习项目，与 UNESCO 无关联，也未获其认可或背书。** 页面中提及该名录仅作文化背景，并链接官方来源。
+- **You & Me Kitchen 是独立学习项目，与 UNESCO 无关联，也未获其认可或背书。** 页面中提及该名录仅作文化背景，并链接官方来源；页脚的 **Chinese Cuisine · Intangible Cultural Heritage** 同样是文化背景说明，不表示 UNESCO 背书。
 
 ### Food as care：文化遗产，不是处方
 
@@ -55,7 +57,7 @@ Food as care 讲的是日常饮食传统，不是医疗方案。页面中的气�
 
 - 烹饪前先读每道食谱的安全提示；只用食用级食材和日常厨房用量，本专题不是草药处方。
 - 孕期、哺乳期、正在服药或有慢性疾病者，规律食用前先咨询合格临床医生。不要给婴儿草药补品或“补汤”；1 岁以下婴儿不要食用蜂蜜。
-- 国家卫健委 2002 年既是食品又是药品的物品名单及 2024 年公告、香港食物安全中心的婴儿肉毒中毒提示，以及 UNESCO 条目都作为来源与背景列在页面中；这些机构均未为 Wokwise 背书。
+- 国家卫健委 2002 年既是食品又是药品的物品名单及 2024 年公告、香港食物安全中心的婴儿肉毒中毒提示，以及 UNESCO 条目都作为来源与背景列在页面中；这些机构均未为 You & Me Kitchen 背书。
 
 ## 产品方向
 
@@ -105,7 +107,7 @@ pnpm run build:pages  # GitHub Pages 静态预渲染 → dist-pages/client/
 
 ### 每日短视频自动化（本地）
 
-短视频季在 [`social/episodes/`](social/episodes/) 与 [`social/queue.json`](social/queue.json)：16 条英文竖屏（1080×1920、30fps）做菜短片，英文大字幕直接烧进视频，配 Windows 本地 SAPI 英文配音，复用 Wokwise 自制插画与配色，结尾引导 <https://youandme.pub>。这套是本地自动化工具，不属于线上网页应用，不会部署到 Vercel 或 Pages。
+短视频季在 [`social/episodes/`](social/episodes/) 与 [`social/queue.json`](social/queue.json)：16 条英文竖屏（1080×1920、30fps）做菜短片，英文大字幕直接烧进视频，配 Windows 本地 SAPI 英文配音，复用 You & Me Kitchen 自制插画与配色，结尾引导 <https://youandme.pub>。这套是本地自动化工具，不属于线上网页应用，不会部署到 Vercel 或 Pages。
 
 ```sh
 node scripts/social/render-video.mjs social/episodes/003-garlic-broccoli.json
@@ -119,7 +121,7 @@ node scripts/social/daily.mjs --today=2026-12-16 --plan
 - 发布不调用平台发帖 API，也不在仓库保存任何密码/Cookie/API key：通过本机已登录账号的 Edge + `huashu-chrome` 扩展，在 **TikTok Studio** 和 **X** 原生排期界面操作。当前 TikTok Studio 需要美国 VPN，并需安装 `huashu-chrome` 扩展；适配代码见 [`scripts/social/`](scripts/social/)。
 - 每天跑一次：领取下一集未排期（或只排了一半）的短片。从 2026-12-18 起预约到北京时间 **08:00（TikTok）/04:00（X）**；第 1–4 集保留已经排好的 10:10/10:15 不改。冬季这两档是美国前一日的 19:00 ET / 16:00 PT（TikTok）和 15:00 ET / 12:00 PT（X）；美国夏令时后，同样北京时间在美国当地会晚 1 小时。`scheduledFor` 始终是北京时间日期。挑选依据和来源见 [`HANDOFF.md`](HANDOFF.md) §5.4。每成功一个平台就立即落盘状态；重试会跳过已预约平台，不会重复发。失败写入 `social/logs/YYYY-MM-DD.log`，可安全重跑。平台界面变化时可能需要更新选择器；第 16 集排完后需补充新内容。
 - 本机已注册 Windows 任务计划程序任务 **Wokwise Daily Social Scheduler**：每天本地时间 **10:30**（中国标准时间）、仅在用户 `wzf` 登录会话中运行 `node scripts/social/daily-with-alert.mjs`。需要电脑开机联网、Edge 两个账号保持登录、VPN 保持在美国。已排期到哪一集、哪一天以 [`social/state.json`](social/state.json) 为准（当前快照见 [HANDOFF.md](HANDOFF.md) §5.2）；后续每天会往后预约下一集。10:30 只是预约作业的运行时间，不是发帖时间。真正发布由平台自己的定时器完成，不依赖本机定时任务在那一刻开机。
-- **失败邮件告警（2026-12-24 已在本机配置并测试）**：从 2026-12-24 起，Windows 任务实际运行 `scripts/social/daily-with-alert.mjs`，它把 `daily.mjs` 原样作为子进程运行；只有真实失败（非零退出、超时或启动崩溃）才会向配置的收件人（默认 `zfw1989@gmail.com`）尝试发 Gmail SMTP 邮件，成功与队列用尽（exit 2）不发。Gmail 应用专用密码只存在仓库外的 `%LOCALAPPDATA%\Wokwise\mail-alert.json`，用 Windows DPAPI 按当前用户加密，绝不入仓库或聊天。本机已于 15:25 完成配置，15:26 的测试邮件被 Gmail 接受。2026-12-25 首次真实失败触发了发送尝试，但 Gmail SMTP 连接超时（`Connection timeout`），该次邮件未送达。如需重配，在你自己的终端运行 `pnpm run social:setup-alert`（隐藏输入；需开启两步验证后创建 16 位 Google 应用专用密码），再运行 `pnpm run social:test-alert` 发一封测试邮件。10:45 的 DSH 复查仍是兜底。发信本身失败时保留原退出码，并把本次尝试写进当日日志。详见 [HANDOFF.md](HANDOFF.md) §5.10。
+- **失败邮件告警（2026-12-24 已在本机配置并测试）**：从 2026-12-24 起，Windows 任务实际运行 `scripts/social/daily-with-alert.mjs`，它把 `daily.mjs` 原样作为子进程运行；只有真实失败（非零退出、超时或启动崩溃）才会向配置的收件人（默认 `zfw1989@gmail.com`）尝试发 Gmail SMTP 邮件，成功与队列用尽（exit 2）不发。Gmail 应用专用密码只存在仓库外的 `%LOCALAPPDATA%\You & Me Kitchen\mail-alert.json`，用 Windows DPAPI 按当前用户加密，绝不入仓库或聊天。本机已于 15:25 完成配置，15:26 的测试邮件被 Gmail 接受。2026-12-25 首次真实失败触发了发送尝试，但 Gmail SMTP 连接超时（`Connection timeout`），该次邮件未送达。如需重配，在你自己的终端运行 `pnpm run social:setup-alert`（隐藏输入；需开启两步验证后创建 16 位 Google 应用专用密码），再运行 `pnpm run social:test-alert` 发一封测试邮件。10:45 的 DSH 复查仍是兜底。发信本身失败时保留原退出码，并把本次尝试写进当日日志。详见 [HANDOFF.md](HANDOFF.md) §5.10。
 
 ```sh
 pnpm run lint         # Biome

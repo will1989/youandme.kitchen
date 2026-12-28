@@ -50,22 +50,30 @@ describe('Page metadata', () => {
     const details = pages.filter((page) => /^\/(cook|learn|heritage)\/.+\/$/.test(page.path))
     assert.equal(details.length, 34)
     assert.equal(new Set(details.map((page) => titleOf(page.head))).size, details.length)
+    for (const page of pages) {
+      const siteName = page.head.meta.find((entry) => 'property' in entry && entry.property === 'og:site_name')
+      assert.ok(siteName && 'content' in siteName)
+      assert.equal(siteName.content, 'You & Me Kitchen')
+      const shareImage = page.head.meta.find((entry) => 'property' in entry && entry.property === 'og:image')
+      assert.ok(shareImage && 'content' in shareImage)
+      assert.equal(shareImage.content, 'https://youandme.pub/og/you-and-me-kitchen-og.png')
+    }
   })
 
   it('gives every recipe, lesson, and heritage story metadata from its own record', () => {
     for (const recipe of RECIPES) {
       const head = recipeHead(recipe.id)
-      assert.equal(titleOf(head), `${recipe.name} Recipe · Wokwise`)
+      assert.equal(titleOf(head), `${recipe.name} Recipe · You & Me Kitchen`)
       assert.equal(descriptionOf(head), recipe.description)
     }
     for (const lesson of LESSONS) {
       const head = lessonHead(lesson.id)
-      assert.equal(titleOf(head), `Lesson ${lesson.order}: ${lesson.title} · Wokwise`)
+      assert.equal(titleOf(head), `Lesson ${lesson.order}: ${lesson.title} · You & Me Kitchen`)
       assert.equal(descriptionOf(head), `${lesson.kicker}. ${lesson.bigIdea}`)
     }
     for (const recipe of HERITAGE_RECIPES) {
       const head = heritageHead(recipe.id)
-      assert.equal(titleOf(head), `${recipe.name} · Food as care · Wokwise`)
+      assert.equal(titleOf(head), `${recipe.name} · Food as care · You & Me Kitchen`)
       assert.equal(descriptionOf(head), recipe.description)
     }
   })

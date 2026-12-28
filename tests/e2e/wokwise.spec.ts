@@ -68,26 +68,34 @@ async function clickAtCenter(page: Page, locator: Locator) {
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
 }
 
-test('home page introduces Wokwise and links into the first lesson', async ({ page }) => {
+test('home page introduces You & Me Kitchen and links into the first lesson', async ({ page }) => {
   await openApp(page, '/')
-  await expect(page).toHaveTitle('Wokwise — Chinese cooking, finally made clear.')
+  await expect(page).toHaveTitle('You & Me Kitchen — Chinese cooking, finally made clear.')
   await expect(page.locator('h1')).toContainText('Chinese cooking,')
   await expect(page.locator('h1')).toContainText('finally made clear.')
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /20 everyday dishes/)
-  await expect(page.locator('.hero-lead')).toContainText('cook 20 dishes')
+  await expect(page.locator('.site-header .brand-name')).toHaveText('You & Me Kitchen')
+  await expect(page.locator('.site-header .brand-sub')).toHaveText('Chinese cooking, made clear')
+  await expect(page.locator('.hero-lead')).toHaveText(
+    'You & Me Kitchen is a public kitchen for learning authentic Chinese home cooking. Clear techniques, honest recipes, and a seat at the table for every curious cook.',
+  )
+  await expect(page.locator('.brand-table-title')).toHaveText('You and Me, One Table, One World.')
+  await expect(page.locator('.brand-table-lead')).toContainText('Rooted in the living heritage of Chinese cuisine')
+  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'You & Me Kitchen')
+  await expect(page.locator('.site-footer .footer-heritage')).toHaveText('Chinese Cuisine · Intangible Cultural Heritage')
   await expect(page.locator('.kitchen-count')).toHaveText('0/6')
   await expect(page.locator('.kitchen-count-unit')).toHaveText('lessons')
   await expect(page.locator('.kitchen-count-unit')).toBeVisible()
   await expect(page.locator('.stat-number')).toHaveText(['06', '20', '11', '00'])
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    'https://youandme.pub/og/wokwise-og.png',
+    'https://youandme.pub/og/you-and-me-kitchen-og.png',
   )
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://youandme.pub/')
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image')
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
     'content',
-    'https://youandme.pub/og/wokwise-og.png',
+    'https://youandme.pub/og/you-and-me-kitchen-og.png',
   )
   await expect(page.getByRole('link', { name: /Start Lesson 01/ }).first()).toHaveAttribute('href', '/learn/setup')
   await expect(page.locator('.heritage-band')).toContainText('December 2026')
@@ -135,7 +143,7 @@ test('cookieless analytics is mounted and crawlers get robots.txt and the full s
 
 test('feedback page offers guided GitHub issues and a no-account email route', async ({ page }) => {
   await openApp(page, '/feedback')
-  await expect(page).toHaveTitle('Feedback & issues · Wokwise')
+  await expect(page).toHaveTitle('Feedback & issues · You & Me Kitchen')
   await expect(page.locator('.feedback-page h1')).toContainText('Tell us what tripped you up.')
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
     'content',
@@ -157,8 +165,8 @@ test('feedback page offers guided GitHub issues and a no-account email route', a
   const emailUrl = new URL(emailHref ?? '')
   expect(emailUrl.protocol).toBe('mailto:')
   expect(emailUrl.pathname).toBe('zfw1989@gmail.com')
-  expect(emailUrl.searchParams.get('subject')).toBe('Wokwise feedback')
-  expect(emailUrl.searchParams.get('body')).toContain('Sent from Wokwise')
+  expect(emailUrl.searchParams.get('subject')).toBe('You & Me Kitchen feedback')
+  expect(emailUrl.searchParams.get('body')).toContain('Sent from You & Me Kitchen')
   await expect(page.locator('.feedback-email-address').getByRole('link')).toHaveAttribute(
     'href',
     'mailto:zfw1989@gmail.com',
@@ -229,7 +237,7 @@ test('a lesson quiz marks the lesson complete only on the right answer and persi
 
 test('the cookbook can search by pinyin, filter, and save a dish', async ({ page }) => {
   await openApp(page, '/cook')
-  await expect(page).toHaveTitle('The cookbook · Wokwise')
+  await expect(page).toHaveTitle('The cookbook · You & Me Kitchen')
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^20 tested everyday Chinese dishes/)
   await expect(page.locator('.cookbook-hero-copy')).toContainText('20 dishes from across the Chinese home table')
   await expect(page.locator('.dish-card')).toHaveCount(20)
@@ -490,7 +498,7 @@ test('malformed local progress falls back to a fresh kitchen without crashing', 
 
 test('the Heritage Kitchen opens eight food stories with safety notes and a checkable mise en place', async ({ page }) => {
   await openApp(page, '/heritage')
-  await expect(page).toHaveTitle('Food as care · The Heritage Kitchen · Wokwise')
+  await expect(page).toHaveTitle('Food as care · The Heritage Kitchen · You & Me Kitchen')
   await expect(page.locator('.heritage-page h1')).toContainText('Food as care.')
   await expect(page.locator('.care-notice')).toContainText('Food, not a prescription.')
   await expect(page.locator('.care-dish-grid .dish-card')).toHaveCount(8)
@@ -530,6 +538,11 @@ test.describe('mobile layout', () => {
   test('the mobile menu navigates and pages do not overflow horizontally', async ({ page }) => {
     await openApp(page, '/')
     expect(await layoutAudit(page)).toEqual({ width: 390, viewport: 390 })
+    await expect(page.locator('.site-header .brand-name')).toHaveText('You & Me Kitchen')
+    await expect(page.locator('.site-header .brand-sub')).toBeHidden()
+    expect(
+      await page.locator('.site-header').evaluate((header) => header.scrollWidth === header.clientWidth),
+    ).toBe(true)
     await expect(page.locator('.kitchen-count-unit')).toBeVisible()
     await expect(page.locator('.kitchen-count-unit')).toHaveText('lessons')
     const toggle = page.locator('.menu-toggle')
@@ -586,9 +599,9 @@ test.describe('dark appearance', () => {
 
 test('cookbook, lesson, and heritage detail pages carry their own canonical and share metadata', async ({ page }) => {
   const cases = [
-    { path: '/cook/tomato-egg', title: 'Tomato & Egg Stir-Fry Recipe · Wokwise' },
-    { path: '/learn/heat', title: "Lesson 2: Read your wok's heat · Wokwise" },
-    { path: '/heritage/yam-lotus-congee', title: 'Chinese Yam & Lotus Seed Congee · Food as care · Wokwise' },
+    { path: '/cook/tomato-egg', title: 'Tomato & Egg Stir-Fry Recipe · You & Me Kitchen' },
+    { path: '/learn/heat', title: "Lesson 2: Read your wok's heat · You & Me Kitchen" },
+    { path: '/heritage/yam-lotus-congee', title: 'Chinese Yam & Lotus Seed Congee · Food as care · You & Me Kitchen' },
   ]
   for (const { path, title } of cases) {
     await openApp(page, path)

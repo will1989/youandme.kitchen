@@ -81,7 +81,7 @@ test('failure email carries date, exit result, incomplete platforms, and the log
     stderr: 'Error: mail includes details only from this run',
     state: MOCK_STATE,
   })
-  assert.equal(email.subject, 'Wokwise daily scheduling FAILED — 2026-12-24')
+  assert.equal(email.subject, 'You & Me Kitchen daily scheduling FAILED — 2026-12-24')
   assert.match(email.text, /Date: 2026-12-24 \(Asia\/Shanghai\)/)
   assert.match(email.text, /exited with code 1/)
   assert.match(email.text, /bad-dish \(episode 12, 2026-12-27\): tiktok=scheduled; x=failed \(x composer was missing\)/)
@@ -106,7 +106,7 @@ test('a timeout is described as a timeout and the state summary is readable on i
   assert.match(summarizeStateForAlert(MOCK_STATE), /x=failed \(x composer was missing\)/)
   assert.match(summarizeStateForAlert(null), /could not read social\/state.json/)
   const testEmail = buildTestEmail(new Date('2026-12-24T03:00:00Z'))
-  assert.match(testEmail.subject, /^Wokwise daily scheduling alert test — 2026-12-24$/)
+  assert.match(testEmail.subject, /^You & Me Kitchen daily scheduling alert test — 2026-12-24$/)
   assert.match(testEmail.text, /No social scheduling action was taken/)
 })
 
@@ -143,7 +143,7 @@ test('a failed daily run emails a sanitized summary and records the sent message
   })
   assert.equal(result, 1)
   assert.equal(delivered.length, 1)
-  assert.match(delivered[0].subject, /^Wokwise daily scheduling FAILED — 2026-12-24$/)
+  assert.match(delivered[0].subject, /^You & Me Kitchen daily scheduling FAILED — 2026-12-24$/)
   assert.match(delivered[0].text, /Cookie: \[redacted\]|Authorization: \[redacted\]/)
   assert.equal(delivered[0].text.includes('should-not-leak'), false)
   assert.match(fs.readFileSync(logFile, 'utf8'), /\[mail-alert\] failure email sent for 2026-12-24 \(messageId: <mock@localhost>\)/)
@@ -243,7 +243,7 @@ test('Windows DPAPI round-trips the app password without writing it to the confi
   assert.equal(capturedMessage.to, 'recipient@example.com')
   assert.equal(capturedMessage.subject, 'Test alert')
   assert.equal(capturedMessage.from.address, 'sender@example.com')
-  assert.equal(capturedMessage.from.name, 'Wokwise daily scheduler')
+  assert.equal(capturedMessage.from.name, 'You & Me Kitchen daily scheduler')
   assert.equal(result.accepted, 1)
   assert.equal(result.messageId, '<fake@localhost>')
   assert.equal(closed, true)

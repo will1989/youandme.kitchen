@@ -47,7 +47,7 @@ export async function scheduleTikTok(browser, { videoPath, caption, date, time, 
   const created = await browser.call('tabs', {
     action: 'new',
     url: 'https://www.tiktok.com/tiktokstudio/upload?lang=en',
-    label: `Wokwise TikTok ${date} ${time}`,
+    label: `You & Me Kitchen TikTok ${date} ${time}`
   });
   const tabId = tabIdFrom(created);
 
@@ -586,7 +586,7 @@ export async function scheduleX(browser, { text, date, time, log = console.log }
   const created = await browser.call('tabs', {
     action: 'new',
     url: 'https://x.com/home',
-    label: `Wokwise X ${date} ${time}`,
+    label: `You & Me Kitchen X ${date} ${time}`
   });
   const tabId = tabIdFrom(created);
   try {

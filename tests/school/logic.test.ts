@@ -42,7 +42,7 @@ import {
   recipeIssueUrl,
 } from '../../src/school/feedback.ts'
 
-describe('Wokwise data integrity', () => {
+describe('You & Me Kitchen data integrity', () => {
   it('ships the promised course and cookbook counts', () => {
     assert.equal(RECIPES.length, 20)
     assert.equal(LESSONS.length, 6)
@@ -392,16 +392,16 @@ describe('Feedback routes', () => {
     const url = new URL(href)
     assert.equal(url.protocol, 'mailto:')
     assert.equal(url.pathname, FEEDBACK_EMAIL)
-    assert.equal(url.searchParams.get('subject'), 'Wokwise recipe note: Tomato & Egg Stir-Fry')
+    assert.equal(url.searchParams.get('subject'), 'You & Me Kitchen recipe note: Tomato & Egg Stir-Fry')
     const body = url.searchParams.get('body') ?? ''
     assert.match(body, /Hi Will,/)
     assert.match(body, /Recipe: Tomato & Egg Stir-Fry/)
     assert.match(body, /Page: https:\/\/youandme\.pub\/cook\/tomato-egg\//)
-    assert.match(body, /Sent from Wokwise/)
+    assert.match(body, /Sent from You & Me Kitchen/)
     assert.doesNotMatch(body, /undefined|null/)
 
     const generic = new URL(emailFeedbackUrl())
-    assert.equal(generic.searchParams.get('subject'), 'Wokwise feedback')
+    assert.equal(generic.searchParams.get('subject'), 'You & Me Kitchen feedback')
     assert.doesNotMatch(generic.searchParams.get('body') ?? '', /Recipe:|Page:/)
   })
 })
