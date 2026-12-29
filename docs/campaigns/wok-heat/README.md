@@ -1,8 +1,8 @@
 # Wok-heat 获客实验 — You & Me Kitchen
 
-> 2026-12-28 更新 · **已开始发布**。这是 4 周的单焦点实验资料包：先把一个具体问题答好，再把它送到会问这个问题的人面前。
+> 2026-12-29 更新 · **已开始发布**。这是 4 周的单焦点实验资料包：先把一个具体问题答好，再把它送到会问这个问题的人面前。
 >
-> **当前发布状态：** 速查表已由用户在 Pinterest 手动发布（<https://pin.it/4r2D7lPaD>）；第 1 张食谱卡 Tomato & Egg Stir-Fry 已在本机用已登录的 Edge 浏览器实际发布并经看板核验（<https://www.pinterest.com/pin/1149403136196137713/>）。其余 9 张从 **2026-12-29 11:00（Asia/Shanghai）** 起由 Windows 任务 `You and Me Kitchen Daily Pinterest Scheduler` 每天最多发 1 张；机器可读的当前状态以 [`pinterest/state.json`](../../../pinterest/state.json) 为准。
+> **当前发布状态（2/10）：** 速查表已由用户在 Pinterest 手动发布（<https://pin.it/4r2D7lPaD>）；第 1 张食谱卡 Tomato & Egg Stir-Fry 已于 12-28 发布（<https://www.pinterest.com/pin/1149403136196137713/>）；第 2 张 Egg Fried Rice 已于 12-29 11:00 由 Windows 任务首次自动发布，公开页 <https://www.pinterest.com/pin/1149403136196202377/> 与图板已核验。余 8 张从 12-30 起每天 11:00 由任务 `You and Me Kitchen Daily Pinterest Scheduler` 最多发 1 张；机器可读状态以 [`pinterest/state.json`](../../../pinterest/state.json) 为准。
 
 ## 为什么押这一题
 
