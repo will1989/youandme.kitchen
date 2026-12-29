@@ -1,14 +1,14 @@
 # You & Me Kitchen 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-29 12:25（Asia/Shanghai）
+> 最近更新：2026-12-29 12:26（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
 
 - **产品**：You & Me Kitchen — 面向外国人的英文优先、本地优先中餐互动课。副标题：**Chinese cooking, made clear**；slogan：**You and Me, One Table, One World.**（首页 H1 保留 Chinese cooking, finally made clear.）。原 Wokwise 只保留为内部技术标识。
 - **工作区**：`E:\Font-End-Projects\Github-Projects\will.iam`（Windows）
-- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（2026-12-28 品牌切换提交 `7fe0db0`、火候获客试点提交 `8519b8b`、Pinterest 每日自动化提交 `1491bf6`，验收见 §5.14 / §5.16 / §5.17；2026-12-24 评审修复见 §5.9，失败邮件告警见 §5.10，每日运行账本见 §5.2 / §5.8）。
+- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（2026-12-28 品牌切换提交 `7fe0db0`、火候获客试点提交 `8519b8b`、Pinterest 每日自动化提交 `1491bf6`，验收见 §5.14 / §5.16 / §5.17；2026-12-29 周复盘/首页摘要提交 `5071ce6`，见 §5.20；2026-12-24 评审修复见 §5.9，失败邮件告警见 §5.10，每日运行账本见 §5.2 / §5.8）。
 - **线上**：<https://youandme.pub/>（Vercel，主域）；<https://will1989.github.io/youandme.kitchen/>（GitHub Pages 镜像，带子路径）。
 - **仓库**：<https://github.com/will1989/youandme.kitchen>（public）。`gh` 已登录 `will1989`，有 `repo`、`workflow` 权限。
 - **当前完成的三条线**：
@@ -20,7 +20,7 @@
 - **项目 Skill**：2026-12-16 安装 `.agents/skills/software-craft-glossary/`（上游 <https://github.com/Learnmore-smart/software-craft-glossary>，commit `c2de6c2`，MIT，435 terms）。`AGENTS.md` 已加入固定流程：用户反馈界面卡顿 / 操作手感怪 / 页面选项太复杂 / 局部报错拖垮全站 / 怀疑测试假通过时，先调用 `software-craft-glossary`，按 `references/wokwise-feedback-playbook.md` 路由选 1–3 个术语，直接改代码并验证，再用大白话说明用了什么做法。
 - **下一轮计划**：16 集队列已全部排完，最后一集 ep16 将于 2026-12-31 由平台定时发布（TikTok 08:00 / X 04:00）。只读 `node scripts/social/daily.mjs --plan` 现返回 exit 2 / QUEUE EXHAUSTED；之后 10:30 的任务没有新集可排。若要在 12-31 后续季，需先新增 episode + queue；用户尚未批准新一季，2027-01-01 11:00 的赛季收尾提醒再评估。
 - **2026-12-22 增长基础已落地**：Vercel Web Analytics 已启用并接入 `<Analytics />`；`public/robots.txt` 与 41 条 canonical URL 的 `public/sitemap.xml` 已生成；ep10 起社媒文案带 `utm_source`（ep1–9 已预约的线上文案不改）。上线 commit `3d6bc29`；2026-12-23 的排期稳定性修复也已提交（§5.8）。2026-12-29 首周复盘已完成，见 §5.20；样本不足先继续观察，不启动 CTA 实验。
-- **2026-12-29 首周数据复盘**：Vercel 35 访客 / 54 浏览 / 83% 跳出（含至少 1 个 12/22 自测），GSC 48 展示 / 0 点击，Bing 0；样本小且期间改动多，决定**继续观察，不启动 CTA 实验**。回应 Bing 告警把首页 description 从 221 缩到 141 字符并加回归测试；已设 1/5 12:00 复查门槛，详见 §5.20。
+- **2026-12-29 首周数据复盘**：Vercel 35 访客 / 54 浏览 / 83% 跳出（含至少 1 个 12/22 自测），GSC 48 展示 / 0 点击，Bing 0；样本小且期间改动多，决定**继续观察，不启动 CTA 实验**。回应 Bing 告警把首页 description 从 221 缩到 141 字符并加回归测试（`5071ce6` 已上线）；已设 1/5 12:00 复查门槛，详见 §5.20。
 - **2026-12-24 评审修复已落地**：`src/school/pageMeta.ts` 统一 40 页 title/description/canonical/og:url（详情来自内容记录、unknown id 不给 canonical）；CI 增加 `test:social` 与 `test:e2e`；清掉 a7S 模板死代码并把 `AGENTS.md` 重写为 Wokwise 专属规则；详细数字与验证见 §5.9。没有改社媒账本或既有预约。
 - **2026-12-25 新增第 20 道菜**：Hot Pot Dipping Sauce（火锅蘸料，5 分钟，L1，4 人份，9 种配料，4 步）。在 `src/school/recipes.ts` 追加；只加入 cookbook，不改 16 集社媒 queue 或既有预约。当前站内 20 道菜、41 个 canonical 路由，sitemap 已重生成；详见 §5.11。
 - **2026-12-28 品牌全量切换**：公开名称统一为 **You & Me Kitchen**（副标题 Chinese cooking, made clear；slogan **You and Me, One Table, One World.**；页脚 Chinese Cuisine · Intangible Cultural Heritage）；仍用 https://youandme.pub/，不改域名、路由、canonical 路径或学习进度 key。新增 `src/school/brand.ts` 单一来源、首页公共厨房宣言带和餐桌/地球插画；全部 41 页标题、description、OG/Twitter 元数据、邮件告警、Issue 模板、README 与 32 张文档截图同步。内部 `wokwise:v1` / `WOKWISE_*` / Vercel 项目 / Windows 任务 / 邮件配置路径保留；详见 §5.14。
@@ -380,7 +380,7 @@
 - **替代行动（不是实验）**：Bing 实测首页 description 从 221 字符（41页中最高）收到长度告警；已把 `src/school/pageMeta.ts` 主页 description 改成动态141字符：`Learn authentic Chinese home cooking at You & Me Kitchen: 6 short lessons, 20 everyday dishes and a practical pantry guide. Free, no account.`。未改其他描述/title/canonical，未改 HomePage/CTA。新增回归测试锁 ≤160 字和关键事实；`test:app` 34→**35** (9 suites)。
 - **预注册唯一候选（尚未实施）**：只有 1/5 12:00 复查时，12/29 后完整日≥7 天、主页访客≥25、课程详情 views（`/learn/heat/`+`/learn/setup/`）/主页访客 ≤10/100 才启动。改动仅零进度首页 hero CTA `Start Lesson 01` → 文案 `How hot should a wok be?` + href `/learn/heat/`；保留返回者 Continue Lesson 和次要 cook CTA。目前基线约 7.1 次详情 views/100主页访客（28主页访客；详情共2views，仅粗代理非漏斗）。上线后观察14完整日且主页访客≥100再判断：成功线相对等长基线≥+50%；护栏看全站 Visitors/Bounce 不恶化。回退仅还原这一个 HomePage 条件与对应 e2e。
 - **新增 DSH 复查提醒**：`schedule-3c03b525-86e3-4349-b8ef-0088d21cf3f0`，2027-01-05 12:00 Asia/Shanghai，标题 `Wokwise 1/5 数据复查与预注册 CTA 门槛`，target 本会话；按 §5.20 门槛先复查再决定是否实施候选。没有购买 Pro 或新资源。
-- **验证与发布**：待本轮验证/提交后补记（2026-12-29 12:20 时状态：源码+review已编辑，未验证未提交）。
+- **验证与发布（已完成）**：`pnpm run lint` exit0（既有 11 warnings/5 infos）；`pnpm run typecheck` exit0（生成器 9 行格式 churn 已 revert）；`pnpm run test:app` **35/35**（9 suites），`test:social` 19/19，`test:pinterest` 12/12，`pnpm run test:e2e` **21 passed (1.3m)**；`build:pages`、`build:vercel` 都 exit0（Prerendered 41、Exported 43 HTML；dist 首页 meta description 为新 141 字符句）。`git diff --check` 通过。提交 **`5071ce6` fix: shorten homepage search description**（8 files，+135/-17）已推送 origin/main；CI run `52448069199`、Deploy to GitHub Pages run `52448069216` 均 success。部署后实测 `https://youandme.pub/` 与 `https://will1989.github.io/youandme.kitchen/` 均 200，homepage description=141 新句；两站 /learn/heat/ 仍 200，标题与 quickGuide 内容未动。部署后重试 Bing URL Inspection 页面时多次扩展 32s 超时，**本次未能重测该 description 告警是否消除**；不要据此说 Bing 已收录。本文档验证记录随后另作 docs commit。
 
 ---
 
