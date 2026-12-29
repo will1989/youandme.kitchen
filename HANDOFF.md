@@ -1,7 +1,7 @@
 # You & Me Kitchen 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-29 11:32（Asia/Shanghai）
+> 最近更新：2026-12-29 11:38（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
@@ -363,6 +363,7 @@
 - `pinterest/state.json`：`lastCompletedRunDate` 2026-12-28 → **2026-12-29**，`pending: null`；`recipe-egg-fried-rice` 为 `status: published`、`publishedOn: 2026-12-29`、pinUrl 同上、标题 `Egg Fried Rice: 15-Minute Comfort, One Wok`；加上 12-28 的 `recipe-tomato-egg` 共 **2/10**。`pnpm run pinterest:plan` 只读输出：already completed today (2026-12-29). Next pin: `recipe-scallion-oil-noodles`；PLAN ONLY，无浏览器、无状态更改。
 - 独立复核（只开/关我们自己的临时 tab `1902457228`）：公开 Pin 页快照为上述标题，世界可见；页面上的 3 个站外链接均为 `https://youandme.pub/cook/egg-fried-rice/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=recipe-egg-fried-rice`；公开图板 `Chinese Home Cooking, Made Clear` 显示「公开图板 2 张 Pin 图」，列出 Egg Fried Rice 和 Tomato & Egg Stir-Fry 两张。用户手动速查表不在自动账本、未重发；未改 `social/state.json`，没有手动触发或重试发布。
 - 下一张计划 **2026-12-30 11:00** 自动发布 `recipe-scallion-oil-noodles`（3/10），其后 `hand-torn-cabbage`（12-31）… 到 `potato-beef-stew`（2027-01-06）。本次只验收并记录文档/账本；没有改代码、没有重跑任务。
+- 11:35 CI 抓到一个真实测试缺陷（非数据错误）：`tests/pinterest/automation.test.mjs` 的 gate 测试把会每天前进的 `pinterest/state.json` 当固定种子，首跑后 `b047fb2` 的 CI 52441844284 失败（2 条：还断言日期停在 12-28、仍只有 1 张）。已把 gate 测试固定到内存初始状态 `initialState`；对真实账本只断言稳定不变量（保留已经公开验证的番茄条目、只引用队列中的菜谱、状态/标题/链接/日期字段合法）；这样以后每天正常发布不会把 CI 测红。`pnpm run test:pinterest` 12/12 通过。
 
 ---
 

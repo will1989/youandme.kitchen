@@ -79,25 +79,46 @@ test('queue copy matches the approved posting pack byte-for-byte', () => {
   }
 })
 
-test('the seeded ledger records only the publicly verified tomato pin', () => {
+const verifiedTomato = {
+  status: 'published',
+  publishedOn: '2026-12-28',
+  pinUrl: 'https://www.pinterest.com/pin/1149403136196137713/',
+  title: queue.pins[0].title,
+}
+
+// Gate tests run against a frozen copy of the starting ledger. The checked-in
+// ledger is production state and legitimately advances every day the task
+// succeeds, so asserting or mutating it here would make CI fail tomorrow.
+const initialState = {
+  version: 1,
+  timezone: 'Asia/Shanghai',
+  startDate: '2026-12-29',
+  lastCompletedRunDate: '2026-12-28',
+  pending: null,
+  pins: { [queue.pins[0].id]: verifiedTomato },
+}
+
+test('the live ledger keeps the verified tomato pin and only references queued recipes', () => {
   assert.equal(state.version, 1)
   assert.equal(state.timezone, 'Asia/Shanghai')
   assert.equal(state.startDate, '2026-12-29')
-  assert.equal(state.lastCompletedRunDate, '2026-12-28')
-  assert.equal(state.pending, null)
-  assert.deepEqual(Object.keys(state.pins), ['recipe-tomato-egg'])
-  const first = queue.pins[0]
-  assert.deepEqual(state.pins[first.id], {
-    status: 'published',
-    publishedOn: '2026-12-28',
-    pinUrl: 'https://www.pinterest.com/pin/1149403136196137713/',
-    title: first.title,
-  })
+  assert.deepEqual(state.pins[queue.pins[0].id], verifiedTomato)
   assert.equal(queue.pins.some((pin) => pin.id === 'heat-cheat-sheet'), false)
+
+  const queueIds = new Set(queue.pins.map((pin) => pin.id))
+  for (const [id, entry] of Object.entries(state.pins)) {
+    assert.ok(queueIds.has(id), `Unexpected ledger pin: ${id}`)
+    const pin = queue.pins.find((candidate) => candidate.id === id)
+    assert.equal(entry.status, 'published')
+    assert.equal(entry.title, pin.title)
+    assert.equal(entry.pinUrl, normalizePinUrl(entry.pinUrl))
+    assert.equal(isValidDateKey(entry.publishedOn), true)
+  }
+  if (state.pending) assert.ok(queueIds.has(state.pending.pinId))
 })
 
 test('the daily gate allows exactly one pin per Shanghai calendar day and ends on 2027-01-06', () => {
-  const simulated = structuredClone(state)
+  const simulated = structuredClone(initialState)
   const publishDates = []
   let today = '2026-12-29'
   for (let day = 0; day < 9; day += 1) {
@@ -117,17 +138,17 @@ test('the daily gate allows exactly one pin per Shanghai calendar day and ends o
   assert.ok(publishDates[0].endsWith('recipe-egg-fried-rice'))
   assert.ok(publishDates[8].startsWith('2027-01-06 recipe-potato-beef-stew'))
   assert.equal(actionForToday({ queue, state: simulated, today }).kind, 'exhausted')
-  assert.equal(state.lastCompletedRunDate, '2026-12-28')
+  assert.equal(initialState.lastCompletedRunDate, '2026-12-28')
 })
 
 test('the gate waits for the start date and never hides a pending submission', () => {
-  assert.equal(actionForToday({ queue, state, today: '2026-12-28' }).kind, 'before-start')
-  const pending = structuredClone(state)
+  assert.equal(actionForToday({ queue, state: initialState, today: '2026-12-28' }).kind, 'before-start')
+  const pending = structuredClone(initialState)
   pending.pending = { pinId: 'recipe-egg-fried-rice', startedAt: '2026-12-29T03:00:00.000Z' }
   const action = actionForToday({ queue, state: pending, today: '2026-12-30' })
   assert.equal(action.kind, 'pending')
   assert.equal(action.pin.id, 'recipe-egg-fried-rice')
-  const rollback = structuredClone(state)
+  const rollback = structuredClone(initialState)
   rollback.lastCompletedRunDate = '2027-01-08'
   assert.equal(actionForToday({ queue, state: rollback, today: '2026-12-29' }).kind, 'clock-before-last-run')
 })
@@ -156,6 +177,6 @@ test('date keys and empty-board parsing fail loudly instead of guessing', () => 
   assert.equal(isValidDateKey('2026-02-29'), false)
   assert.equal(isValidDateKey('2028-02-29'), true)
   assert.equal(isValidDateKey('tomorrow'), false)
-  assert.throws(() => actionForToday({ queue, state, today: '2026-14-01' }), /Invalid today/)
+  assert.throws(() => actionForToday({ queue, state: initialState, today: '2026-14-01' }), /Invalid today/)
   assert.throws(() => parseQueryJson('<page-content>No matches.</page-content>'), SyntaxError)
 })
