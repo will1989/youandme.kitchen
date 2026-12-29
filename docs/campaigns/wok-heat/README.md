@@ -25,6 +25,8 @@ Google Search Console 在 2026-12-24 的历史快照只有 **9 次展示、0 次
 
 相关入口实现：`src/school/LessonQuickGuide.tsx`、`src/school/wokHeat.ts`；答案页只在 `/learn/heat/` 启用，其他 5 课结构不变。
 
+- **首周复盘（2026-12-29）：** [review-2026-12-29.md](review-2026-12-29.md) 记录 Vercel / GSC / Bing / TikTok 的实际读数与限制。样本仍小且窗口混入多项改动，因此继续观察、不启动 CTA 实验；文中预注册了 1/5 的复查门槛与唯一候选。唯一代码改动是缩短首页 meta description，回应 Bing 的“Meta Description 太长或太短”。
+
 ## 发布节奏（2026-12-28 起）
 
 - **Day 1 已完成：** 2026-12-28 用户已手动发布火候速查表（<https://pin.it/4r2D7lPaD>）；同日的 1 张食谱卡 Tomato & Egg Stir-Fry 也已发布并核验。自动化队列不包含速查表，不会再发它；`pinterest/state.json` 只把已核验的 10 条食谱内容计入。
@@ -54,7 +56,7 @@ Google Search Console 在 2026-12-24 的历史快照只有 **9 次展示、0 次
 ```sh
 pnpm run generate:heat-sheet   # 重生成 1080×1620 的速查表 PNG
 pnpm run generate:pins         # 重生成 10 张菜谱卡 PNG（playwright + Chrome）
-pnpm run test:app              # 34 个 Node 测试
+pnpm run test:app              # 35 个 Node 测试
 pnpm run test:pinterest       # 12 个 Pinterest 队列/账本/速率限制/浏览器安全与告警测试
 pnpm run test:e2e              # 21 个 Playwright 测试
 pnpm run pinterest:plan        # 只读查看下一条 Pinterest 日程，不改状态

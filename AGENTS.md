@@ -40,7 +40,7 @@ Requirements: **Node.js 24+**, **pnpm 10.34.5**, and Google Chrome for local Pla
 ```sh
 pnpm run lint             # Biome check
 pnpm run typecheck        # generate routes + tsc --noEmit
-pnpm run test:app         # 34 Node tests: logic, page metadata, discovery files
+pnpm run test:app         # 35 Node tests: logic, page metadata, discovery files
 pnpm run test:social       # 19 social automation queue/copy/state/mail-alert checks
 pnpm run test:pinterest    # 12 Pinterest queue/publisher/wrapper tests
 pnpm run test:e2e          # 21 Playwright flows in Chrome
@@ -56,7 +56,7 @@ pnpm run pinterest:plan    # read only: show whether a Pinterest pin is due
 - CI (`.github/workflows/ci.yml`) runs lint, typecheck, `test:app`, `test:social`, `test:pinterest`, both static builds and `test:e2e` (Playwright Chromium via `PLAYWRIGHT_CHANNEL=chromium`). The Pages deploy workflow builds the mirror. Keep CI green.
 - For a narrow change, re-run the relevant unit test and lint; for UI, metadata, routing or discovery changes also run the e2e suite and build. The full `pnpm test` runs build → typecheck → unit → social → pinterest → e2e.
 - `pnpm run typecheck` may rewrite `src/routeTree.gen.ts` formatting; restore unrelated churn with `git checkout -- src/routeTree.gen.ts`. Never leave dirty generated files in a commit without a real route change.
-- Tests must exercise real code paths, not merely assert a constant matches itself. Add a focused regression when fixing a defect. Existing checks guard 41 unique titles/descriptions, canonical/og:url for every known page, unknown-id metadata, discovery files, analytics loading, and the rebranded wordmark, slogan, heritage footer and share image. They also guard the wok-heat quick answer: its search-intent title/description, cues, safety copy, three real practice links, mobile layout, anchor jump, and the linked cheat-sheet asset.
+- Tests must exercise real code paths, not merely assert a constant matches itself. Add a focused regression when fixing a defect. Existing checks guard 41 unique titles/descriptions, the homepage description length (≤160 characters after a Bing warning), canonical/og:url for every known page, unknown-id metadata, discovery files, analytics loading, and the rebranded wordmark, slogan, heritage footer and share image. They also guard the wok-heat quick answer: its search-intent title/description, cues, safety copy, three real practice links, mobile layout, anchor jump, and the linked cheat-sheet asset.
 
 ## Daily social scheduling — handle with care
 

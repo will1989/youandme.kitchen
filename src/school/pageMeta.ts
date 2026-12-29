@@ -1,4 +1,4 @@
-import { LESSON_MAP, RECIPE_MAP, RECIPES } from './data'
+import { LESSON_MAP, LESSONS, RECIPE_MAP, RECIPES } from './data'
 import { HERITAGE_MAP } from './heritage'
 import { SITE_ORIGIN, shareMeta } from './share'
 import { BRAND_NAME } from './brand'
@@ -34,7 +34,7 @@ export const STATIC_PAGE_META = {
   '/': {
     title: DEFAULT_TITLE,
     description:
-      `${BRAND_NAME} is a public kitchen for learning authentic Chinese home cooking. Explore six short lessons, ${RECIPES.length} everyday dishes and a practical pantry guide. English-first, free of accounts, and saved only on your device.`,
+      `Learn authentic Chinese home cooking at ${BRAND_NAME}: ${LESSONS.length} short lessons, ${RECIPES.length} everyday dishes and a practical pantry guide. Free, no account.`,
   },
   '/learn/': {
     title: `The little course · ${BRAND_NAME}`,

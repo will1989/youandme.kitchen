@@ -81,6 +81,14 @@ describe('Page metadata', () => {
     }
   })
 
+  it('keeps the homepage description within the search-snippet length that Bing flagged', () => {
+    const description = descriptionOf(staticPageHead('/'))
+    assert.ok(description.length <= 160, `homepage description is ${description.length} characters`)
+    assert.match(description, /You & Me Kitchen/)
+    assert.match(description, /6 short lessons/)
+    assert.match(description, /20 everyday dishes/)
+  })
+
   it('leads the wok-heat lesson metadata with its search question and direct answer', () => {
     const title = titleOf(lessonHead('heat'))
     const description = descriptionOf(lessonHead('heat'))

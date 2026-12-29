@@ -97,7 +97,7 @@ pnpm run build:pages  # GitHub Pages 静态预渲染 → dist-pages/client/
 - 生产项目已启用 **Vercel Web Analytics**。`src/routes/__root.tsx` 中的 `<Analytics />` 在首屏加载和客户端路由切换时各记一次页面浏览。它是无 Cookie 的聚合统计；Hobby 套餐含每月 50,000 次事件与 30 天历史，**不支持 Custom Events 或 UTM 报表**，看板只有页面浏览、热门页面/来源、国家、设备、浏览器、操作系统等。完成课时只改本地状态、不换路由，所以不能把页面浏览当作课程完成转化。
 - **搜索入口**：`pnpm run generate:discovery` 根据课程、菜谱与 Heritage 数据重写已提交的 `public/robots.txt` 和 `public/sitemap.xml`。sitemap 列出全部 41 个带尾斜线的规范 URL；两个文件在开发服务器可直接访问，也会随静态构建复制到 `dist-pages/client/`。公开路由或数据变动后需重新生成。
 - **来源标记**：社媒文案（不是站内链接）给菜谱链接加 `utm_source=x` 或 `utm_source=tiktok`；从 2026-12-25 的 ep10 起生效；已预约的 ep1–9 平台文案仍保留旧的未标记链接，本地 episode JSON 则统一重生成。`xCharacterCount()` 按 X 对 t.co 链接固定计 23 字符来检查 280 字符限制。这些 UTM 链接为后续来源分析做准备；Hobby 看板不提供 UTM 报表，不能把当前数据当作来源归因。
-- **火候流量试点**：从 Search Console 早期的 `/learn/heat/` 曝光信号出发，做 4 周单点实验。见[活动说明](docs/campaigns/wok-heat/README.md)：30 天外部访客 KPI、14 天停止/换钩子门槛、[11 条 Pinterest 帖](docs/campaigns/wok-heat/pinterest-posts.md)、[诚实的 Reddit 回复草稿](docs/campaigns/wok-heat/reddit-replies.md)、[UTM 链接清单](docs/campaigns/wok-heat/links.csv)和[记录表](docs/campaigns/wok-heat/tracker.csv)。速查表已由用户手动发布，其余 10 张食谱卡由下面的本地 Pinterest 自动任务每天发 1 张；Reddit 回复仍由人手动发。Hobby 看板没有 UTM 报表或完成课时事件，只能看得到的来源访客/页面浏览，页面浏览不等于完成转化。
+- **火候流量试点**：从 Search Console 早期的 `/learn/heat/` 曝光信号出发，做 4 周单点实验。见[活动说明](docs/campaigns/wok-heat/README.md)：30 天外部访客 KPI、14 天停止/换钩子门槛、[11 条 Pinterest 帖](docs/campaigns/wok-heat/pinterest-posts.md)、[诚实的 Reddit 回复草稿](docs/campaigns/wok-heat/reddit-replies.md)、[UTM 链接清单](docs/campaigns/wok-heat/links.csv)和[记录表](docs/campaigns/wok-heat/tracker.csv)。速查表已由用户手动发布，其余 10 张食谱卡由下面的本地 Pinterest 自动任务每天发 1 张；Reddit 回复仍由人手动发。Hobby 看板没有 UTM 报表或完成课时事件，只能看得到的来源访客/页面浏览，页面浏览不等于完成转化。[首周数据复盘](docs/campaigns/wok-heat/review-2026-12-29.md)认为样本太早且混入多项改动，先继续观察、不启动 CTA 实验；文中记录基线、1/5 复查门槛，以及回应 Bing 告警的首页 meta description 修复。
 
 ### GitHub Pages 部署
 
@@ -136,7 +136,7 @@ node scripts/social/daily.mjs --today=2026-12-16 --plan
 ```sh
 pnpm run lint         # Biome
 pnpm run typecheck    # 生成路由 + tsc --noEmit
-pnpm run test:app     # 34 个 Node 测试（逻辑、元数据、发现文件）
+pnpm run test:app     # 35 个 Node 测试（逻辑、元数据、发现文件）
 pnpm run test:social  # 19 个短视频队列、文案长度、排期状态与失败告警检查
 pnpm run test:pinterest # 12 个 Pinterest 队列、账本、每日闸门、浏览器安全与失败告警检查
 pnpm run test:e2e     # 21 个 Playwright 端到端测试
