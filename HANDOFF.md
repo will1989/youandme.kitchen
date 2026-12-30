@@ -8,7 +8,7 @@
 
 - **产品**：You & Me Kitchen — 面向外国人的英文优先、本地优先中餐互动课。副标题：**Chinese cooking, made clear**；slogan：**You and Me, One Table, One World.**（首页 H1 保留 Chinese cooking, finally made clear.）。原 Wokwise 只保留为内部技术标识。
 - **工作区**：`E:\Font-End-Projects\Github-Projects\will.iam`（Windows）
-- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（2026-12-28 品牌切换提交 `7fe0db0`、火候获客试点提交 `8519b8b`、Pinterest 每日自动化提交 `1491bf6`，验收见 §5.14 / §5.16 / §5.17；2026-12-29 周复盘/首页摘要提交 `5071ce6`，见 §5.20；2026-12-30 Pinterest 页面加载超时修复与补跑见 §5.22；2026-12-24 评审修复见 §5.9，失败邮件告警见 §5.10，每日运行账本见 §5.2 / §5.8）。
+- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（2026-12-28 品牌切换提交 `7fe0db0`、火候获客试点提交 `8519b8b`、Pinterest 每日自动化提交 `1491bf6`，验收见 §5.14 / §5.16 / §5.17；2026-12-29 周复盘/首页摘要提交 `5071ce6`，见 §5.20；2026-12-30 Pinterest 页面加载超时修复与补跑提交 `929d933`，见 §5.22；2026-12-24 评审修复见 §5.9，失败邮件告警见 §5.10，每日运行账本见 §5.2 / §5.8）。
 - **线上**：<https://youandme.pub/>（Vercel，主域）；<https://will1989.github.io/youandme.kitchen/>（GitHub Pages 镜像，带子路径）。
 - **仓库**：<https://github.com/will1989/youandme.kitchen>（public）。`gh` 已登录 `will1989`，有 `repo`、`workflow` 权限。
 - **当前完成的三条线**：
@@ -399,6 +399,7 @@
 - **修复二**：`waitFor` 改为自己的少量探测循环（默认每 2 秒、超时带最后探测错误），composer 单独先 `sleep(12000)` 再每 3 秒查一次、最多 60 秒；不再一开始就密集 evaluate。`node --check`、lint exit0、`test:pinterest` 13/13。
 - **仅补跑当天一次，成功**：`pending:null`、独立看板核对仅有既有两张，按 HANDOFF 规则在 11:42:38.700 直接运行一次 `node scripts/pinterest/publish-with-alert.mjs`。日志：03:42:49.941Z composer tab 1902457804 → 03:43:28.893Z `All fields verified. Title: Scallion Oil Noodles: The 15-Minute Bowl Tastes Big` → 无明确成功文案，转查公开看板 → **03:43:39.120Z `DONE: recipe-scallion-oil-noodles -> https://www.pinterest.com/pin/1149403136196289860/`**，命令 exit 0。这是当天唯一一次成功发布，没有重排其他日期、没有发第二张、没有再次点发布。
 - **公开核验与账本**：独立打开上述 Pin，页面 title 与 h1 均为 `Scallion Oil Noodles: The 15-Minute Bowl Tastes Big`，作者 wu zhanfeng；页面唯一外链精确为 `https://youandme.pub/cook/scallion-oil-noodles/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=recipe-scallion-oil-noodles`。`pinterest/state.json` 现 `lastCompletedRunDate: 2026-12-30`、`pending: null`、三张 published：tomato-egg（12-28）、egg-fried-rice（12-29）、scallion-oil-noodles（12-30，`pinUrl` 如上）。Windows 任务信息仍是今早那次失败的 **LastTaskResult 1**（直接补跑不改写 Task Scheduler 上一次结果）；下一次计划运行 **12-31 11:00**，只读 `publish.mjs --plan --today=2026-12-31` 给出 `recipe-hand-torn-cabbage`（4/10，余 7 张至 2027-01-06）。两份失败邮件已按预期发送，没有成功后的伪失败告警。
+- **提交、验证与部署（11:50 补记）**：修复、测试、账本与文档已提交 `929d933da159529339e280e32bbb4448bc4bc80a` 并 push（`f54e740..929d933`）。本地最终 `lint` exit 0、`typecheck` exit 0（生成的 routeTree 已在验证后还原）、`test:pinterest` **13 pass**、`test:app` **35 pass**、`test:social` **19 pass**；GitHub CI run [52673731401](https://github.com/will1989/youandme.kitchen/actions/runs/52673731401) **success**，Deploy to GitHub Pages run [52673731423](https://github.com/will1989/youandme.kitchen/actions/runs/52673731423) **success**。临时 `.local` 与本轮自己的 Pinterest 验收标签页已关闭/清理；工作区干净。下一步仅为 2026-12-31 11:00 的任务运行与 11:30 验收，无额外补发。
 
 ---
 
