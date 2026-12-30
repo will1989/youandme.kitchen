@@ -1,7 +1,7 @@
 # You & Me Kitchen 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-29 12:26（Asia/Shanghai）
+> 最近更新：2026-12-30 10:47（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
@@ -16,9 +16,9 @@
   2. 反馈入口：<https://youandme.pub/feedback/> 已上线；3 个 GitHub Issue 表单 + 免账号邮件入口；菜谱/Heritage 页有上下文反馈链接。
   3. 每日短视频自动化：16 集英文竖屏短片脚本、渲染器、TikTok/X 原生排期适配器、Windows 计划任务全部已做并提交。
 - **2026-12-22 增菜**：在 `src/school/recipes.ts` 的 fish-fragrant-eggplant 后、braised-pork-belly 前新增 `fish-fragrant-pork`（鱼香肉丝，L2，30 min）、`kung-pao-chicken`（宫保鸡丁，L2，25 min）、`sweet-sour-pork-tenderloin`（糖醋里脊，L3，50 min，Weekend fry）。三道均非 starter、非素食，复用既有 11 技法/15 食材，没有新增技法或食材 ID；cookbook 从 16 增至 19（当时逻辑测试 25 个；本轮新增 metadata 后 `test:app` 共 31 个，见 §5.9）。页面文案和 meta 描述均改为 19 / 由 `RECIPES.length` 派生（模板 `site.config.json` 已在 §5.9 删除）。
-- **本机任务**：Windows Task Scheduler `Wokwise Daily Social Scheduler`（内部任务名保留）使用 `scripts/social/daily-with-alert.mjs`，每天 10:30 领取并预约下一集（不是发帖时间）。**2026-12-29 10:30 自动运行成功：LastTaskResult 0、NextRunTime 2026-12-30 10:30:00；ep16 `potato-beef-stew-one-pot` 两平台均已 scheduled（12-31 TikTok 08:00 / X 04:00），lastCompletedRunDate=2026-12-29；16 集队列全部排完**（§5.18）。12-28 的 TikTok 上传超时与 10:35 补排见 §5.14。
+- **本机任务**：Windows Task Scheduler `Wokwise Daily Social Scheduler`（内部任务名保留）使用 `scripts/social/daily-with-alert.mjs`，每天 10:30 领取并预约下一集（不是发帖时间）。**2026-12-30 10:30 自动运行按预期返回 LastTaskResult 2（QUEUE EXHAUSTED，静默不发信）：没有新集可排，state 未变，16 集仍全 scheduled，lastCompletedRunDate=2026-12-29；NextRunTime 2026-12-31 10:30:00（§5.21）。2026-12-29 10:30 曾成功排完 ep16 `potato-beef-stew-one-pot`（12-31 TikTok 08:00 / X 04:00；§5.18）。**12-28 的 TikTok 上传超时与 10:35 补排见 §5.14。
 - **项目 Skill**：2026-12-16 安装 `.agents/skills/software-craft-glossary/`（上游 <https://github.com/Learnmore-smart/software-craft-glossary>，commit `c2de6c2`，MIT，435 terms）。`AGENTS.md` 已加入固定流程：用户反馈界面卡顿 / 操作手感怪 / 页面选项太复杂 / 局部报错拖垮全站 / 怀疑测试假通过时，先调用 `software-craft-glossary`，按 `references/wokwise-feedback-playbook.md` 路由选 1–3 个术语，直接改代码并验证，再用大白话说明用了什么做法。
-- **下一轮计划**：16 集队列已全部排完，最后一集 ep16 将于 2026-12-31 由平台定时发布（TikTok 08:00 / X 04:00）。只读 `node scripts/social/daily.mjs --plan` 现返回 exit 2 / QUEUE EXHAUSTED；之后 10:30 的任务没有新集可排。若要在 12-31 后续季，需先新增 episode + queue；用户尚未批准新一季，2027-01-01 11:00 的赛季收尾提醒再评估。
+- **下一轮计划**：16 集队列已全部排完，最后一集 ep16 将于 2026-12-31 由平台定时发布（TikTok 08:00 / X 04:00）。只读 `node scripts/social/daily.mjs --plan` 现返回 exit 2 / QUEUE EXHAUSTED；之后 10:30 的任务没有新集可排。若要在 12-31 后续季，需先新增 episode + queue；用户尚未批准新一季，2027-01-01 11:00 的赛季收尾提醒再评估。**2026-12-30 10:30 已确认按预期 exit 2 静默，无新增或改约；下一轮 12/31 10:30 再查。**
 - **2026-12-22 增长基础已落地**：Vercel Web Analytics 已启用并接入 `<Analytics />`；`public/robots.txt` 与 41 条 canonical URL 的 `public/sitemap.xml` 已生成；ep10 起社媒文案带 `utm_source`（ep1–9 已预约的线上文案不改）。上线 commit `3d6bc29`；2026-12-23 的排期稳定性修复也已提交（§5.8）。2026-12-29 首周复盘已完成，见 §5.20；样本不足先继续观察，不启动 CTA 实验。
 - **2026-12-29 首周数据复盘**：Vercel 35 访客 / 54 浏览 / 83% 跳出（含至少 1 个 12/22 自测），GSC 48 展示 / 0 点击，Bing 0；样本小且期间改动多，决定**继续观察，不启动 CTA 实验**。回应 Bing 告警把首页 description 从 221 缩到 141 字符并加回归测试（`5071ce6` 已上线）；已设 1/5 12:00 复查门槛，详见 §5.20。
 - **2026-12-24 评审修复已落地**：`src/school/pageMeta.ts` 统一 40 页 title/description/canonical/og:url（详情来自内容记录、unknown id 不给 canonical）；CI 增加 `test:social` 与 `test:e2e`；清掉 a7S 模板死代码并把 `AGENTS.md` 重写为 Wokwise 专属规则；详细数字与验证见 §5.9。没有改社媒账本或既有预约。
@@ -381,6 +381,14 @@
 - **预注册唯一候选（尚未实施）**：只有 1/5 12:00 复查时，12/29 后完整日≥7 天、主页访客≥25、课程详情 views（`/learn/heat/`+`/learn/setup/`）/主页访客 ≤10/100 才启动。改动仅零进度首页 hero CTA `Start Lesson 01` → 文案 `How hot should a wok be?` + href `/learn/heat/`；保留返回者 Continue Lesson 和次要 cook CTA。目前基线约 7.1 次详情 views/100主页访客（28主页访客；详情共2views，仅粗代理非漏斗）。上线后观察14完整日且主页访客≥100再判断：成功线相对等长基线≥+50%；护栏看全站 Visitors/Bounce 不恶化。回退仅还原这一个 HomePage 条件与对应 e2e。
 - **新增 DSH 复查提醒**：`schedule-3c03b525-86e3-4349-b8ef-0088d21cf3f0`，2027-01-05 12:00 Asia/Shanghai，标题 `Wokwise 1/5 数据复查与预注册 CTA 门槛`，target 本会话；按 §5.20 门槛先复查再决定是否实施候选。没有购买 Pro 或新资源。
 - **验证与发布（已完成）**：`pnpm run lint` exit0（既有 11 warnings/5 infos）；`pnpm run typecheck` exit0（生成器 9 行格式 churn 已 revert）；`pnpm run test:app` **35/35**（9 suites），`test:social` 19/19，`test:pinterest` 12/12，`pnpm run test:e2e` **21 passed (1.3m)**；`build:pages`、`build:vercel` 都 exit0（Prerendered 41、Exported 43 HTML；dist 首页 meta description 为新 141 字符句）。`git diff --check` 通过。提交 **`5071ce6` fix: shorten homepage search description**（8 files，+135/-17）已推送 origin/main；CI run `52448069199`、Deploy to GitHub Pages run `52448069216` 均 success。部署后实测 `https://youandme.pub/` 与 `https://will1989.github.io/youandme.kitchen/` 均 200，homepage description=141 新句；两站 /learn/heat/ 仍 200，标题与 quickGuide 内容未动。部署后重试 Bing URL Inspection 页面时多次扩展 32s 超时，**本次未能重测该 description 告警是否消除**；不要据此说 Bing 已收录。本文档验证记录随后另作 docs commit。
+
+
+### 5.21 2026-12-30 10:45 社媒日检：队列排完后的预期静默（2026-12-30）
+
+- 每日 10:45 提醒 `schedule-4b9f7b29-967c-4fdc-945f-94cf66f02563` 触发。`Get-ScheduledTaskInfo -TaskName 'Wokwise Daily Social Scheduler'`：LastRunTime **2026-12-30 10:30:01**、LastTaskResult **2**、NextRunTime **2026-12-31 10:30:00**、NumberOfMissedRuns 0，State Ready；Action 仍为 `C:\dev\.nodejs\node.exe` 运行 repo 内 `scripts/social/daily-with-alert.mjs`。
+- `social/logs/2026-12-30.log` 的 02:30:03Z 行：`QUEUE EXHAUSTED — all episodes in social/queue.json are scheduled. Add more episodes before the next daily run.`。`social/state.json` 未变化：lastCompletedRunDate 仍 2026-12-29；16 集全部在账本；最后一集 ep16 `potato-beef-stew-one-pot` scheduledFor 2026-12-31，TikTok 08:00、X 04:00 均 scheduled。今天无新集、无新增预约、无平台改约。
+- 只读 `node scripts/social/daily.mjs --plan` 也返回 **exit 2 / QUEUE EXHAUSTED**（它日志追加了第二条同文案队列耗尽记录，state 未改）。**exit 2 是 wrapper 的队列用尽静默码，不是失败，不发邮件、不补排、不重跑。**
+- 今天没有到期的 GSC/Bing/周复盘专项（schedule_list：Pinterest 验收下一轮 12/30 11:30，社媒下一轮 12/31 10:45，赛季收尾 2027-01-01 11:00，1/5 数据复查 12:00）。未改代码、未手动触发任务、未建云资源。12/31 10:30 预计再次静默 exit 2；2027-01-01 11:00 的赛季收尾再评估是否续季。
 
 ---
 
