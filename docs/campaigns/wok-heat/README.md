@@ -1,8 +1,8 @@
 # Wok-heat 获客实验 — You & Me Kitchen
 
-> 2026-12-29 更新 · **已开始发布**。这是 4 周的单焦点实验资料包：先把一个具体问题答好，再把它送到会问这个问题的人面前。
+> 2026-12-30 更新 · **已开始发布**。这是 4 周的单焦点实验资料包：先把一个具体问题答好，再把它送到会问这个问题的人面前。
 >
-> **当前发布状态（2/10）：** 速查表已由用户在 Pinterest 手动发布（<https://pin.it/4r2D7lPaD>）；第 1 张食谱卡 Tomato & Egg Stir-Fry 已于 12-28 发布（<https://www.pinterest.com/pin/1149403136196137713/>）；第 2 张 Egg Fried Rice 已于 12-29 11:00 由 Windows 任务首次自动发布，公开页 <https://www.pinterest.com/pin/1149403136196202377/> 与图板已核验。余 8 张从 12-30 起每天 11:00 由任务 `You and Me Kitchen Daily Pinterest Scheduler` 最多发 1 张；机器可读状态以 [`pinterest/state.json`](../../../pinterest/state.json) 为准。
+> **当前发布状态（3/10）：** 速查表已由用户在 Pinterest 手动发布（<https://pin.it/4r2D7lPaD>）；第 1 张食谱卡 Tomato & Egg Stir-Fry 已于 12-28 发布（<https://www.pinterest.com/pin/1149403136196137713/>）；第 2 张 Egg Fried Rice 已于 12-29 11:00 由 Windows 任务发布，公开页 <https://www.pinterest.com/pin/1149403136196202377/> 与图板已核验；第 3 张 Scallion Oil Noodles 于 12-30 11:00 两次遇到 Pinterest 页面加载超时，修复脚本后仅补跑当天一次，11:42 成功，公开页 <https://www.pinterest.com/pin/1149403136196289860/> 已核验（HANDOFF §5.22）。余 7 张从 12-31 起每天 11:00 由任务 `You and Me Kitchen Daily Pinterest Scheduler` 最多发 1 张；机器可读状态以 [`pinterest/state.json`](../../../pinterest/state.json) 为准。
 
 ## 为什么押这一题
 
@@ -57,7 +57,7 @@ Google Search Console 在 2026-12-24 的历史快照只有 **9 次展示、0 次
 pnpm run generate:heat-sheet   # 重生成 1080×1620 的速查表 PNG
 pnpm run generate:pins         # 重生成 10 张菜谱卡 PNG（playwright + Chrome）
 pnpm run test:app              # 35 个 Node 测试
-pnpm run test:pinterest       # 12 个 Pinterest 队列/账本/速率限制/浏览器安全与告警测试
+pnpm run test:pinterest       # 13 个 Pinterest 队列/账本/速率限制/浏览器安全与告警测试
 pnpm run test:e2e              # 21 个 Playwright 测试
 pnpm run pinterest:plan        # 只读查看下一条 Pinterest 日程，不改状态
 ```

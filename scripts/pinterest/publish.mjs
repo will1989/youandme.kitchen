@@ -17,7 +17,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { openBrowser, sleep } from '../social/browser.mjs'
-import { actionForToday, dateKey, findPinByTitle, isValidDateKey, parseQueryJson } from './lib.mjs'
+import { actionForToday, dateKey, findPinByTitle, hasLabeledPinRows, isValidDateKey, parseQueryJson } from './lib.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const queuePath = path.join(root, 'pinterest', 'queue.json')
@@ -110,33 +110,52 @@ async function run() {
     })()`)
   }
   async function readBoardRows(tabId) {
-    await browser.call('scroll', { tabId, to: 'bottom', times: 3, wait: 450 }).catch(() => {})
+    // The generic bridge scroll helper ran before the board hydrated and then
+    // kept the labelled grid from appearing (observed on 2026-12-30: 53s with
+    // only 2 unlabelled anchors). Scrolling inside the tab after a settle pause
+    // loaded both existing labelled rows within a few seconds.
+    await browser.evaluate(tabId, 'window.scrollTo(0, document.documentElement.scrollHeight)')
+    await sleep(3000)
     const raw = await browser.call('query', { tabId, ...QUERY_ARGS })
     return parseQueryJson(raw)
   }
-  async function scanBoardFor(title, timeoutMs) {
+  async function scanBoardFor(title, timeoutMs, { stopWhenAbsent = false } = {}) {
     const tabId = await openTab(queue.boardUrl)
     const started = Date.now()
     let lastError = ''
-    let sawRows = false
+    let sawLoadedRows = false
     try {
+      // Do not poke or scroll a just-opened tab. Pinterest hydrates this lazy
+      // board after its shell; repeated early calls delay the labelled rows.
+      await sleep(Math.min(5000, timeoutMs))
       while (Date.now() - started < timeoutMs) {
         try {
           const rows = await readBoardRows(tabId)
-          if (rows.length) sawRows = true
+          if (hasLabeledPinRows(rows)) sawLoadedRows = true
           const hit = findPinByTitle(rows, title)
           if (hit) return hit
-          if (sawRows) return null
-        } catch (error) { lastError = error.message }
+          if (sawLoadedRows && stopWhenAbsent) return null
+        } catch (error) { lastError = String(error?.message ?? error) }
         await sleep(1500)
       }
-      throw new Error('Timed out reading board ' + queue.boardUrl + '. Saw rows: ' + sawRows + '. Last error: ' + lastError)
+      throw new Error('Timed out reading board ' + queue.boardUrl + '. Loaded labelled pins: ' + sawLoadedRows + '. Last error: ' + lastError)
     } finally {
       await closeOwnedTab(tabId)
     }
   }
-  async function waitFor(tabId, predicate, label, timeoutMs = 45000) {
-    await browser.waitUntil(tabId, predicate, label, timeoutMs)
+  async function waitFor(tabId, predicate, label, timeoutMs = 45000, intervalMs = 2000) {
+    // A tight evaluate loop before Pinterest finishes hydrating can keep the
+    // composer blank (observed: 60s of 1s probes timed out; opening the same
+    // page quietly and probing later showed the upload input after ~16s).
+    const started = Date.now()
+    let lastProbeError = ''
+    while (Date.now() - started < timeoutMs) {
+      try {
+        if (await browser.evaluate(tabId, predicate)) return
+      } catch (error) { lastProbeError = String(error?.message ?? error) }
+      await sleep(intervalMs)
+    }
+    throw new Error('Timed out waiting for ' + label + (lastProbeError ? ' (last probe: ' + lastProbeError.slice(0, 300) + ')' : ''))
   }
   async function waitForSaved(tabId, label) {
     await sleep(1200)
@@ -170,7 +189,7 @@ async function run() {
       const pending = state.pending
       const pin = action.pin
       log('PENDING CHECK: ' + pin.id + ' (' + pending.startedAt + ') — verifying the board, NOT retrying Publish')
-      const hit = await scanBoardFor(pin.title, 60000)
+      const hit = await scanBoardFor(pin.title, 60000, { stopWhenAbsent: true })
       if (hit) {
         recordPublished(pin, hit.url, pending.date || today, { recovered: true })
         log('DONE (recovered pending): ' + pin.id + ' -> ' + hit.url)
@@ -181,7 +200,7 @@ async function run() {
 
     const pin = action.pin
     log('Next: ' + pin.id + ' (' + action.position + '/' + action.total + ') — ' + pin.title)
-    const existing = await scanBoardFor(pin.title, 30000)
+    const existing = await scanBoardFor(pin.title, 45000, { stopWhenAbsent: true })
     if (existing) {
       recordPublished(pin, existing.url, today, { reconciledFromBoard: true })
       log('ALREADY ON BOARD — recorded without publishing: ' + pin.id + ' -> ' + existing.url)
@@ -190,7 +209,8 @@ async function run() {
 
     const tabId = await openTab(COMPOSER_URL)
     log('Composer tab: ' + tabId)
-    await waitFor(tabId, `!!document.querySelector('#storyboard-upload-input')`, 'Pinterest composer', 60000)
+    await sleep(12000)
+    await waitFor(tabId, `!!document.querySelector('#storyboard-upload-input')`, 'Pinterest composer', 60000, 3000)
     await browser.call('upload', { tabId, path: path.join(root, pin.image) })
     await waitFor(tabId, `(() => { const t = document.querySelector('#storyboard-selector-title'); const u = document.querySelector('#WebsiteField'); return !!t && !t.disabled && !!u && !u.disabled })()`, 'uploaded image and editable fields', 60000)
     await ensureBoardSelected(tabId)

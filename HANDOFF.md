@@ -1,14 +1,14 @@
 # You & Me Kitchen 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-30 10:47（Asia/Shanghai）
+> 最近更新：2026-12-30 11:52（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
 
 - **产品**：You & Me Kitchen — 面向外国人的英文优先、本地优先中餐互动课。副标题：**Chinese cooking, made clear**；slogan：**You and Me, One Table, One World.**（首页 H1 保留 Chinese cooking, finally made clear.）。原 Wokwise 只保留为内部技术标识。
 - **工作区**：`E:\Font-End-Projects\Github-Projects\will.iam`（Windows）
-- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（2026-12-28 品牌切换提交 `7fe0db0`、火候获客试点提交 `8519b8b`、Pinterest 每日自动化提交 `1491bf6`，验收见 §5.14 / §5.16 / §5.17；2026-12-29 周复盘/首页摘要提交 `5071ce6`，见 §5.20；2026-12-24 评审修复见 §5.9，失败邮件告警见 §5.10，每日运行账本见 §5.2 / §5.8）。
+- **Git**：分支 `main`，工作区干净，与远端同步；当前提交以 `git log -1` 为准（2026-12-28 品牌切换提交 `7fe0db0`、火候获客试点提交 `8519b8b`、Pinterest 每日自动化提交 `1491bf6`，验收见 §5.14 / §5.16 / §5.17；2026-12-29 周复盘/首页摘要提交 `5071ce6`，见 §5.20；2026-12-30 Pinterest 页面加载超时修复与补跑见 §5.22；2026-12-24 评审修复见 §5.9，失败邮件告警见 §5.10，每日运行账本见 §5.2 / §5.8）。
 - **线上**：<https://youandme.pub/>（Vercel，主域）；<https://will1989.github.io/youandme.kitchen/>（GitHub Pages 镜像，带子路径）。
 - **仓库**：<https://github.com/will1989/youandme.kitchen>（public）。`gh` 已登录 `will1989`，有 `repo`、`workflow` 权限。
 - **当前完成的三条线**：
@@ -25,8 +25,8 @@
 - **2026-12-25 新增第 20 道菜**：Hot Pot Dipping Sauce（火锅蘸料，5 分钟，L1，4 人份，9 种配料，4 步）。在 `src/school/recipes.ts` 追加；只加入 cookbook，不改 16 集社媒 queue 或既有预约。当前站内 20 道菜、41 个 canonical 路由，sitemap 已重生成；详见 §5.11。
 - **2026-12-28 品牌全量切换**：公开名称统一为 **You & Me Kitchen**（副标题 Chinese cooking, made clear；slogan **You and Me, One Table, One World.**；页脚 Chinese Cuisine · Intangible Cultural Heritage）；仍用 https://youandme.pub/，不改域名、路由、canonical 路径或学习进度 key。新增 `src/school/brand.ts` 单一来源、首页公共厨房宣言带和餐桌/地球插画；全部 41 页标题、description、OG/Twitter 元数据、邮件告警、Issue 模板、README 与 32 张文档截图同步。内部 `wokwise:v1` / `WOKWISE_*` / Vercel 项目 / Windows 任务 / 邮件配置路径保留；详见 §5.14。
 - **2026-12-28 域名结论**：用户决定**继续保持 https://youandme.pub/**，不迁到 youandme.kitchen。原因：现阶段的瓶颈是内容关注度与分发，不是域名；换域不能解决这个问题。评估过程只读，不改 canonical、社交链接、邮件、DNS 或部署；后续聚焦内容和注意力，不再把换域当作待办（§5.15）。
-- **2026-12-28 下午 火候获客试点（已上线）**：`/learn/heat/` 已做直答版（如何判断锅够热、三条线索、过热/过冷补救与安全提示、3 个练习菜谱链接）；配套 1080×1620 cheat sheet、10 张 1000×1500 Pinterest 食谱卡、11 条 Pinterest 文案、3 条 Reddit 回复草稿、UTM 链接和追踪表。速查表已由用户手动发布；番茄炒蛋（12-28）与蛋炒饭（12-29 11:00 自动发布）两张食谱 Pin 已上线，`pinterest/state.json` 2/10；其余 8 张由 2026-12-30 起每日 11:00 的 Windows 任务依次发布（见 §5.17 / §5.19）。页面与素材见 §5.16。
-- **Pinterest 每日任务**：Windows 任务 `You and Me Kitchen Daily Pinterest Scheduler` 于 2026-12-29–2027-01-06 每天 11:00 运行 `scripts/pinterest/publish-with-alert.mjs`，按 `pinterest/state.json` 每天 1 张（12-29 首跑成功，2/10，下一张 12-30 scallion-oil-noodles）。DSH 11:30 共 9 次验收，首验已成功；真实失败复用 Gmail 告警。只读 `pnpm run pinterest:plan`，`pnpm run test:pinterest` 12 个测试。详见 §5.17。
+- **2026-12-28 下午 火候获客试点（已上线）**：`/learn/heat/` 已做直答版（如何判断锅够热、三条线索、过热/过冷补救与安全提示、3 个练习菜谱链接）；配套 1080×1620 cheat sheet、10 张 1000×1500 Pinterest 食谱卡、11 条 Pinterest 文案、3 条 Reddit 回复草稿、UTM 链接和追踪表。速查表已由用户手动发布；番茄炒蛋（12-28）、蛋炒饭（12-29 自动）与葱油拌面（12-30，修复后仅补跑当天一次）三张食谱 Pin 已上线，`pinterest/state.json` 3/10；余下 7 张由 Windows 任务每日 11:00 依次发布（见 §5.17 / §5.19 / §5.22）。页面与素材见 §5.16。
+- **Pinterest 每日任务**：Windows 任务 `You and Me Kitchen Daily Pinterest Scheduler` 于 2026-12-29–2027-01-06 每天 11:00 运行 `scripts/pinterest/publish-with-alert.mjs`，按 `pinterest/state.json` 每天 1 张（截至 12-30 已发 3/10；当日自动运行两次加载超时，修复后于 11:42 仅补跑当天并成功；下一张 12-31 hand-torn-cabbage）。DSH 11:30 共 9 次验收；真实失败复用 Gmail 告警。只读 `pnpm run pinterest:plan`，`pnpm run test:pinterest` 13 个测试。详见 §5.17 / §5.22。
 - **2026-12-24 失败邮件告警已接入并验证**：Windows 任务 action 现为 `scripts/social/daily-with-alert.mjs`（内部运行原 daily）；真实失败立即尝试 Gmail SMTP 邮件到默认 `zfw1989@gmail.com`，成功与队列用尽（exit 2）不发信。密码只以 DPAPI 密文存仓库外 `%LOCALAPPDATA%\Wokwise\mail-alert.json`。用户已在 15:25 完成本机配置，15:26 运行 `pnpm run social:test-alert`，Gmail 接受测试邮件（messageId `<37150cad-d355-5ddb-ba7a-f4669c6fa4df@gmail.com>`）。**2026-12-25 10:48 首次真实失败已触发发送尝试，但 Gmail SMTP 报 `Connection timeout`，本次邮件未送达**；**2026-12-28 10:33:11 真实 TikTok 超时失败后失败邮件已发送（messageId `<45d76c1a-725e-7a3d-3f9d-5969cee4a07d@gmail.com>`），告警链路已实证，详见 §5.14**。
 
 ---
@@ -57,7 +57,7 @@
   pnpm run typecheck     # 生成路由 + tsc --noEmit
   pnpm run test:app      # 35 个 Node 测试（逻辑、元数据、discovery）
   pnpm run test:social   # 19 个短视频队列/文案/排期状态/失败告警测试
-  pnpm run test:pinterest # 12 个 Pinterest 队列/发布器/失败告警包装测试
+  pnpm run test:pinterest # 13 个 Pinterest 队列/阅读器/失败告警包装测试
   pnpm run test:e2e      # 21 个 Playwright（本地 Chrome，约 1.3 分钟；CI 用 Chromium）
   pnpm test              # build → typecheck → test:app → test:social → test:pinterest → test:e2e
   pnpm run build:pages   # GitHub Pages 静态导出
@@ -65,7 +65,7 @@
 
   - 完整 `pnpm test` 需要几分钟；执行 Playwright 前会等开发服务器，别重复起 dev（端口 5174）。
   - `pnpm run typecheck` 可能改写 `src/routeTree.gen.ts`（移除末尾类型声明）；跑完可 `git checkout -- src/routeTree.gen.ts`。当前工作区已还原干净。
-  - 测试数据在 `tests/school/`（35，含 `logic.test.ts` 与 `metadata.test.ts`） + `tests/social/automation.test.mjs`（9） + `tests/social/mail-alert.test.mjs`（10） + `tests/pinterest/`（12，Pinterest 队列/发布器/失败告警包装） + `tests/e2e/wokwise.spec.ts`（21）。
+  - 测试数据在 `tests/school/`（35，含 `logic.test.ts` 与 `metadata.test.ts`） + `tests/social/automation.test.mjs`（9） + `tests/social/mail-alert.test.mjs`（10） + `tests/pinterest/`（13，Pinterest 队列/发布器/失败告警包装） + `tests/e2e/wokwise.spec.ts`（21）。
 - **Git 推送坑**：普通 `git push` 当前常报 `Recv failure: Connection was reset`；`gh api` 正常。上次 c2e1255 是用 **GitHub Git Data API**（`gh api … git/blobs` → `git/trees` → `git/commits` → `PATCH git/refs/heads/main`）发布的，随后本地重建/对齐对象并把 `refs/remotes/origin/main` 指到远端 commit，所以 `git status -sb` 为 `## main...origin/main` 干净。
   - 以后先尝试：`$env:GIT_CONFIG_GLOBAL='NUL'; $env:GIT_CONFIG_SYSTEM='NUL'; git -c credential.helper= -c "credential.helper=!gh auth git-credential" push origin main`。
   - 若仍网络重置：可重试或走 GitHub API。Git Data 创建 commit 时日期要 RFC3339（如 `+08:00`）；2026-12-22 实测 GitHub 保留 `+0800` 时区，但会去掉 message 末尾的换行，导致 SHA 与本地 commit 不同；要同步本地需要按 API 返回的 tree/parents/message/metadata 重建 raw commit 并 `git hash-object -w -t commit --stdin`，再用 `git update-ref` 对齐 main / origin/main，别直接 force push。
@@ -390,6 +390,16 @@
 - 只读 `node scripts/social/daily.mjs --plan` 也返回 **exit 2 / QUEUE EXHAUSTED**（它日志追加了第二条同文案队列耗尽记录，state 未改）。**exit 2 是 wrapper 的队列用尽静默码，不是失败，不发邮件、不补排、不重跑。**
 - 今天没有到期的 GSC/Bing/周复盘专项（schedule_list：Pinterest 验收下一轮 12/30 11:30，社媒下一轮 12/31 10:45，赛季收尾 2027-01-01 11:00，1/5 数据复查 12:00）。未改代码、未手动触发任务、未建云资源。12/31 10:30 预计再次静默 exit 2；2027-01-01 11:00 的赛季收尾再评估是否续季。
 
+### 5.22 2026-12-30 Pinterest 两次加载超时：修复页面 hydration 等待，仅补跑当天，3/10（2026-12-30）
+
+- **11:30 验收起点**：`Get-ScheduledTaskInfo -TaskName 'You and Me Kitchen Daily Pinterest Scheduler'` → LastRunTime **2026-12-30 11:00:01**、LastTaskResult **1**、NextRunTime **2026-12-31 11:00:00**、NumberOfMissedRuns 0。`pinterest/state.json` 仍为 lastCompletedRunDate **2026-12-29**、`pending: null`、2 张已发布；当天 due 是 `recipe-scallion-oil-noodles`（3/10，标题 `Scallion Oil Noodles: The 15-Minute Bowl Tastes Big`）。`pinterest/logs/2026-12-30.log` 03:00:38.666Z：`Timed out reading board https://www.pinterest.com/zfw1989/chinese-home-cooking-made-clear/. Saw rows: false.`，栈 `scanBoardFor` → `run`；03:00:45.492Z 发出失败邮件 `<e3de51d0-cbd9-94a5-8763-4cb692db11d3@gmail.com>`。发生在看板预检且从未设置 pending，**没有提交发布、没有重复 Pin、没有动 social/TikTok/X**。
+- **根因一（看板假渲染）**：只读复现显示新开的 Pinterest 看板标签页最早只挂 2 个没有可访问标题的推荐链接（label 为空），真正的 Pin 行要 hydration 后才出现；沿用通用 bridge `scroll` 反复轮询 53 秒仍得到 2 行无 label（query 轮询 60 秒也一样）。安静等约 5 秒后在标签页内执行 `window.scrollTo(0, document.documentElement.scrollHeight)`，约 3 秒后出现两条带标题的已发布 Pin。旧逻辑还用 `rows.length` 判断“看板已加载”，会把无标题占位链接当已加载，过早断言“无同名”。
+- **修复一**：`scripts/pinterest/lib.mjs` 新增 `hasLabeledPinRows(rows)`；`scripts/pinterest/publish.mjs` 的 `readBoardRows` 改用标签页内真正滚动；`scanBoardFor` 先安静等最多 5 秒，只有带标题行才算已加载。`stopWhenAbsent: true` 仅用于 pending 核对与发前查重（看板确定加载且无同名才继续），发布后核验保持继续轮询直到同名出现。`tests/pinterest/automation.test.mjs` 加回归：无标题占位链接不算已加载图板，带标题行才可匹配；新增 `hasLabeledPinRows` 的测试不计新文件，只多 1 条，`test:pinterest` 12 → **13 pass**。
+- **根因二（composer 加载更晚）**：修好看板后，11:38:57 的首次授权补跑越过预检，11:39:08 打开 composer，却在 11:40:09 报 `Timed out waiting for Pinterest composer`（`waitFor` → `browser.waitUntil`）；同样没有 pending 或提交，失败邮件 `<d65d668c-fa39-984f-2acd-abf84ce59cfc@gmail.com>`。新的只读标签页测到 composer 前 5 秒是空白侧栏，约 15 秒（资源加载延续约 15.9 秒）才出现上传输入；安静等待 12 秒后探测则在约 15 秒就绪，而原来每秒一次 evaluate 的紧凑轮询 60 秒仍没看见。
+- **修复二**：`waitFor` 改为自己的少量探测循环（默认每 2 秒、超时带最后探测错误），composer 单独先 `sleep(12000)` 再每 3 秒查一次、最多 60 秒；不再一开始就密集 evaluate。`node --check`、lint exit0、`test:pinterest` 13/13。
+- **仅补跑当天一次，成功**：`pending:null`、独立看板核对仅有既有两张，按 HANDOFF 规则在 11:42:38.700 直接运行一次 `node scripts/pinterest/publish-with-alert.mjs`。日志：03:42:49.941Z composer tab 1902457804 → 03:43:28.893Z `All fields verified. Title: Scallion Oil Noodles: The 15-Minute Bowl Tastes Big` → 无明确成功文案，转查公开看板 → **03:43:39.120Z `DONE: recipe-scallion-oil-noodles -> https://www.pinterest.com/pin/1149403136196289860/`**，命令 exit 0。这是当天唯一一次成功发布，没有重排其他日期、没有发第二张、没有再次点发布。
+- **公开核验与账本**：独立打开上述 Pin，页面 title 与 h1 均为 `Scallion Oil Noodles: The 15-Minute Bowl Tastes Big`，作者 wu zhanfeng；页面唯一外链精确为 `https://youandme.pub/cook/scallion-oil-noodles/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=recipe-scallion-oil-noodles`。`pinterest/state.json` 现 `lastCompletedRunDate: 2026-12-30`、`pending: null`、三张 published：tomato-egg（12-28）、egg-fried-rice（12-29）、scallion-oil-noodles（12-30，`pinUrl` 如上）。Windows 任务信息仍是今早那次失败的 **LastTaskResult 1**（直接补跑不改写 Task Scheduler 上一次结果）；下一次计划运行 **12-31 11:00**，只读 `publish.mjs --plan --today=2026-12-31` 给出 `recipe-hand-torn-cabbage`（4/10，余 7 张至 2027-01-06）。两份失败邮件已按预期发送，没有成功后的伪失败告警。
+
 ---
 
 ## 6. 交接检查清单（新会话开场可直接执行）
@@ -419,5 +429,5 @@ Get-Content 'pinterest/logs/<today>.log' -Tail 30 -ErrorAction SilentlyContinue
 5. **非紧急 backlog**：save/unsave undo、reset undo、更多多语言、更多反馈数据/邮件列表等均未要求，先与用户确认再做。
 6. **Skill 上游更新**：改 `.agents/skills/software-craft-glossary/` 前先看本地 overlay / playbook；重拉上游会覆盖 `SKILL.md` 的中文 description 与本地 overlay，需重新合入。
 7. **域名（已决定，不再待办）**：2026-12-28 用户选择继续使用 https://youandme.pub/，不迁 youandme.kitchen；原因是当前要解决内容关注度，不是域名。不要主动重提购买/迁移。
-8. **火候获客试点进行中（2026-12-28 起）**：代码/素材/文档已上线。火候速查表由用户手动发布（https://pin.it/4r2D7lPaD）；番茄炒蛋食谱 Pin 已发布（https://www.pinterest.com/pin/1149403136196137713/）；截至 12-29 11:30 已上线 2/10（番茄 + 蛋炒饭）；其余 8 张由 Windows 任务 12-30–2027-01-06 每天 11:00 按队列自动发布，DSH 11:30 验收（§5.17 / §5.19）。Reddit 仍纯人工。跟踪首个 30 天 ≥100 外部访客与后续练习页行为，14 天 <20 则换钩子。Hobby 无 UTM/完成事件，不能虚报归因。
-9. **Pinterest 每日自动发布进行中（首跑成功，2/10）**：12-29 11:00 的任务已自动发布蛋炒饭并公开核验（§5.19）；下一张是 12-30 11:00 的 `recipe-scallion-oil-noodles`，余 8 张排至 2027-01-06。每日 11:30 的 DSH 提醒继续核对 `pinterest/state.json` + `pinterest/logs/YYYY-MM-DD.log` + 任务结果与公开 Pin；每天成功应新增 1 张。不要手动触发任务；若 pending 不重按，若真实失败先看日志/图板并保留原始退出码。**不要动 `social/state.json`。**
+8. **火候获客试点进行中（2026-12-28 起）**：代码/素材/文档已上线。火候速查表由用户手动发布（https://pin.it/4r2D7lPaD）；番茄炒蛋（https://www.pinterest.com/pin/1149403136196137713/）与蛋炒饭（https://www.pinterest.com/pin/1149403136196202377/）已发布；截至 12-30 11:42 已上线 **3/10**（加上修复补跑的葱油拌面 https://www.pinterest.com/pin/1149403136196289860/，详见 §5.22）；余 7 张由 Windows 任务 12-31–2027-01-06 每天 11:00 按队列发布，DSH 11:30 验收（§5.17 / §5.19 / §5.22）。Reddit 仍纯人工。跟踪首个 30 天 ≥100 外部访客与后续练习页行为，14 天 <20 则换钩子。Hobby 无 UTM/完成事件，不能虚报归因。
+9. **Pinterest 每日自动发布进行中（3/10，12-30 经修复补跑成功）**：12-29 11:00 自动发布蛋炒饭并公开核验（§5.19）；12-30 11:00 两次加载超时，修复看板/composer hydration 等待后仅补跑当天一次，11:42 发布葱油拌面并公开核验（§5.22）。下一张是 12-31 11:00 的 `recipe-hand-torn-cabbage`（4/10），余 7 张排至 2027-01-06。每日 11:30 的 DSH 提醒继续核对 `pinterest/state.json` + `pinterest/logs/YYYY-MM-DD.log` + 任务结果与公开 Pin；每天成功应新增 1 张。不要手动触发任务；若 pending 不重按，若真实失败先看日志/图板并保留原始退出码。**不要动 `social/state.json`。**

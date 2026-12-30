@@ -65,6 +65,15 @@ export function findPinByTitle(rows, title) {
   return null
 }
 
+/**
+ * While Pinterest is still hydrating a board it can return a couple of
+ * unlabelled related-pin anchors. Those are not board rows: the grid has
+ * only loaded once at least one anchor has a real accessible pin title.
+ */
+export function hasLabeledPinRows(rows) {
+  return (rows ?? []).some((row) => Boolean(pinLabelTitle(row?.label)))
+}
+
 export function nextUnpublishedPin(queue, state) {
   for (const pin of queue?.pins ?? []) {
     const entry = state?.pins?.[pin.id]

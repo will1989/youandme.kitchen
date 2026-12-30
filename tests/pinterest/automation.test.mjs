@@ -7,6 +7,7 @@ import {
   actionForToday,
   addDays,
   findPinByTitle,
+  hasLabeledPinRows,
   isValidDateKey,
   normalizePinUrl,
   parsePinsMarkdown,
@@ -179,4 +180,17 @@ test('date keys and empty-board parsing fail loudly instead of guessing', () => 
   assert.equal(isValidDateKey('tomorrow'), false)
   assert.throws(() => actionForToday({ queue, state: initialState, today: '2026-14-01' }), /Invalid today/)
   assert.throws(() => parseQueryJson('<page-content>No matches.</page-content>'), SyntaxError)
+})
+
+test('unlabelled placeholder anchors do not count as a loaded Pinterest board', () => {
+  const placeholders = [
+    { href: 'https://www.pinterest.com/pin/536891047215882350/?n=1&epik=abc', label: null },
+    { href: '/pin/536891047215882350/?epik=abc', label: null },
+  ]
+  assert.equal(hasLabeledPinRows([]), false)
+  assert.equal(hasLabeledPinRows(placeholders), false)
+  assert.equal(findPinByTitle(placeholders, queue.pins[2].title), null)
+  const loaded = [...placeholders, { href: '/pin/1149403136196202377/', label: queue.pins[1].title + ' Pin 图页面' }]
+  assert.equal(hasLabeledPinRows(loaded), true)
+  assert.equal(findPinByTitle(loaded, queue.pins[1].title)?.url, 'https://www.pinterest.com/pin/1149403136196202377/')
 })

@@ -153,7 +153,7 @@ pnpm run lint         # Biome check
 pnpm run typecheck    # generate routes + tsc --noEmit
 pnpm run test:app     # 35 Node tests (logic, metadata, discovery)
 pnpm run test:social  # 19 checks for the social video queue, copy limits, schedule state and failure alerts
-pnpm run test:pinterest # 12 checks for the Pinterest queue, ledger, one-per-day gate, browser safety and failure alerts
+pnpm run test:pinterest # 13 checks for the Pinterest queue, ledger, one-per-day gate, browser safety and failure alerts
 pnpm run test:e2e     # 21 Playwright tests in Chrome (lesson, cookbook, cook-along, kitchen, heritage, analytics, metadata, mobile, dark)
 pnpm test             # build → typecheck → test:app → test:social → test:pinterest → test:e2e
 pnpm run build:pages  # static export used by the GitHub Pages workflow

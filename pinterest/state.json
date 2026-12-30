@@ -2,7 +2,7 @@
   "version": 1,
   "timezone": "Asia/Shanghai",
   "startDate": "2026-12-29",
-  "lastCompletedRunDate": "2026-12-29",
+  "lastCompletedRunDate": "2026-12-30",
   "pending": null,
   "pins": {
     "recipe-tomato-egg": {
@@ -16,6 +16,12 @@
       "publishedOn": "2026-12-29",
       "pinUrl": "https://www.pinterest.com/pin/1149403136196202377/",
       "title": "Egg Fried Rice: 15-Minute Comfort, One Wok"
+    },
+    "recipe-scallion-oil-noodles": {
+      "status": "published",
+      "publishedOn": "2026-12-30",
+      "pinUrl": "https://www.pinterest.com/pin/1149403136196289860/",
+      "title": "Scallion Oil Noodles: The 15-Minute Bowl That Tastes Big"
     }
   }
 }

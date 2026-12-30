@@ -42,7 +42,7 @@ pnpm run lint             # Biome check
 pnpm run typecheck        # generate routes + tsc --noEmit
 pnpm run test:app         # 35 Node tests: logic, page metadata, discovery files
 pnpm run test:social       # 19 social automation queue/copy/state/mail-alert checks
-pnpm run test:pinterest    # 12 Pinterest queue/publisher/wrapper tests
+pnpm run test:pinterest    # 13 Pinterest queue/publisher/wrapper tests
 pnpm run test:e2e          # 21 Playwright flows in Chrome
 pnpm run build:pages       # 41 prerendered routes + 404.html
 pnpm run build:vercel      # root-path static export

@@ -138,7 +138,7 @@ pnpm run lint         # Biome
 pnpm run typecheck    # 生成路由 + tsc --noEmit
 pnpm run test:app     # 35 个 Node 测试（逻辑、元数据、发现文件）
 pnpm run test:social  # 19 个短视频队列、文案长度、排期状态与失败告警检查
-pnpm run test:pinterest # 12 个 Pinterest 队列、账本、每日闸门、浏览器安全与失败告警检查
+pnpm run test:pinterest # 13 个 Pinterest 队列、账本、每日闸门、浏览器安全与失败告警检查
 pnpm run test:e2e     # 21 个 Playwright 端到端测试
 pnpm test             # build → typecheck → test:app → test:social → test:pinterest → test:e2e
 pnpm run build:pages  # GitHub Pages workflow 使用的静态导出
