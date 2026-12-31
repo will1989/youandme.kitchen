@@ -1,7 +1,7 @@
 # You & Me Kitchen 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-31 11:38（Asia/Shanghai）
+> 最近更新：2026-12-31 11:44（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
@@ -415,7 +415,7 @@
 - 经过上述现场验证后，按 HANDOFF 的当日失败规则只补跑今天一次：本地 11:33:31 运行 `node scripts/pinterest/publish-with-alert.mjs`（无其他参数）。日志：03:33:31.565Z Next recipe-hand-torn-cabbage；03:33:44.741Z Composer tab1902458165；03:34:16.321Z `All fields verified`，标题准确；03:34:16.736Z 转到看板核对；03:34:28.023Z `DONE: recipe-hand-torn-cabbage -> https://www.pinterest.com/pin/1149403136196370809/`，exit 0。
 - `pinterest/state.json` 由此更新：lastCompletedRunDate **2026-12-31**、pending null，**4/10** 已 published，新增 `recipe-hand-torn-cabbage` publishedOn 2026-12-31 + 上述 pinUrl；余 6 张，下一张 **2027-01-01 11:00 `recipe-mapo-tofu`（5/10，Mapo Tofu: Silky, Fiery & Ready in 25 Minutes）**。没有手动触发任务、没有重排其他日期；早上自动运行的 LastTaskResult 1 会保留到 2027-01-01 下一次计划运行（人工补跑不会改它）。
 - 公开核验：新开我们自己的 Pin 标签，`https://www.pinterest.com/pin/1149403136196370809/` 的页面 h1/title 为 `Hand-Torn Cabbage with Black Vinegar: 15-Minute Wok Side`；页面上唯一的外链是 `https://youandme.pub/cook/hand-torn-cabbage/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=recipe-hand-torn-cabbage`。HTTP 200、标题在 HTML 中出现 3 次；HANDOFF 更新后关闭所有本轮创建的标签页。未改 social/state.json、TikTok/X 或用户手动发布的火候速查表 Pin（https://pin.it/4r2D7lPaD）。
-- 本次只改 `pinterest/state.json` 与本文件/文档；现场诊断后没有可复现缺陷所以**无源代码或测试改动**。`.local/` 仅本轮诊断截图与 probe 文件，已删除。随后 `pnpm run lint` exit 0（既有告警基线）、`pnpm run test:pinterest` 13 pass/0 fail、`pnpm run test:app` 35 pass/0 fail、`pnpm run test:social` 19 pass/0 fail，`git diff --check` 通过。提交后仍须等 CI 和 GitHub Pages 结果。
+- 本次只改 `pinterest/state.json` 与本文件/文档；现场诊断后没有可复现缺陷所以**无源代码或测试改动**。`.local/` 仅本轮诊断截图与 probe 文件，已删除。随后 `pnpm run lint` exit 0（既有告警基线）、`pnpm run test:pinterest` 13 pass/0 fail、`pnpm run test:app` 35 pass/0 fail、`pnpm run test:social` 19 pass/0 fail，`git diff --check` 通过。提交 `e1b0f76b14cb116c235b1b6aad0ed716d9280772` 已推送 origin/main；CI run 52895637061 success、Deploy to GitHub Pages run 52895637046 success。
 
 ---
 
