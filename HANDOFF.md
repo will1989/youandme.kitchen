@@ -1,7 +1,7 @@
 # You & Me Kitchen 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2026-12-30 11:52（Asia/Shanghai）
+> 最近更新：2026-12-31 10:45（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
@@ -16,9 +16,9 @@
   2. 反馈入口：<https://youandme.pub/feedback/> 已上线；3 个 GitHub Issue 表单 + 免账号邮件入口；菜谱/Heritage 页有上下文反馈链接。
   3. 每日短视频自动化：16 集英文竖屏短片脚本、渲染器、TikTok/X 原生排期适配器、Windows 计划任务全部已做并提交。
 - **2026-12-22 增菜**：在 `src/school/recipes.ts` 的 fish-fragrant-eggplant 后、braised-pork-belly 前新增 `fish-fragrant-pork`（鱼香肉丝，L2，30 min）、`kung-pao-chicken`（宫保鸡丁，L2，25 min）、`sweet-sour-pork-tenderloin`（糖醋里脊，L3，50 min，Weekend fry）。三道均非 starter、非素食，复用既有 11 技法/15 食材，没有新增技法或食材 ID；cookbook 从 16 增至 19（当时逻辑测试 25 个；本轮新增 metadata 后 `test:app` 共 31 个，见 §5.9）。页面文案和 meta 描述均改为 19 / 由 `RECIPES.length` 派生（模板 `site.config.json` 已在 §5.9 删除）。
-- **本机任务**：Windows Task Scheduler `Wokwise Daily Social Scheduler`（内部任务名保留）使用 `scripts/social/daily-with-alert.mjs`，每天 10:30 领取并预约下一集（不是发帖时间）。**2026-12-30 10:30 自动运行按预期返回 LastTaskResult 2（QUEUE EXHAUSTED，静默不发信）：没有新集可排，state 未变，16 集仍全 scheduled，lastCompletedRunDate=2026-12-29；NextRunTime 2026-12-31 10:30:00（§5.21）。2026-12-29 10:30 曾成功排完 ep16 `potato-beef-stew-one-pot`（12-31 TikTok 08:00 / X 04:00；§5.18）。**12-28 的 TikTok 上传超时与 10:35 补排见 §5.14。
+- **本机任务**：Windows Task Scheduler `Wokwise Daily Social Scheduler`（内部任务名保留）使用 `scripts/social/daily-with-alert.mjs`，每天 10:30 领取并预约下一集（不是发帖时间）。**2026-12-31 10:30 自动运行按预期返回 LastTaskResult 2（QUEUE EXHAUSTED，静默不发信）：没有新集可排，state 未变，16 集仍全 scheduled，lastCompletedRunDate=2026-12-29；NextRunTime 2027-01-01 10:30:00（§5.23；12-30 相同见 §5.21）。2026-12-29 10:30 曾成功排完 ep16 `potato-beef-stew-one-pot`（12-31 TikTok 08:00 / X 04:00；§5.18）。**12-28 的 TikTok 上传超时与 10:35 补排见 §5.14。
 - **项目 Skill**：2026-12-16 安装 `.agents/skills/software-craft-glossary/`（上游 <https://github.com/Learnmore-smart/software-craft-glossary>，commit `c2de6c2`，MIT，435 terms）。`AGENTS.md` 已加入固定流程：用户反馈界面卡顿 / 操作手感怪 / 页面选项太复杂 / 局部报错拖垮全站 / 怀疑测试假通过时，先调用 `software-craft-glossary`，按 `references/wokwise-feedback-playbook.md` 路由选 1–3 个术语，直接改代码并验证，再用大白话说明用了什么做法。
-- **下一轮计划**：16 集队列已全部排完，最后一集 ep16 将于 2026-12-31 由平台定时发布（TikTok 08:00 / X 04:00）。只读 `node scripts/social/daily.mjs --plan` 现返回 exit 2 / QUEUE EXHAUSTED；之后 10:30 的任务没有新集可排。若要在 12-31 后续季，需先新增 episode + queue；用户尚未批准新一季，2027-01-01 11:00 的赛季收尾提醒再评估。**2026-12-30 10:30 已确认按预期 exit 2 静默，无新增或改约；下一轮 12/31 10:30 再查。**
+- **下一轮计划**：16 集队列已全部排完，最后一集 ep16 预约在今天 2026-12-31 由平台定时发布（TikTok 08:00 / X 04:00；state 仍记 scheduled，今天日检未另行验证平台实际发出）。只读 `node scripts/social/daily.mjs --plan` 现返回 exit 2 / QUEUE EXHAUSTED；之后 10:30 的任务没有新集可排。若要在 12-31 后续季，需先新增 episode + queue；用户尚未批准新一季，2027-01-01 11:00 的赛季收尾提醒再评估。**2026-12-31 10:30 已确认按预期 exit 2 静默，无新增或改约；daily 队列与 10:45 检查提醒到此结束，下一步看 2027-01-01 11:00 赛季收尾评估。**
 - **2026-12-22 增长基础已落地**：Vercel Web Analytics 已启用并接入 `<Analytics />`；`public/robots.txt` 与 41 条 canonical URL 的 `public/sitemap.xml` 已生成；ep10 起社媒文案带 `utm_source`（ep1–9 已预约的线上文案不改）。上线 commit `3d6bc29`；2026-12-23 的排期稳定性修复也已提交（§5.8）。2026-12-29 首周复盘已完成，见 §5.20；样本不足先继续观察，不启动 CTA 实验。
 - **2026-12-29 首周数据复盘**：Vercel 35 访客 / 54 浏览 / 83% 跳出（含至少 1 个 12/22 自测），GSC 48 展示 / 0 点击，Bing 0；样本小且期间改动多，决定**继续观察，不启动 CTA 实验**。回应 Bing 告警把首页 description 从 221 缩到 141 字符并加回归测试（`5071ce6` 已上线）；已设 1/5 12:00 复查门槛，详见 §5.20。
 - **2026-12-24 评审修复已落地**：`src/school/pageMeta.ts` 统一 40 页 title/description/canonical/og:url（详情来自内容记录、unknown id 不给 canonical）；CI 增加 `test:social` 与 `test:e2e`；清掉 a7S 模板死代码并把 `AGENTS.md` 重写为 Wokwise 专属规则；详细数字与验证见 §5.9。没有改社媒账本或既有预约。
@@ -237,10 +237,10 @@
 
 ### 5.7 已设的后续复查提醒（2026-12-22）
 
-用户说“你自己安排好，别误事儿就行”后，已用 DSH `schedule_create` 建了这些复查提醒（target 均为 this_session）。早先的 12/23 GSC、12/24 Bing、12/24 GSC 提醒已触发并 ended。2026-12-29 12:17 复核 `schedule_list`：4 条 active——社媒每日 10:45（下一次 12/30）、Pinterest 每日 11:30（下一次 12/30）、2027-01-01 11:00 赛季收尾、2027-01-05 12:00 中间数据复查；12/29 10:45、11:30 与 12:00 三条提醒已执行结束。
-（12/28 已加入 Pinterest 验收提醒；2026-12-29 12:17 新加 1/5 复查提醒；每日任务的下一次为 12/30。）
+用户说“你自己安排好，别误事儿就行”后，已用 DSH `schedule_create` 建了这些复查提醒（target 均为 this_session）。早先的 12/23 GSC、12/24 Bing、12/24 GSC 提醒已触发并 ended。**2026-12-31 10:45 复核 `schedule_list`：active 3 条——Pinterest 每日 11:30（今日最后一次）、2027-01-01 11:00 赛季收尾、2027-01-05 12:00 中间数据复查；社媒每日 10:45 已触发并 ended（9 次用完），Pinterest 11:30 验收至 1/6 共 9 次。**
+（12/28 已加入 Pinterest 验收提醒；2026-12-29 12:17 新加 1/5 复查提醒；2026-12-31 10:45 最后复核见 §5.23。）
 
-- 每日 10:45（12/23–12/31，共 9 次）社媒排期与收录监控：`schedule-4b9f7b29-967c-4fdc-945f-94cf66f02563`。确认当天 10:30 Windows 任务是否成功、state/log 和两平台状态；失败只补失败平台，禁止重排已 scheduled 的帖子。
+- 每日 10:45（12/23–12/31，共 9 次）社媒排期与收录监控：`schedule-4b9f7b29-967c-4fdc-945f-94cf66f02563`。确认当天 10:30 Windows 任务是否成功、state/log 和两平台状态；失败只补失败平台，禁止重排已 scheduled 的帖子。 **2026-12-31 10:45 已触发并 ended。**
 - 12/23 18:00 GSC 收录复查：`schedule-d4e20d0f-3124-4ddd-8ca8-a0e2ae51e636`。
 - 12/24 15:10 Bing 索引异常复查：`schedule-c622f122-1e15-4729-9e27-1cd80ecac7df`。
 - 12/24 18:00 GSC 索引复查（12/23 效果已有首批 5 曝光但索引报告仍处理中；另 12/24 15:10 Bing 复查）：`schedule-73e5c35d-e75e-4e51-b6e0-88be3d0bcac6`。 **已于 2026-12-24 18:02–18:08 执行并出数（见 §5.6）；提醒已 ended。**
@@ -401,6 +401,12 @@
 - **公开核验与账本**：独立打开上述 Pin，页面 title 与 h1 均为 `Scallion Oil Noodles: The 15-Minute Bowl Tastes Big`，作者 wu zhanfeng；页面唯一外链精确为 `https://youandme.pub/cook/scallion-oil-noodles/?utm_source=pinterest&utm_medium=social&utm_campaign=wok-heat-2026&utm_content=recipe-scallion-oil-noodles`。`pinterest/state.json` 现 `lastCompletedRunDate: 2026-12-30`、`pending: null`、三张 published：tomato-egg（12-28）、egg-fried-rice（12-29）、scallion-oil-noodles（12-30，`pinUrl` 如上）。Windows 任务信息仍是今早那次失败的 **LastTaskResult 1**（直接补跑不改写 Task Scheduler 上一次结果）；下一次计划运行 **12-31 11:00**，只读 `publish.mjs --plan --today=2026-12-31` 给出 `recipe-hand-torn-cabbage`（4/10，余 7 张至 2027-01-06）。两份失败邮件已按预期发送，没有成功后的伪失败告警。
 - **提交、验证与部署（11:50 补记）**：修复、测试、账本与文档已提交 `929d933da159529339e280e32bbb4448bc4bc80a` 并 push（`f54e740..929d933`）。本地最终 `lint` exit 0、`typecheck` exit 0（生成的 routeTree 已在验证后还原）、`test:pinterest` **13 pass**、`test:app` **35 pass**、`test:social` **19 pass**；GitHub CI run [52673731401](https://github.com/will1989/youandme.kitchen/actions/runs/52673731401) **success**，Deploy to GitHub Pages run [52673731423](https://github.com/will1989/youandme.kitchen/actions/runs/52673731423) **success**。临时 `.local` 与本轮自己的 Pinterest 验收标签页已关闭/清理；工作区干净。下一步仅为 2026-12-31 11:00 的任务运行与 11:30 验收，无额外补发。
 
+### 5.23 2026-12-31 10:45 社媒日检：排期满 16 集后的最后一日静默
+
+- 最后一天每日 10:45 检查：`Get-ScheduledTaskInfo -TaskName 'Wokwise Daily Social Scheduler'` → LastRunTime **2026-12-31 10:30:01**、LastTaskResult **2**、NextRunTime **2027-01-01 10:30:00**、NumberOfMissedRuns 0。`social/logs/2026-12-31.log`（02:30:03.662Z）只有 `QUEUE EXHAUSTED — all episodes in social/queue.json are scheduled. Add more episodes before the next daily run.`。exit 2 是队列用尽的预期静默码（不发送失败邮件），不是新异常。
+- `social/state.json` 未变：lastCompletedRunDate 仍为 **2026-12-29**，16 集全部 TikTok 与 X 都 `scheduled`；今日 ep16 `potato-beef-stew-one-pot` 的 scheduledFor=2026-12-31（TikTok 08:00 / X 04:00），没有新增或改约。16 集排期已全部用完，10:30 任务之后继续静默 exit 2。`scheduled` 仍只是平台预约成功，本次未独立核对平台实际发布时间/状态。
+- `schedule_list`（active）只剩 3 条：今日 11:30 Pinterest 验收、2027-01-01 11:00 赛季收尾、2027-01-05 12:00 数据复查；每日 10:45 提醒已 ended。今天无到期的 GSC/Bing/7 天专项，未跑真实 daily 发布/预约，未改 social 账本、代码或云端资源。只更新 HANDOFF。
+
 ---
 
 ## 6. 交接检查清单（新会话开场可直接执行）
@@ -423,8 +429,8 @@ Get-Content 'pinterest/logs/<today>.log' -Tail 30 -ErrorAction SilentlyContinue
 
 ## 7. 当前已知未完成项 / 后续可选项
 
-1. **测量与搜索（2026-12-29 12:00 首周复盘见 §5.20 与 `docs/campaigns/wok-heat/review-2026-12-29.md`）**：Vercel 默认 12/22–12/29 窗口有 35 访客 / 54 浏览 / 83% 跳出（至少含 12/22 的 1 个自测访客），GSC 12/21–27 见 48 展示、0 点击、平均排名 46.5，Bing 仍已发现未爬网且 0 展示，TikTok 332 观看但主页访问 0；样本小且混入 12/24、12/28 多项改动，**继续观察、不启动 CTA 实验**。已按 Bing 实测告警把首页 meta description 从 221 缩到 141 字符并加回归测试（验证/上线情况见 §5.20）。Hobby 无 Custom Events/UTM 报表，page view 不是完成，不能虚报来源归因。索引覆盖本次未重查（12/24：已入12/未入7）；GSC sitemap 与 Bing sitemap 此前成功 40 URL，IndexNow/请求索引/可编入索引都不等于已收录。下一步按 **1/5 12:00** 的门槛复查（§5.7、§5.20）才决定是否启动唯一候选零进度首页 CTA；当前活跃提醒：社媒每日10:45、Pinterest每日11:30、1/1 11:00 赛季收尾、1/5 12:00 数据复查。
-2. **每日任务运行监控**：每天确认日志 `DONE episode N…`、state 更新、平台实际发布；处理可能的 TikTok/X UI 变更或 VPN/登录失效。
+1. **测量与搜索（2026-12-29 12:00 首周复盘见 §5.20 与 `docs/campaigns/wok-heat/review-2026-12-29.md`）**：Vercel 默认 12/22–12/29 窗口有 35 访客 / 54 浏览 / 83% 跳出（至少含 12/22 的 1 个自测访客），GSC 12/21–27 见 48 展示、0 点击、平均排名 46.5，Bing 仍已发现未爬网且 0 展示，TikTok 332 观看但主页访问 0；样本小且混入 12/24、12/28 多项改动，**继续观察、不启动 CTA 实验**。已按 Bing 实测告警把首页 meta description 从 221 缩到 141 字符并加回归测试（验证/上线情况见 §5.20）。Hobby 无 Custom Events/UTM 报表，page view 不是完成，不能虚报来源归因。索引覆盖本次未重查（12/24：已入12/未入7）；GSC sitemap 与 Bing sitemap 此前成功 40 URL，IndexNow/请求索引/可编入索引都不等于已收录。下一步按 **1/5 12:00** 的门槛复查（§5.7、§5.20）才决定是否启动唯一候选零进度首页 CTA；截至 12-31 10:45 活跃提醒：Pinterest每日11:30（今日）、1/1 11:00 赛季收尾、1/5 12:00 数据复查；社媒每日10:45提醒已 ended。
+2. **每日任务运行监控（队列已排完）**：16 集已全部 `scheduled`，每天 10:30 的 Windows 任务之后只返回静默 exit 2；除非用户批准新一季并新增 episode/queue，否则无需继续排期。平台实际发布、TikTok/X UI 变更或 VPN/登录失效仍可留意。
 3. **ep4–16 成片 QA**：ep1–16 已渲染并预约（ep16 于 12-29 10:30 自动渲染为 6,557,594 B），ep4–16 尚未做人眼逐集 QA。
 4. **赛季续期**：16 集已全部排完（最后一张 2026-12-31），之后 daily 已无队列可排。用户尚未批准新一季；2027-01-01 11:00 的赛季收尾提醒再评估是否扩展。
 5. **非紧急 backlog**：save/unsave undo、reset undo、更多多语言、更多反馈数据/邮件列表等均未要求，先与用户确认再做。
