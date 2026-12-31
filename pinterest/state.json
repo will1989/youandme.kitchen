@@ -2,7 +2,7 @@
   "version": 1,
   "timezone": "Asia/Shanghai",
   "startDate": "2026-12-29",
-  "lastCompletedRunDate": "2026-12-30",
+  "lastCompletedRunDate": "2026-12-31",
   "pending": null,
   "pins": {
     "recipe-tomato-egg": {
@@ -22,6 +22,12 @@
       "publishedOn": "2026-12-30",
       "pinUrl": "https://www.pinterest.com/pin/1149403136196289860/",
       "title": "Scallion Oil Noodles: The 15-Minute Bowl That Tastes Big"
+    },
+    "recipe-hand-torn-cabbage": {
+      "status": "published",
+      "publishedOn": "2026-12-31",
+      "pinUrl": "https://www.pinterest.com/pin/1149403136196370809/",
+      "title": "Hand-Torn Cabbage with Black Vinegar: 15-Minute Wok Side"
     }
   }
 }

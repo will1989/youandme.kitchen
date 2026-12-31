@@ -1,8 +1,8 @@
 # Wok-heat 获客实验 — You & Me Kitchen
 
-> 2026-12-30 更新 · **已开始发布**。这是 4 周的单焦点实验资料包：先把一个具体问题答好，再把它送到会问这个问题的人面前。
+> 2026-12-31 更新 · **已开始发布**。这是 4 周的单焦点实验资料包：先把一个具体问题答好，再把它送到会问这个问题的人面前。
 >
-> **当前发布状态（3/10）：** 速查表已由用户在 Pinterest 手动发布（<https://pin.it/4r2D7lPaD>）；第 1 张食谱卡 Tomato & Egg Stir-Fry 已于 12-28 发布（<https://www.pinterest.com/pin/1149403136196137713/>）；第 2 张 Egg Fried Rice 已于 12-29 11:00 由 Windows 任务发布，公开页 <https://www.pinterest.com/pin/1149403136196202377/> 与图板已核验；第 3 张 Scallion Oil Noodles 于 12-30 11:00 两次遇到 Pinterest 页面加载超时，修复脚本后仅补跑当天一次，11:42 成功，公开页 <https://www.pinterest.com/pin/1149403136196289860/> 已核验（HANDOFF §5.22）。余 7 张从 12-31 起每天 11:00 由任务 `You and Me Kitchen Daily Pinterest Scheduler` 最多发 1 张；机器可读状态以 [`pinterest/state.json`](../../../pinterest/state.json) 为准。
+> **当前发布状态（4/10）：** 速查表已由用户在 Pinterest 手动发布（<https://pin.it/4r2D7lPaD>）；第 1 张食谱卡 Tomato & Egg Stir-Fry 已于 12-28 发布（<https://www.pinterest.com/pin/1149403136196137713/>）；第 2 张 Egg Fried Rice 已于 12-29 11:00 由 Windows 任务发布，公开页 <https://www.pinterest.com/pin/1149403136196202377/> 与图板已核验；第 3 张 Scallion Oil Noodles 于 12-30 11:00 两次遇到 Pinterest 页面加载超时，修复脚本后仅补跑当天一次，11:42 成功，公开页 <https://www.pinterest.com/pin/1149403136196289860/> 已核验（HANDOFF §5.22）；第 4 张 Hand-Torn Cabbage 于 12-31 11:00 自动任务标题保存超时（无 pending、无发布，告警邮件也未送达），现场验证后仅补跑当天一次，11:34 成功并公开核验 <https://www.pinterest.com/pin/1149403136196370809/>（HANDOFF §5.24）。余 6 张从 2027-01-01 起每天 11:00 由任务 `You and Me Kitchen Daily Pinterest Scheduler` 最多发 1 张；机器可读状态以 [`pinterest/state.json`](../../../pinterest/state.json) 为准。
 
 ## 为什么押这一题
 
