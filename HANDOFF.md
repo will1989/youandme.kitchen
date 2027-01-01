@@ -1,7 +1,7 @@
 # You & Me Kitchen 交接文档（Handoff）
 
 > 生成时间：2026-12-16 11:38（Asia/Shanghai）
-> 最近更新：2027-01-01 11:18（Asia/Shanghai）
+> 最近更新：2027-01-01 11:22（Asia/Shanghai）
 > 给接手的新会话：先读本文件，再按需读 [README.md](README.md) / [README.zh-CN.md](README.zh-CN.md)。除非要做新需求，不要重做已经完成并验证的部分。
 
 ## 0. 60 秒状态摘要
@@ -430,7 +430,8 @@
 - **TikTok / X**：TikTok Studio 滚动28天：**587观看、1主页访问、2赞、0评论、0分享**；最近7天230观看（前一周332；-20.1%）、主页访问0、赞0；推荐94.4%/搜索5.6%。观看未转成官网访问。X `/i/analytics` 未找到，analytics.twitter.com 此前要 Premium；不买，也不猜曝光/点击。
 - **判断与后续**：一季把站点、英文字幕短片与 Pinterest 自动发布做出来，Google 索引增长是实绩；但整段可见期 0 搜索点击、Vercel 47 visitors/83% bounce、TikTok 587观看仅1主页访问，没有任何“把陌生人带到下一步”的证据，且自动化多次需人工兜底。故不扩产、不把已索引/已播放当成功。下一步：1/5 12:00 按 §5.20 预注册门槛判断是否做唯一首页 CTA 实验；继续 Pinterest 至1/6；若未来30天要有 ≥100 位来自站外渠道的真实访客和可见下一步行为（约 ≥25% 进入课程/菜谱），才另提续季小批量试验。不达标就继续观察/改进现有页面，不再原样产16集。
 - **提醒状态**：2027-01-01 11:15 `schedule_list` active只剩2条：Pinterest每日11:30验收（今天11:30下次，至1/6；id schedule-4464ad7a-6d13-446d-91fe-8ff2e6276211）与1/5 12:00数据复查（schedule-3c03b525-86e3-4349-b8ef-0088d21cf3f0）。赛季收尾提醒已触发 ended；社媒每日10:45早已 ended。
-- 本轮无源代码改动；`pinterest/state.json` 的1/1自动更新与 docs/campaigns/wok-heat/README.md、新 review-2027-01-01.md、HANDOFF.md 留待提交/推送并核验 CI。
+- 本轮无源代码改动；`pinterest/state.json` 的1/1自动更新与 docs/campaigns/wok-heat/README.md、新 review-2027-01-01.md、HANDOFF.md 已提交并推送 `2085634a0eedc7f0a83dea14bf51a47be26aaf8e`（`docs: record 2027 season wrap-up and recommendation`）。
+- 收尾验证（2027-01-01 11:20）：`pnpm run lint` exit 0（既有 11 warnings / 5 infos）、`pnpm run test:app` 35 pass / 0 fail、`pnpm run test:social` 19 pass / 0 fail、`pnpm run test:pinterest` 13 pass / 0 fail，`git diff --check` 通过。推送后的 CI run 53081091858 success、Deploy to GitHub Pages run 53081091918 success；工作区干净，main 与 origin/main 同步。
 
 ## 6. 交接检查清单（新会话开场可直接执行）
 
