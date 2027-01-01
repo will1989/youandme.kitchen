@@ -2,7 +2,7 @@
   "version": 1,
   "timezone": "Asia/Shanghai",
   "startDate": "2026-12-29",
-  "lastCompletedRunDate": "2026-12-31",
+  "lastCompletedRunDate": "2027-01-01",
   "pending": null,
   "pins": {
     "recipe-tomato-egg": {
@@ -28,6 +28,12 @@
       "publishedOn": "2026-12-31",
       "pinUrl": "https://www.pinterest.com/pin/1149403136196370809/",
       "title": "Hand-Torn Cabbage with Black Vinegar: 15-Minute Wok Side"
+    },
+    "recipe-mapo-tofu": {
+      "status": "published",
+      "publishedOn": "2027-01-01",
+      "pinUrl": "https://www.pinterest.com/pin/1149403136196457417/",
+      "title": "Mapo Tofu: Silky, Fiery & Ready in 25 Minutes"
     }
   }
 }

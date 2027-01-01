@@ -1,8 +1,8 @@
 # Wok-heat 获客实验 — You & Me Kitchen
 
-> 2026-12-31 更新 · **已开始发布**。这是 4 周的单焦点实验资料包：先把一个具体问题答好，再把它送到会问这个问题的人面前。
+> 2027-01-01 更新 · **已开始发布**。这是 4 周的单焦点实验资料包：先把一个具体问题答好，再把它送到会问这个问题的人面前。
 >
-> **当前发布状态（4/10）：** 速查表已由用户在 Pinterest 手动发布（<https://pin.it/4r2D7lPaD>）；第 1 张食谱卡 Tomato & Egg Stir-Fry 已于 12-28 发布（<https://www.pinterest.com/pin/1149403136196137713/>）；第 2 张 Egg Fried Rice 已于 12-29 11:00 由 Windows 任务发布，公开页 <https://www.pinterest.com/pin/1149403136196202377/> 与图板已核验；第 3 张 Scallion Oil Noodles 于 12-30 11:00 两次遇到 Pinterest 页面加载超时，修复脚本后仅补跑当天一次，11:42 成功，公开页 <https://www.pinterest.com/pin/1149403136196289860/> 已核验（HANDOFF §5.22）；第 4 张 Hand-Torn Cabbage 于 12-31 11:00 自动任务标题保存超时（无 pending、无发布，告警邮件也未送达），现场验证后仅补跑当天一次，11:34 成功并公开核验 <https://www.pinterest.com/pin/1149403136196370809/>（HANDOFF §5.24）。余 6 张从 2027-01-01 起每天 11:00 由任务 `You and Me Kitchen Daily Pinterest Scheduler` 最多发 1 张；机器可读状态以 [`pinterest/state.json`](../../../pinterest/state.json) 为准。
+> **当前发布状态（5/10）：** 速查表已由用户在 Pinterest 手动发布（<https://pin.it/4r2D7lPaD>）；第 1 张食谱卡 Tomato & Egg Stir-Fry 已于 12-28 发布（<https://www.pinterest.com/pin/1149403136196137713/>）；第 2 张 Egg Fried Rice 已于 12-29 11:00 由 Windows 任务发布，公开页 <https://www.pinterest.com/pin/1149403136196202377/> 与图板已核验；第 3 张 Scallion Oil Noodles 于 12-30 11:00 两次遇到 Pinterest 页面加载超时，修复脚本后仅补跑当天一次，11:42 成功，公开页 <https://www.pinterest.com/pin/1149403136196289860/> 已核验（HANDOFF §5.22）；第 4 张 Hand-Torn Cabbage 于 12-31 11:00 自动任务标题保存超时（无 pending、无发布，告警邮件也未送达），现场验证后仅补跑当天一次，11:34 成功并公开核验 <https://www.pinterest.com/pin/1149403136196370809/>（HANDOFF §5.24）。第 5 张 Mapo Tofu 于 2027-01-01 11:00 由 Windows 任务记录发布成功（<https://www.pinterest.com/pin/1149403136196457417/>，待当日 11:30 验收公开核验）。余 5 张从 2027-01-02 起每天 11:00 由任务 `You and Me Kitchen Daily Pinterest Scheduler` 最多发 1 张；机器可读状态以 [`pinterest/state.json`](../../../pinterest/state.json) 为准。
 
 ## 为什么押这一题
 
@@ -26,6 +26,7 @@ Google Search Console 在 2026-12-24 的历史快照只有 **9 次展示、0 次
 相关入口实现：`src/school/LessonQuickGuide.tsx`、`src/school/wokHeat.ts`；答案页只在 `/learn/heat/` 启用，其他 5 课结构不变。
 
 - **首周复盘（2026-12-29）：** [review-2026-12-29.md](review-2026-12-29.md) 记录 Vercel / GSC / Bing / TikTok 的实际读数与限制。样本仍小且窗口混入多项改动，因此继续观察、不启动 CTA 实验；文中预注册了 1/5 的复查门槛与唯一候选。唯一代码改动是缩短首页 meta description，回应 Bing 的“Meta Description 太长或太短”。
+- **赛季收尾复盘（2027-01-01）：** [review-2027-01-01.md](review-2027-01-01.md) 汇总赛季交付、Vercel / GSC / Bing / TikTok 的实际读数与限制。结论是交付完成但获客未验证：**不原样续下一季**，先完成已授权的 Pinterest 队列到 1/6，再按 1/5 门槛复查；没有创建新季内容、排期或付费资源。
 
 ## 发布节奏（2026-12-28 起）
 
